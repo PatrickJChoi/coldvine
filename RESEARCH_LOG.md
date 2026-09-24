@@ -99,3 +99,36 @@ Entries marked **[decision pending]** track methodological questions to evaluate
 | **Project B is now the priority**, pending acquisition of Zhu et al. 2019 PDF. | Mound representation deferred to Phase 4. **Candidate calibration source: Wang Jing et al. 2022** (Ningxia burial trial: +0.2 to +2.7 °C at 20 cm under 60 cm of soil). Already listed in PARAM_SOURCES.md. |
 | PDFs go in `literature/` (git-ignored). Direct eLIBRARY/CNKI access unavailable; search CyberLeninka manually. | `.gitignore` updated. |
 | Tested `OPENALEX_API_KEY` configuration. | Key was initially set only in a transient terminal session; verified searches continue to work keyless within budget. |
+
+## 2026-09-24: Phase 2: harden the existing code
+
+### Decisions
+| Decision | Reason |
+|---|---|
+| OpenAlex key sent as `Authorization: Bearer` header, not `api_key=` URL parameter. | `requests` puts the full URL into HTTPError messages, so the key would leak into logs and tracebacks. OpenAlex accepts both (docs, 2026-08-19). |
+| Opt-in live tests (`VITIGAPS_LIVE=1`): one 5-record OpenAlex query plus the DOI resolver. Both passed 2026-09-23 (keyless). | Aim: test against the live API. Kept out of the default suite because they cost budget and need a network. |
+| Season windows defined by **calendar month** (Apr-Oct etc.) instead of day-of-year numbers. Season day-of-year reported on a 365-day scale (Feb 29/30 fold onto Feb 28). | Works for standard, noleap, all_leap and 360_day calendars, and fixes the leap-year off-by-one. **Old vs new on demo data: identical in common years; leap years differ by 1 day (veraison), <=7.3 (GDD), <=13.5 (HI) °C-days.** In 360_day data a window has 210 days instead of 214, which is inherent to that calendar. |
+| Southern-hemisphere seasons shifted by exactly 6 months (was +182 days). | Exact Oct 1-Apr 30 window; the old shift gave about Oct 1-May 2. No southern site in the project yet. |
+| A cell with more than `tol_missing_days` (2) missing days in a window gets NaN for every index (was 0). | Fixes the sea-cell bias found in Phase 0. The tolerance mirrors the existing season-completeness rule. |
+| K vs °C from the CF `units` attribute; if missing, guess from one time step and warn. | The old test (mean of the whole array > 150) forced the full grid into memory and was silent. |
+| Handle ERA5 `valid_time`/`latitude`/`longitude`; drop ERA5 extra coordinates; accept a glob or list of files. | Current Copernicus NetCDF layout; CMIP6 ships multi-file. Separate tmax/tmin files: Phase 3. |
+| Dask: chunks passed **at open time** and each season-year **computed before the next**. Default chunks {time: 366, lat: 50, lon: 50}. | Measured with `scripts/benchmark_memory.py` (100x100 cells): eager 851 -> 1687 MiB for 10 -> 20 years; chunked 90 -> 94 MiB (flat), identical indices. Chunking alone (without per-year compute) grew 257 -> 493 MiB. |
+| netCDF4 1.7.4 "ndarray size changed" notice and the xarray/numpy 2.5 deprecation are filtered in pytest config only. | Traced to netCDF4's abi3 wheel (latest release). Harmless: write/read round-trip tests pass. |
+| Real-cell check with ERA5-Land via **Open-Meteo** (no account) rather than the Copernicus CDS. | Same reanalysis; avoids setting up a full CDS account for a single validation cell. Provenance in `data/DATA_SOURCES.md`. |
+| xclim installed only in a throwaway scratch environment (667 MB), not in the project. | Independent external check without disturbing pinned versions. |
+
+### Results
+- **GDD and Huglin, Ithaca ERA5-Land cell (42.40 N, 76.50 W), 1991-2020: pipeline = plain day-by-day loop = xclim 0.62.0**, max |diff| 0.000000 in all 30 years. Mean GDD 1659.0, mean HI 2018.3 °C-days (`docs/phase2/index_check_ithaca.csv`).
+- Tests: 39 pass (+2 live, opt-in). Demo runs; the only change is from the leap-year fix.
+
+### Found along the way
+- **xclim 0.62.0 bug:** `huglin_index(method="huglin")` north of 50° uses k = cap_value + 1, so the documented default `cap_value=1.0` gives **k = 2.0 (HI doubled)**. `cap_value=0.06` gives 1.06. My implementation is unaffected. It would matter for anyone computing Minusinsk (53.7 N) with xclim defaults. Deferred reporting upstream until verified.
+- Huglin's table stops at 50°, so k above 50° (Minusinsk) is a method choice: my implementation uses 1.06.
+- `OPENALEX_API_KEY` was not persistent across terminal sessions; confirmed queries continue to work keyless.
+
+### Deferred / open
+- **[decision pending]** Huglin k above 50°: 1.06 (current), 1.0, or the day-length ("jones") method.
+- GFV (veraison) model details (base temperature, start date, F* values) are **not yet checked** against Parker et al. They are only used by the Santa Cruz/Tampa ripening module, so the check moves to Phase 4, where the cultivar parameters get sourced.
+- Separate per-variable files (CMIP6 tasmax/tasmin, ERA5-Land daily-statistics products), longitude conventions (0-360 vs ±180), and local vs UTC day boundaries: Phase 3.
+
+---

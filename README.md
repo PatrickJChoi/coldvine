@@ -8,7 +8,7 @@ Desk-research toolkit for two contested questions in viticulture:
 ```
 python3 -m venv .venv   # Windows: py -3.12 -m venv .venv
 make install     # installs exact versions from requirements-lock.txt into .venv
-make test        # unit tests
+make test        # unit tests (live API tests: set VITIGAPS_LIVE=1, run pytest -m live)
 make demo        # runs everything on SYNTHETIC data -> outputs/demo/
 ```
 
@@ -34,6 +34,9 @@ src/vitigaps/climate.py     GST, Winkler GDD, Huglin, heat days, GFV-style verai
 src/vitigaps/doi.py         check that cited DOIs resolve:  python -m vitigaps.doi NOVELTY_REPORT.md
 src/vitigaps/config.py      UTF-8 config loader (non-English search terms work on Windows)
 configs/phase1_novelty.yaml Phase 1 literature search (EN/RU/ZH); results in NOVELTY_REPORT.md + docs/phase1/
+scripts/check_indices_real_cell.py   GDD/Huglin for a real ERA5-Land cell vs a hand loop and xclim (docs/phase2/)
+scripts/benchmark_memory.py          peak memory, whole grid vs dask-chunked
+data/DATA_SOURCES.md        where every dataset came from, when, and under what terms
 RESEARCH_LOG.md, PARAM_SOURCES.md   decision log; every model parameter with its source and status
 data/extraction_template.csv + data/CODEBOOK.md    what to extract from each paper, and how
 data/cultivar_params.csv    PLACEHOLDER cultivar thresholds (replace before real use)
