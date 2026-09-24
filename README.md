@@ -6,9 +6,22 @@ Desk-research toolkit for two contested questions in viticulture:
 2. **How much wine-growing area does warming remove once cultivar switching is allowed?** → climate indices + suitability scenarios (`climate`)
 
 ```
-make install
-make test        # 13 unit tests
+python3 -m venv .venv   # Windows: py -3.12 -m venv .venv
+make install     # installs exact versions from requirements-lock.txt into .venv
+make test        # unit tests
 make demo        # runs everything on SYNTHETIC data -> outputs/demo/
+```
+
+`requirements.txt` lists the direct dependencies; `requirements-lock.txt` pins every package to the
+versions last verified. Without `make` (e.g. plain Windows PowerShell), run the recipes directly:
+
+```
+.venv\Scripts\python -m pip install -r requirements-lock.txt
+.venv\Scripts\python -m pytest -q
+$env:PYTHONPATH = "src"
+.venv\Scripts\python examples\make_demo_data.py
+.venv\Scripts\python -m vitigaps.meta --config examples/demo_config.yaml
+.venv\Scripts\python -m vitigaps.climate --config examples/demo_config.yaml
 ```
 
 ## Repo layout

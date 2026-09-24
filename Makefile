@@ -1,8 +1,9 @@
-PY ?= python3
+# Use the project virtualenv (.venv) if it exists, otherwise python3. Override with: make PY=...
+PY ?= $(firstword $(wildcard .venv/bin/python .venv/Scripts/python.exe) python3)
 export PYTHONPATH := src
 
 .PHONY: install test demo search meta climate
-install: ; $(PY) -m pip install -r requirements.txt
+install: ; $(PY) -m pip install -r requirements-lock.txt
 test:    ; $(PY) -m pytest -q
 demo:
 	$(PY) examples/make_demo_data.py
