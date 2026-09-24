@@ -45,3 +45,46 @@ Entries marked **[decision pending]** track methodological questions to evaluate
 - The README still frames the repo around deficit irrigation and suitable-area loss (the "Later" project). Rewrite after the Phase 1 novelty check settles the framing.
 
 ---
+
+## 2026-09-23: Phase 0 decisions
+
+- Keep running commands directly in PowerShell; do not install `make`.
+- Flattened the folder: the repo now lives at `C:\src\viti-gaps`. Rebuilt the virtualenv from `requirements-lock.txt` (a from-scratch reproducibility check): 16/16 tests pass, demo output identical.
+- OpenAlex email: left email unconfigured for now; no email sent to OpenAlex.
+- Prioritized bug fixes: fixed the "RDI" keyword bug immediately since it affects search ranking; deferred the sea-cell bug to Phase 2 since it resides in the climate processing code.
+
+## 2026-09-23: Phase 1: novelty check
+
+### OpenAlex access rules (checked live and on help.openalex.org, page updated 2026-08-19)
+- No key needed for light use. A free key gives 10x the budget. Keyless budget = **1000 credits/day ($0.10)**; one results page = **10 credits**. Hard limit of 100 requests/second.
+- Keyless *search* was being throttled ("under elevated load", Retry-After of about 30 s). Single-record lookups were not throttled.
+- `mailto` is no longer mentioned in the docs.
+- Budget used today: about 470 credits (45 queries plus probes).
+
+### Decisions
+| Decision | Reason |
+|---|---|
+| openalex.py: honour Retry-After; stop with a message if the budget is spent; retry network errors; mailto optional; key read from env var `OPENALEX_API_KEY`; configurable work types; topic-grouped queries; per-query cache; fuller search log. | Needed to run the Phase 1 search at all under the 2026 rules. The key comes from the environment so it never gets committed. |
+| Screening keywords must start at a word boundary in Latin text (the "RDI" bug fix). Cyrillic and CJK still match anywhere. | "RDI" matched "accordingly". CJK text has no spaces, so word boundaries would break Chinese matching. Affects reading order only, not inclusion. |
+| New `vitigaps/doi.py` checker using the doi.org Handle API. | Rule 2. Covers every registration agency, including the Chinese ones and arXiv's DataCite DOIs. Network errors are never reported as "not found". |
+| Search: 45 queries in EN/RU/ZH, top 200 per query, 1970-2026, 6 work types (`configs/phase1_novelty.yaml`). | Balances coverage against the keyless budget. |
+| Did not use CyberLeninka's search or API. | Its robots.txt disallows them. Article pages found via web search were read. |
+| Small open-access PDFs were fetched to a local scratch folder to read them. | Kept temporary downloads under 1 GB; nothing committed to the repo. |
+| Citation details taken from Crossref, not from memory; every DOI in NOVELTY_REPORT.md resolves (38/38, `docs/phase1/doi_check.csv`). | Rules 1-2. |
+
+### Results
+- 6,347 records -> 4,534 unique. 25 closest papers plus 13 supplementary: 31 were found by the OpenAlex search, 7 only through follow-up.
+- **Project A: partly done.** Closest paper: Campos-Arguedas et al. 2026 (*New Phytologist*). Mechanism already stated by Ferguson et al. 2014 and Kovács et al. 2003.
+- **Project B: open**, but the Russian and Chinese databases could not be searched.
+- Kovács et al. 2003 figure (37-93%) **confirmed**. Wikipedia's "-45 °C" and "roots -16 °C" **not confirmed**; the best primary figure is LT50 as low as -40.4 °C (Zhao et al. 2020).
+- OpenAlex is nearly blind to Russian and Chinese agronomy: 0 hits for *амурский виноград*; Chinese queries matched Japanese papers.
+
+### Open questions
+- **[decision pending]** Whether to configure a free OpenAlex API key to avoid search throttling, or continue with keyless queries.
+- **[decision pending]** Project A scope: *V. amurensis*-specific (data risk) vs cold-hardy hybrids as proxies; selection of winter-variability metric.
+- **[decision pending]** Project B: how to represent the burial mound, given that ERA5-Land soil layers are natural ground.
+- Check whether institutional access to eLIBRARY.ru / CNKI can be arranged to rerun Russian and Chinese queries.
+- Read in full (need to obtain PDFs): Zhu et al. 2019 (*Nature Climate Change*), Brown & DeGaetano 2011, Groffman et al. 2001; also Leolini et al. 2018 (abstract truncated).
+- Environment note: the `.venv` base interpreter is Python 3.12.7 from the Mambaforge install (the `py -3.12` launcher target).
+
+---

@@ -9,8 +9,18 @@ Every model parameter used in an analysis must have a row here (brief, Rule 1).
 
 | parameter | value | units | cultivar / region | source (authors year, journal) | DOI (resolved on) | table / figure / page | status | extracted by, date | notes |
 |---|---|---|---|---|---|---|---|---|---|
+| Root lethal temperature, LT10 | −4.0 | °C | *V. vinifera* Merlot + Chardonnay, own-rooted roots (pooled) | Gale & Moyer 2017, *Am J Enol Vitic* 68:468–477 | 10.5344/ajev.2017.16109 (2026-09-23) | abstract | unverified | Patrick Choi, 2026-09-23 | Electrolyte leakage. Paper is open access; table and page not yet checked in the full text. For Project B root thresholds. |
+| Root lethal temperature, LT50 | −5.8 | °C | same | same | same | abstract | unverified | Patrick Choi, 2026-09-23 | Roots showed no dynamic acclimation (<1.2 °C variation across preconditioning). |
+| Root lethal temperature, LT90 | −7.0 | °C | same | same | same | abstract | unverified | Patrick Choi, 2026-09-23 | |
+| Root maximum cold hardiness (median) | −5.9 / −5.7 | °C | Chardonnay / Merlot | same | same | abstract | unverified | Patrick Choi, 2026-09-23 | |
+| Dormant LT50, range across accessions | −40.4 to −26.8 | °C | 32 *V. amurensis* accessions (China), 2 dormant seasons | Zhao et al. 2020, *Sci Hortic* 259:108760 | 10.1016/j.scienta.2019.108760 (2026-09-23) | abstract (via Semantic Scholar) | unverified | Patrick Choi, 2026-09-23 | TTC-staining method. Tissue not stated in abstract. Full text not accessible (Elsevier). Best primary figure found for *V. amurensis* midwinter hardiness. |
+| *V. amurensis* survives "−45 °C" | *(blank)* | °C | *V. amurensis* | Wikipedia (sentence has no citation) | - | - | **not confirmed** | Patrick Choi, 2026-09-23 | No primary source found. A Chinese review gives −40 to −50 °C but cites a 2-page industry article (Wang Jun 2000). See NOVELTY_REPORT.md, fact checks. |
+| *V. amurensis* roots survive "−16 °C" | *(blank)* | °C | *V. amurensis* roots | Wikipedia (no citation); Zhang, Liu & Xin 2023, *J Fruit Sci* 40:350–362, p. 352 (−15 to −16 °C, cites Wang Jun 2000) | 10.13925/j.cnki.gsxb.20220317 (2026-09-23) | p. 352 | **not confirmed** | Patrick Choi, 2026-09-23 | No primary measurement found. Possible primary sources on CNKI, not accessed: He & Niu 1989; Guo et al. 1989 (*Acta Hortic Sin*). |
+| Burial effect on 20-cm daily minimum soil temperature (60 cm soil vs none) | +0.2 to +2.7 (winter); mean +1.1 | °C | Wine grapes, Helan Mountains, Ningxia; winters 2019/20 and 2020/21 | Wang Jing et al. 2022, *Chin J Agrometeorol* 43(8):633–643 | 10.3969/j.issn.1000-6362.2022.08.004 (2026-09-23) | abstract, p. 633 | unverified | Patrick Choi, 2026-09-23 | Candidate for the burial-mound adjustment in Project B (method choice to evaluate). |
+| Winter freeze-injury critical air temperature | −17 | °C | Buried wine grapes, Ningxia | Wang Suyan et al. 2017, *Acta Ecol Sin* 37 | 10.5846/stxb201604180721 (2026-09-23) | abstract | unverified | Patrick Choi, 2026-09-23 | Stated as the local critical temperature (冬季受冻临界气温). Origin of the threshold not traced. |
 
 ## Current state (2026-09-23)
 
-No parameters have been sourced yet. `data/cultivar_params.csv` contains **PLACEHOLDER values only**
-(marked as such in the file). They exist to test the pipeline and must not be used for any result.
+The rows above are literature values found during the Phase 1 novelty check. **None is confirmed and none is
+used in any model yet.** `data/cultivar_params.csv` still contains **PLACEHOLDER values only**; they exist to
+test the pipeline and must not be used for any result.
