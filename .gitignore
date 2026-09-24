@@ -7,3 +7,9 @@ outputs/*
 !**/.gitkeep
 *.nc
 .venv/
+
+# PDFs of papers (copyright; kept locally, never committed)
+literature/*
+!literature/.gitkeep
+# Personal drafts (e.g. emails), not research outputs
+drafts/
