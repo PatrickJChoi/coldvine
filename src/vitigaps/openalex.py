@@ -81,13 +81,14 @@ def fetch_query(query: str, cfg: dict, session: requests.Session | None = None,
     }
     if cfg.get("mailto") and "example" not in cfg["mailto"]:
         params["mailto"] = cfg["mailto"]      # no longer in OpenAlex docs (2026) but harmless
-    if cfg.get("api_key"):
-        params["api_key"] = cfg["api_key"]
+    # Key goes in a header, not the URL: requests puts the URL (and so any api_key param) into
+    # HTTPError messages, which end up in logs and tracebacks.
+    headers = {"Authorization": f"Bearer {cfg['api_key']}"} if cfg.get("api_key") else {}
     out, cap = [], cfg.get("max_records_per_query", 5000)
     while params["cursor"] and len(out) < cap:
         for attempt in range(max_attempts):
             try:
-                r = s.get(API, params=params, timeout=60)
+                r = s.get(API, params=params, headers=headers, timeout=60)
             except requests.RequestException:
                 r = None
             if r is not None and r.status_code != 429 and r.status_code < 500:

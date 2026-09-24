@@ -54,7 +54,7 @@ class FakeResp:
 class FakeSession:
     """Two pages, then next_cursor=None."""
     def __init__(self): self.calls = 0
-    def get(self, url, params, timeout):
+    def get(self, url, params, timeout, headers=None):
         self.calls += 1
         if params["cursor"] == "*":
             return FakeResp({"results": [{"id": "W1"}], "meta": {"next_cursor": "c2"}})
@@ -90,7 +90,7 @@ def test_fetch_waits_out_429_and_reports_count(monkeypatch):
                      {"X-RateLimit-Remaining": "980"})]
 
     class S:
-        def get(self, url, params, timeout): return pages.pop(0)
+        def get(self, url, params, timeout, headers=None): return pages.pop(0)
     info = {}
     recs = oa.fetch_query("q", {"from_year": 2000, "to_year": 2001}, S(), info=info)
     assert [r["id"] for r in recs] == ["W1"] and 4 in waits
@@ -101,7 +101,7 @@ def test_fetch_types_filter_and_placeholder_mailto_not_sent():
     seen = {}
 
     class S:
-        def get(self, url, params, timeout):
+        def get(self, url, params, timeout, headers=None):
             seen.update(params); return FakeResp({"results": [], "meta": {"next_cursor": None}})
     oa.fetch_query("q", {"from_year": 2000, "to_year": 2001, "types": ["article", "review"],
                          "mailto": "you@example.org"}, S())
@@ -124,3 +124,16 @@ def test_iter_queries_list_or_topics():
 def test_to_rows_keeps_topic_type_language():
     rows = oa.to_rows([{"id": "W1", "title": "t", "_topic": "A", "type": "review", "language": "ru"}], {})
     assert rows.loc[0, ["topic", "type", "language"]].tolist() == ["A", "review", "ru"]
+
+
+def test_api_key_sent_as_header_not_in_url():
+    seen = {}
+
+    class S:
+        def get(self, url, params, timeout, headers=None):
+            seen["params"], seen["headers"] = dict(params), dict(headers or {})
+            return FakeResp({"results": [], "meta": {"next_cursor": None}})
+    oa.fetch_query("q", {"from_year": 2000, "to_year": 2001, "api_key": "SECRET"}, S())
+    assert "SECRET" not in str(seen["params"]) and seen["headers"] == {"Authorization": "Bearer SECRET"}
+    oa.fetch_query("q", {"from_year": 2000, "to_year": 2001}, S())
+    assert seen["headers"] == {}
