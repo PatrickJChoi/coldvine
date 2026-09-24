@@ -1,5 +1,5 @@
 import pandas as pd
-from vitigaps.openalex import dedupe, fetch_query, reconstruct_abstract, score_record
+from vitigaps.openalex import _norm_title, dedupe, fetch_query, reconstruct_abstract, score_record
 
 
 def test_reconstruct_abstract():
@@ -15,6 +15,24 @@ def test_dedupe_by_doi_and_title():
         "year": [2010, 2010, 2012, 2012],
     })
     assert len(dedupe(df)) == 2
+
+
+def test_norm_title_any_script():
+    assert _norm_title("Same Title!") == _norm_title("same  title") == "sametitle"
+    assert _norm_title("Морозостойкость, Винограда") == "морозостойкостьвинограда"
+    assert _norm_title(None) == ""
+
+
+def test_dedupe_keeps_distinct_non_latin_and_untitled():
+    df = pd.DataFrame({
+        "openalex_id": ["W1", "W2", "W3", "W4", "W5", "W6"],
+        "doi": [None] * 6,
+        "title": ["Морозостойкость винограда", "Укрывная культура винограда",
+                  "山葡萄抗寒性", "山葡萄 抗寒性!", None, ""],
+        "year": [2015] * 6,
+    })
+    # W4 duplicates W3 after normalisation; untitled records can't be matched by title, so both stay.
+    assert list(dedupe(df)["openalex_id"]) == ["W1", "W2", "W3", "W5", "W6"]
 
 
 def test_score_needs_design_and_outcome():

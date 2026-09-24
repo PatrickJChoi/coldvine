@@ -113,13 +113,19 @@ def to_rows(records: list[dict], terms: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _norm_title(t) -> str:
+    """Case-folded letters and digits of any script (so Cyrillic/CJK titles don't collapse to '')."""
+    return "".join(ch for ch in t.casefold() if ch.isalnum()) if isinstance(t, str) else ""
+
+
 def dedupe(df: pd.DataFrame) -> pd.DataFrame:
-    """Drop duplicates by OpenAlex ID, then DOI, then normalised title+year."""
+    """Drop duplicates by OpenAlex ID, then DOI, then normalised title+year (titled records only)."""
     df = df.drop_duplicates("openalex_id")
     has_doi = df["doi"].notna()
     df = pd.concat([df[has_doi].drop_duplicates("doi"), df[~has_doi]])
-    norm = df["title"].str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
-    return df.loc[~(norm + df["year"].astype(str)).duplicated()].reset_index(drop=True)
+    norm = df["title"].map(_norm_title)
+    dup = (norm + "|" + df["year"].astype(str)).duplicated() & (norm != "")
+    return df.loc[~dup].reset_index(drop=True)
 
 
 def download_pdfs(df: pd.DataFrame, out_dir: Path, mailto: str) -> pd.Series:
