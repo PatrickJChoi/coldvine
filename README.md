@@ -31,6 +31,10 @@ config.yaml                 all settings for real runs
 src/vitigaps/openalex.py    search -> dedupe -> prioritised screening sheet (+ optional OA PDFs)
 src/vitigaps/meta.py        lnRR effect sizes, REML random effects, study-clustered meta-regression, forest plots
 src/vitigaps/climate.py     GST, Winkler GDD, Huglin, heat days, GFV-style veraison, suitability, adaptation comparison
+src/vitigaps/doi.py         check that cited DOIs resolve:  python -m vitigaps.doi NOVELTY_REPORT.md
+src/vitigaps/config.py      UTF-8 config loader (non-English search terms work on Windows)
+configs/phase1_novelty.yaml Phase 1 literature search (EN/RU/ZH); results in NOVELTY_REPORT.md + docs/phase1/
+RESEARCH_LOG.md, PARAM_SOURCES.md   decision log; every model parameter with its source and status
 data/extraction_template.csv + data/CODEBOOK.md    what to extract from each paper, and how
 data/cultivar_params.csv    PLACEHOLDER cultivar thresholds (replace before real use)
 scripts/metafor_check.R     cross-check in R (metafor + clubSandwich CR2)
