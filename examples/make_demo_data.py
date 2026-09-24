@@ -31,6 +31,8 @@ def fake_climate(years, warming, path):
         {"tasmax": (("time", "lat", "lon"), (tmean + dtr / 2).astype("float32")),
          "tasmin": (("time", "lat", "lon"), (tmean - dtr / 2).astype("float32"))},
         coords={"time": time, "lat": lat, "lon": lon})
+    for v in ds.data_vars:
+        ds[v].attrs["units"] = "degC"
     ds.to_netcdf(path)
 
 

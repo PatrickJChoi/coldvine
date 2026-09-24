@@ -42,9 +42,13 @@ climate:
   scenarios:
     baseline: "data/raw/climate/baseline_1981_2010.nc"
     ssp245_2050: "data/raw/climate/ssp245_2041_2070.nc"
+  # A scenario may also be a glob ("data/raw/climate/ssp245_*.nc") or a list of files; each file must
+  # hold both tmax and tmin. Separate per-variable files (usual for CMIP6) are handled in Phase 3.
   tmax_var: "tasmax"
   tmin_var: "tasmin"
   hemisphere: "N"                # "N" or "S"; S shifts the season so it doesn't split across calendar years
+  chunks: {time: -1, lat: 50, lon: 50}   # dask chunk sizes; keeps big grids out of memory
+  tol_missing_days: 2            # a cell with more missing days in a window gets NaN (e.g. sea cells)
   cultivar_params: "data/cultivar_params.csv"
   incumbent_cultivars: ["Pinot noir", "Chardonnay"]   # what is grown now (no-adaptation scenario)
   suitable_year_fraction: 0.8    # a cell is suitable if >= 80% of years meet all criteria
