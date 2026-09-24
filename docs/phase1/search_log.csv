@@ -1,0 +1,46 @@
+topic,query,run_utc,total_hits,fetched,budget_remaining,from_cache
+a_amurensis_dormancy,Vitis amurensis dormancy,2026-09-24T03:11:12+00:00,2048,200,980,False
+a_amurensis_dormancy,Vitis amurensis deacclimation,2026-09-24T03:11:14+00:00,437,200,970,False
+a_amurensis_dormancy,Vitis amurensis budbreak spring frost,2026-09-24T03:11:15+00:00,59,59,960,False
+a_amurensis_dormancy,Vitis amurensis hybrids cold hardiness,2026-09-24T03:11:16+00:00,1395,200,950,False
+a_amurensis_dormancy,amurensis chilling requirement grapevine,2026-09-24T03:11:17+00:00,772,200,940,False
+a_amurensis_dormancy,Vitis amurensis phenology climate,2026-09-24T03:11:19+00:00,814,200,930,False
+a_amurensis_dormancy,cold hardy interspecific grape hybrids spring frost damage,2026-09-24T03:11:20+00:00,1675,200,920,False
+a_amurensis_dormancy,Vitis riparia deacclimation budbreak,2026-09-24T03:12:42+00:00,63,63,910,False
+a_amurensis_dormancy,амурский виноград морозостойкость,2026-09-24T03:12:43+00:00,0,0,900,False
+a_amurensis_dormancy,амурский виноград весенние заморозки,2026-09-24T03:12:44+00:00,0,0,890,False
+a_amurensis_dormancy,Vitis amurensis покой,2026-09-24T03:12:45+00:00,2,2,880,False
+a_amurensis_dormancy,山葡萄 抗寒性,2026-09-24T03:12:46+00:00,928,200,870,False
+a_amurensis_dormancy,山葡萄 休眠,2026-09-24T03:12:47+00:00,677,200,860,False
+a_amurensis_dormancy,山葡萄 萌芽 晚霜,2026-09-24T03:12:47+00:00,25,25,850,False
+b_false_spring_trends,grapevine spring frost risk climate change,2026-09-24T03:12:50+00:00,2762,200,840,False
+b_false_spring_trends,false spring grapevine,2026-09-24T03:12:52+00:00,7188,200,830,False
+b_false_spring_trends,late frost risk viticulture future climate,2026-09-24T03:12:54+00:00,1786,200,820,False
+b_false_spring_trends,budburst frost damage vineyard warming trend,2026-09-24T03:12:55+00:00,289,200,810,False
+b_false_spring_trends,spring frost budbreak phenology model projection grapevine,2026-09-24T03:12:57+00:00,159,159,800,False
+b_false_spring_trends,false spring frost risk warming woody plants,2026-09-24T03:12:59+00:00,958,200,790,False
+b_false_spring_trends,виноград весенние заморозки изменение климата,2026-09-24T03:13:00+00:00,5,5,780,False
+b_false_spring_trends,葡萄 晚霜冻 气候变化,2026-09-24T03:13:01+00:00,23,23,770,False
+b_false_spring_trends,葡萄 霜冻 风险,2026-09-24T03:13:02+00:00,25,25,760,False
+c_buried_vines_snow,grapevine burial winter protection soil temperature,2026-09-24T03:13:04+00:00,165,165,750,False
+c_buried_vines_snow,buried grapevines snow cover,2026-09-24T03:13:07+00:00,820,200,740,False
+c_buried_vines_snow,vineyard snow cover soil temperature winter injury,2026-09-24T03:13:08+00:00,1470,200,730,False
+c_buried_vines_snow,hilling geotextile winter protection grapevine,2026-09-24T03:13:10+00:00,391,200,720,False
+c_buried_vines_snow,grapevine root freezing tolerance soil temperature,2026-09-24T03:13:11+00:00,4347,200,710,False
+c_buried_vines_snow,colder soils warmer world snow,2026-09-24T03:13:13+00:00,46751,200,700,False
+c_buried_vines_snow,snow cover decline soil freezing climate warming,2026-09-24T03:13:14+00:00,10696,200,690,False
+c_buried_vines_snow,укрывная культура винограда,2026-09-24T03:13:15+00:00,11,11,680,False
+c_buried_vines_snow,виноградарство Сибирь,2026-09-24T03:13:16+00:00,46,46,670,False
+c_buried_vines_snow,виноград Минусинск,2026-09-24T03:13:16+00:00,4,4,660,False
+c_buried_vines_snow,снежный покров температура почвы виноград,2026-09-24T03:13:17+00:00,46,46,650,False
+c_buried_vines_snow,葡萄 埋土防寒,2026-09-24T03:13:18+00:00,397,200,640,False
+c_buried_vines_snow,葡萄 埋土 越冬 地温,2026-09-24T03:13:19+00:00,387,200,630,False
+c_buried_vines_snow,埋土防寒 气候变化,2026-09-24T03:13:20+00:00,667,200,620,False
+c_buried_vines_snow,葡萄 根系 冻害 土壤温度,2026-09-24T03:13:21+00:00,83,83,610,False
+d_hardiness_models,dynamic thermal time model cold hardiness grapevine buds,2026-09-24T03:13:23+00:00,803,200,600,False
+d_hardiness_models,grapevine bud cold hardiness model,2026-09-24T03:13:25+00:00,2914,200,590,False
+d_hardiness_models,grapevine cold hardiness prediction machine learning,2026-09-24T03:13:26+00:00,415,200,580,False
+d_hardiness_models,grapevine buds differential thermal analysis LT50,2026-09-24T03:13:27+00:00,245,200,570,False
+d_hardiness_models,grapevine cold hardiness model validation,2026-09-24T03:13:28+00:00,2016,200,560,False
+d_hardiness_models,морозостойкость почек винограда,2026-09-24T03:13:29+00:00,31,31,550,False
+d_hardiness_models,葡萄 抗寒性 模型,2026-09-24T03:13:30+00:00,731,200,540,False

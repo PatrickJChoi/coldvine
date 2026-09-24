@@ -1,0 +1,78 @@
+# Phase 1 novelty check: OpenAlex search. Run:
+#   $env:PYTHONPATH="src"; .venv\Scripts\python -m vitigaps.openalex --config configs/phase1_novelty.yaml
+# Top 200 records per query by OpenAlex relevance. Results are cached per query in out_dir/cache.
+# The screening score only orders reading; inclusion is decided by reading titles/abstracts.
+
+openalex:
+  mailto: null
+  api_key: null                   # use env var OPENALEX_API_KEY if you have one
+  from_year: 1970
+  to_year: 2026
+  types: ["article", "review", "book-chapter", "dissertation", "preprint", "report"]
+  per_page: 200
+  max_records_per_query: 200
+  out_dir: "data/processed/phase1_novelty"
+  download_oa_pdfs: false
+
+  queries:
+    a_amurensis_dormancy:
+      - "Vitis amurensis dormancy"
+      - "Vitis amurensis deacclimation"
+      - "Vitis amurensis budbreak spring frost"
+      - "Vitis amurensis hybrids cold hardiness"
+      - "amurensis chilling requirement grapevine"
+      - "Vitis amurensis phenology climate"
+      - "cold hardy interspecific grape hybrids spring frost damage"
+      - "Vitis riparia deacclimation budbreak"
+      - "амурский виноград морозостойкость"
+      - "амурский виноград весенние заморозки"
+      - "Vitis amurensis покой"
+      - "山葡萄 抗寒性"
+      - "山葡萄 休眠"
+      - "山葡萄 萌芽 晚霜"
+    b_false_spring_trends:
+      - "grapevine spring frost risk climate change"
+      - "false spring grapevine"
+      - "late frost risk viticulture future climate"
+      - "budburst frost damage vineyard warming trend"
+      - "spring frost budbreak phenology model projection grapevine"
+      - "false spring frost risk warming woody plants"
+      - "виноград весенние заморозки изменение климата"
+      - "葡萄 晚霜冻 气候变化"
+      - "葡萄 霜冻 风险"
+    c_buried_vines_snow:
+      - "grapevine burial winter protection soil temperature"
+      - "buried grapevines snow cover"
+      - "vineyard snow cover soil temperature winter injury"
+      - "hilling geotextile winter protection grapevine"
+      - "grapevine root freezing tolerance soil temperature"
+      - "colder soils warmer world snow"
+      - "snow cover decline soil freezing climate warming"
+      - "укрывная культура винограда"
+      - "виноградарство Сибирь"
+      - "виноград Минусинск"
+      - "снежный покров температура почвы виноград"
+      - "葡萄 埋土防寒"
+      - "葡萄 埋土 越冬 地温"
+      - "埋土防寒 气候变化"
+      - "葡萄 根系 冻害 土壤温度"
+    d_hardiness_models:
+      - "dynamic thermal time model cold hardiness grapevine buds"
+      - "grapevine bud cold hardiness model"
+      - "grapevine cold hardiness prediction machine learning"
+      - "grapevine buds differential thermal analysis LT50"
+      - "grapevine cold hardiness model validation"
+      - "морозостойкость почек винограда"
+      - "葡萄 抗寒性 模型"
+
+  # Ordering only (see openalex.score_record). design = plant system, measure = process/method,
+  # outcome = climate/risk. Latin terms must start a word; Cyrillic/CJK match anywhere.
+  screening_terms:
+    design:  ["vitis", "grape", "vine", "viticult", "vineyard", "amurensis", "виноград", "葡萄", "山葡萄"]
+    measure: ["dormancy", "deacclimat", "acclimat", "hardiness", "LT50", "LTE", "budbreak", "budburst",
+              "bud break", "phenolog", "chill", "freez", "model", "soil temperature", "snow", "burial",
+              "buried", "hilling", "морозо", "покой", "укрыв", "снеж", "休眠", "抗寒", "萌芽", "埋土", "地温", "积雪"]
+    outcome: ["frost", "false spring", "climate change", "warming", "future", "projection", "trend",
+              "RCP", "SSP", "CMIP", "injury", "damage", "risk", "заморозк", "климат", "霜", "气候", "变暖", "冻害"]
+    exclude: ["transcriptom", "RNA-seq", "gene expression", "QTL", "genome-wide", "microRNA", "proteom",
+              "metabolom", "resveratrol", "wine aroma"]
