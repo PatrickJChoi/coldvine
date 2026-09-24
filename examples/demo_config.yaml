@@ -1,0 +1,19 @@
+# Runs on synthetic data from examples/make_demo_data.py
+meta:
+  input_csv: "data/raw/demo/meta_demo.csv"
+  out_dir: "outputs/demo/meta"
+  effect_size: "lnRR"
+  moderators: [stress_timing, stress_metric, hydraulic_class, hydraulic_class_source, climate_zone]
+  min_studies_per_level: 3
+climate:
+  scenarios:
+    baseline: "data/raw/demo/baseline.nc"
+    plus2C: "data/raw/demo/plus2C.nc"
+  tmax_var: "tasmax"
+  tmin_var: "tasmin"
+  hemisphere: "N"
+  cultivar_params: "data/cultivar_params.csv"
+  incumbent_cultivars: ["Pinot noir", "Chardonnay"]
+  suitable_year_fraction: 0.8
+  heat_day_threshold_c: 35.0
+  out_dir: "outputs/demo/climate"

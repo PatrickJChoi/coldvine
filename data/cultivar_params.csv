@@ -1,0 +1,16 @@
+# PLACEHOLDER VALUES FOR TESTING THE PIPELINE ONLY. Replace every row before real use.
+# fstar_veraison: thermal time (degC-days, base 0 C, summed from season DOY 60) to veraison.
+#   Source to use: Parker et al. GFV model papers (Agric. For. Meteorol. 2011; Int J Biometeorol 2013)
+#   and the later Grapevine Sugar-Ripeness model. Check whether they sum from DOY 60 and use base 0 C.
+# gst_min/gst_max: growing-season-temperature range where the cultivar ripens well
+#   (Jones 2006-style climate-maturity groupings; verify against the source you cite).
+# latest_veraison_doy and max_heat_days are YOUR modelling assumptions: justify them and run sensitivity.
+cultivar,fstar_veraison,gst_min,gst_max,latest_veraison_doy,max_heat_days,source
+Pinot noir,2450,14.0,16.5,235,5,PLACEHOLDER
+Chardonnay,2500,14.0,17.5,240,8,PLACEHOLDER
+Riesling,2550,13.0,16.5,245,5,PLACEHOLDER
+Tempranillo,2650,16.0,19.0,245,15,PLACEHOLDER
+Syrah,2700,16.0,19.5,245,15,PLACEHOLDER
+Cabernet Sauvignon,2800,16.5,19.5,250,15,PLACEHOLDER
+Grenache,2850,17.0,20.5,255,25,PLACEHOLDER
+Mourvedre,2950,17.5,21.0,260,25,PLACEHOLDER

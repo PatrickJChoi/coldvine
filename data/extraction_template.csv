@@ -1,0 +1,1 @@
+study_id,doi,year,country,site,climate_zone,cultivar,hydraulic_class,hydraulic_class_source,season,outcome,treatment_label,control_label,stress_metric,stress_value_mpa,stress_timing,mean_t,sd_t,se_t,n_t,mean_c,sd_c,se_c,n_c,units,data_source,extractor,notes

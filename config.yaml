@@ -1,0 +1,51 @@
+# viti-gaps configuration. Paths are relative to the repo root.
+
+openalex:
+  mailto: "you@example.org"      # REQUIRED: puts you in OpenAlex's polite pool
+  api_key: null                  # set if your OpenAlex plan issues one (check current API docs)
+  from_year: 1995
+  to_year: 2026
+  per_page: 200
+  max_records_per_query: 5000
+  # Each query is run separately and results are de-duplicated.
+  queries:
+    - "grapevine deficit irrigation anthocyanin"
+    - "Vitis vinifera regulated deficit irrigation berry composition"
+    - "grapevine water stress stem water potential wine quality"
+    - "grapevine isohydric anisohydric"
+    - "vineyard sustained deficit irrigation yield"
+  # Terms used to score records for screening priority (case-insensitive regex).
+  screening_terms:
+    design:   ["deficit irrigation", "water stress", "irrigation treatment", "RDI", "SDI", "partial rootzone"]
+    measure:  ["stem water potential", "leaf water potential", "predawn", "stomatal conductance"]
+    outcome:  ["anthocyanin", "phenolic", "yield", "berry weight", "soluble solids", "Brix", "sensory"]
+    exclude:  ["review", "meta-analysis", "table grape", "model simulation only"]
+  out_dir: "data/processed/openalex"
+  download_oa_pdfs: false        # true = fetch open-access PDFs for extraction
+
+meta:
+  input_csv: "data/extraction_template.csv"
+  out_dir: "outputs/meta"
+  effect_size: "lnRR"            # log response ratio: ln(mean_treatment / mean_control)
+  # Moderators tested one at a time with study-clustered robust SEs.
+  moderators:
+    - stress_timing
+    - stress_metric
+    - hydraulic_class
+    - hydraulic_class_source
+    - climate_zone
+  min_studies_per_level: 3
+
+climate:
+  # Each scenario is a NetCDF file with daily tasmax/tasmin (degC) on (time, lat, lon).
+  scenarios:
+    baseline: "data/raw/climate/baseline_1981_2010.nc"
+    ssp245_2050: "data/raw/climate/ssp245_2041_2070.nc"
+  tmax_var: "tasmax"
+  tmin_var: "tasmin"
+  hemisphere: "N"                # "N" or "S"; S shifts the season so it doesn't split across calendar years
+  cultivar_params: "data/cultivar_params.csv"
+  incumbent_cultivars: ["Pinot noir", "Chardonnay"]   # what is grown now (no-adaptation scenario)
+  suitable_year_fraction: 0.8    # a cell is suitable if >= 80% of years meet all criteria
+  heat_day_threshold_c: 35.0
+  out_dir: "outputs/climate"
