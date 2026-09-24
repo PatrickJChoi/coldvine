@@ -88,3 +88,14 @@ Entries marked **[decision pending]** track methodological questions to evaluate
 - Environment note: the `.venv` base interpreter is Python 3.12.7 from the Mambaforge install (the `py -3.12` launcher target).
 
 ---
+
+## 2026-09-23: Phase 1 decisions and synthesis
+
+| Decision | Consequence / follow-up |
+|---|---|
+| **Project A reframed:** the question is now about **winter temperature variability (steady vs fluctuating)**. Use **cold-hardy hybrids as stand-ins**; use *V. amurensis* only if data turn up. | Winter-variability metric to be defined before Phase 4. Stand-in cultivars should be hybrids with measured hardiness data (NYUS.2 / VineColD). Whether they have *amurensis* ancestry needs a pedigree check (VIVC) in Phase 4. |
+| Check whether Campos-Arguedas et al. 2026 shared code/data. | **Yes:** github.com/apkovaleski/VitisPhenology (R; NYUS.1 + PhenoFlex; 329 budbreak records from 8 sites, 1955-2023; weather). **No licence file**, so reuse needs permission. Can implement NYUS.1 independently from the published description (Kovaleski et al. 2023). Pipeline uses the Dynamic chill model (chillR). Sites: Lower Franconia, Colmar, Niagara, Lewisburg PA, Vassal, Montreuil-Bellay, Portland NY, Bordeaux. None in Asia or Russia. |
+| Drafted inquiry email to the Cornell/USDA group. | Draft at `drafts/email_londo_kovaleski_amurensis_data.md` (git-ignored). Asks for *V. amurensis* LTE data, a licence or permission for VitisPhenology, and hybrid datasets. Note: Kovaleski is now at UW-Madison (OpenAlex metadata). |
+| **Project B is now the priority**, pending acquisition of Zhu et al. 2019 PDF. | Mound representation deferred to Phase 4. **Candidate calibration source: Wang Jing et al. 2022** (Ningxia burial trial: +0.2 to +2.7 °C at 20 cm under 60 cm of soil). Already listed in PARAM_SOURCES.md. |
+| PDFs go in `literature/` (git-ignored). Direct eLIBRARY/CNKI access unavailable; search CyberLeninka manually. | `.gitignore` updated. |
+| Tested `OPENALEX_API_KEY` configuration. | Key was initially set only in a transient terminal session; verified searches continue to work keyless within budget. |
