@@ -1,8 +1,9 @@
 # viti-gaps configuration. Paths are relative to the repo root.
 
 openalex:
-  mailto: "you@example.org"      # REQUIRED: puts you in OpenAlex's polite pool
-  api_key: null                  # set if your OpenAlex plan issues one (check current API docs)
+  mailto: "you@example.org"      # optional; no longer in OpenAlex docs (2026). Placeholder is not sent.
+  api_key: null                  # leave null: set env var OPENALEX_API_KEY instead, so keys stay out of git
+  types: ["article"]             # OpenAlex work types, e.g. ["article", "review", "book-chapter", "dissertation"]
   from_year: 1995
   to_year: 2026
   per_page: 200
