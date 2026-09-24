@@ -1,0 +1,50 @@
+# Study regions. DRAFT (2026-09-24): initial box definitions.
+# site: town coordinates from the Open-Meteo geocoding API (2026-09-24).
+# utc_offset_h: local STANDARD time (no daylight saving), from the IANA tz database via Python zoneinfo;
+#   used for daily Tmin/Tmax (decision 2026-09-24).
+# box: [north, west, south, east] in degrees, longitudes -180..180 (the CDS "area" order).
+# limiting: the limiting factors named in the project brief.
+
+regions:
+  tampa:
+    name: "Tampa, FL"
+    site: {lat: 27.9475, lon: -82.4584}
+    tz: "America/New_York"
+    utc_offset_h: -5
+    box: [28.5, -83.0, 27.5, -82.0]        # 1 x 1 deg around the city; includes Tampa Bay (sea cells masked)
+    limiting: ["Pierce's disease (little winter curing)", "low winter chill"]
+  finger_lakes:
+    name: "Ithaca / Finger Lakes, NY"
+    site: {lat: 42.4406, lon: -76.4966}
+    tz: "America/New_York"
+    utc_offset_h: -5
+    box: [43.0, -77.5, 42.0, -76.0]        # 1 x 1.5 deg: the main Finger Lakes (Keuka, Seneca, Cayuga)
+    limiting: ["winter bud cold injury", "spring frost"]
+  santa_cruz_mtns:
+    name: "Santa Cruz Mountains (Palo Alto - Santa Cruz), CA"
+    site: {lat: 37.4419, lon: -122.1430}   # Palo Alto; Santa Cruz town is 36.9741, -122.0308
+    tz: "America/Los_Angeles"
+    utc_offset_h: -8
+    box: [37.5, -122.4, 36.9, -121.8]      # 0.6 x 0.6 deg spanning the range between the two towns
+    limiting: ["heat extremes", "drought", "Pierce's disease"]
+  primorsky:
+    name: "Primorsky Krai near Vladivostok"
+    site: {lat: 43.1056, lon: 131.8735}
+    tz: "Asia/Vladivostok"
+    utc_offset_h: 10
+    box: [44.5, 131.0, 42.5, 133.0]        # 2 x 2 deg: southern Primorye incl. Ussuriysk area
+    limiting: ["extreme cold"]
+  minusinsk:
+    name: "Minusinsk Basin, southern Siberia"
+    site: {lat: 53.7012, lon: 91.7080}
+    tz: "Asia/Krasnoyarsk"
+    utc_offset_h: 7
+    box: [54.5, 90.5, 53.0, 93.0]          # 1.5 x 2.5 deg first guess; refine with a basin outline / elevation mask
+    limiting: ["extreme cold", "buried (covered) viticulture"]
+  mountain_grove:
+    name: "Southern Missouri (Mountain Grove)"
+    site: {lat: 37.1306, lon: -92.2635}
+    tz: "America/Chicago"
+    utc_offset_h: -6
+    box: [37.6, -92.8, 36.6, -91.8]        # 1 x 1 deg; comparison site for Kovacs et al. 2003
+    limiting: ["spring frost after early budbreak (Kovacs et al. 2003)"]

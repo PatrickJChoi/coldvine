@@ -142,3 +142,34 @@ Entries marked **[decision pending]** track methodological questions to evaluate
 | **Daily Tmin/Tmax use local standard time** (fixed UTC offset, no daylight saving) for each region. | The Phase 3 plan must specify how to get this (Copernicus daily-statistics time-zone option vs aggregating hourly data directly) and what each costs in download size. |
 | Left email blank for OpenAlex (`mailto` stays blank); set the API key in system environment. | No code change needed; reads `OPENALEX_API_KEY` if present. |
 | Sent inquiry email to Kovaleski and Londo. | Awaiting response. |
+
+## 2026-09-24: xclim bug check
+
+- **Genuine and unreported.** In the "huglin" branch of `huglin_day_length_latitude_coefficient`, north of 50° the code sets k = `cap_value + 1`. The function's own docstring, its "interpolated" branch, the `huglin_index` docs, and the intent stated in PR #2207 ("arbitrary value for extreme latitudes (e.g. np.nan, 1.0, 1.08)") all say k = `cap_value`.
+- Introduced by PR #2207 (merged 2025-07-29), so **affected releases are 0.58.0-0.62.0 (latest)**. Still present on `main` (`src/xclim/compute/helpers.py`).
+- Also affects `biologically_effective_degree_days(method="huglin")`.
+- Missed by tests: the helper test uses `cap_value=np.nan` for "huglin" (NaN + 1 = NaN). The `huglin_index` regression values for "huglin" with cap 1.0 were probably produced by the buggy code.
+- GitHub search (open and closed issues/PRs for huglin, cap_value, latitude coefficient, day length coefficient, BEDD) found no report.
+- Minimal example run as written on 0.62.0. Drafted issue report at `drafts/xclim_issue_huglin_cap_value.md` ready to submit upstream.
+
+## 2026-09-24: Phase 3: data plan (no downloads beyond two small test cut-outs)
+
+Deliverable: `DATA_PLAN.md`. Draft regions: `configs/regions.yaml`. Sizes: `scripts/estimate_data_sizes.py` -> `docs/phase3/size_estimates.csv`.
+
+### Findings
+- **Local standard time is available server-side:** CDS `derived-era5-land-daily-statistics` has `time_zone` (UTC-12...+14, whole hours) and `frequency=1_hourly`. It includes t2m, snow depth, SWE and soil temperature levels 1-4.
+- CDS request cost (public costing endpoint): daily statistics = days x variables, limit 400; hourly = hours x variables (x2 for NetCDF), limit 12,000. The bounding box doesn't affect cost.
+- ERA5-Land has no max/min temperature variables: daily extremes come from 24 hourly values under either route.
+- Sizes (6 draft boxes, 1950-2025): daily route **0.74 GB** / 2,280 requests; hourly **7.1 GB** GRIB / **14.1 GB** NetCDF.
+- NEX-GDDP-CMIP6 v2.0: 31 of 35 models complete (hist + SSP2-4.5 + SSP5-8.5, tasmax + tasmin). Calendars vary by model (proleptic_gregorian / 365_day / 360_day). Lon 0-360. BCSD to GMFD. NASA NCSS subsetting tested (72 kB/yr/box).
+- ISIMIP3b: 12 models (SSP2-4.5 only in the secondary tier); 0.5° (Santa Cruz = 1 cell); proleptic_gregorian; includes prsn; CC0 with credit/co-authorship terms. `cutout_bbox` tested (31 s); ~2 kB/day of storage overhead.
+- **No bias-adjusted product has snow depth or soil temperature.** Raw CMIP6 daily: snd 1 model; snw 19-20; tsl 8. Exactly 5 models have both snw and tsl in both SSPs (AWI-ESM-1-REcoM, HadGEM3-GC31-LL, IPSL-CM6A-LR, MPI-ESM1-2-LR, UKESM1-0-LL). (Correction: initial count was four; AWI-ESM-1-REcoM was initially overlooked.)
+- Future products are probably on UTC days (references GMFD/W5E5; **not yet confirmed**), unlike the local-standard-time historical data.
+
+### Open decisions
+- Finalize region boxes (the Minusinsk box is a first iteration).
+- ERA5-Land route: daily statistics (recommended) vs hourly; whether to add soil daily minima and level 3.
+- Future product: pilot NEX vs ISIMIP on Finger Lakes 1985-2014 (recommended); model set (suggested: GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL).
+- **Project B future snow/soil method (B1-B4):** select preferred method.
+- Day-definition mismatch handling: (i) accept or (ii) re-adjust futures to local-time ERA5-Land. To be decided after confirming the references' day definition.
+- Set up CDS account, accept licence, and configure API token.

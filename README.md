@@ -37,6 +37,9 @@ configs/phase1_novelty.yaml Phase 1 literature search (EN/RU/ZH); results in NOV
 scripts/check_indices_real_cell.py   GDD/Huglin for a real ERA5-Land cell vs a hand loop and xclim (docs/phase2/)
 scripts/benchmark_memory.py          peak memory, whole grid vs dask-chunked
 data/DATA_SOURCES.md        where every dataset came from, when, and under what terms
+DATA_PLAN.md                Phase 3 plan: sources, variables, sizes, access
+configs/regions.yaml        the six study regions: site, bounding box, local standard UTC offset (draft)
+scripts/estimate_data_sizes.py       download sizes / request counts per region and source
 RESEARCH_LOG.md, PARAM_SOURCES.md   decision log; every model parameter with its source and status
 data/extraction_template.csv + data/CODEBOOK.md    what to extract from each paper, and how
 data/cultivar_params.csv    PLACEHOLDER cultivar thresholds (replace before real use)
