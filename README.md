@@ -47,7 +47,7 @@ examples/                   synthetic data generator + demo config
 ## Workflow 1: systematic review and meta-analysis
 
 1. **Register a protocol first** (OSF). Fix the question, inclusion criteria, outcomes, and moderators before you see results.
-2. `make search` after setting `openalex.mailto` in `config.yaml`. Produces `screening.csv` sorted by a transparent keyword priority score, plus `search_log.csv` for your PRISMA diagram. OpenAlex's access terms have been changing, so check its current API docs and set `api_key` if needed.
+2. `make search`. Produces `screening.csv` sorted by a transparent keyword priority score, plus `search_log.csv` for your PRISMA diagram. Works without a key (throttled, 1000 credits/day as of 2026-09); a free OpenAlex key raises the budget 10x. Set it as the environment variable `OPENALEX_API_KEY`, never in `config.yaml`. `mailto` is optional.
 3. **Screen by hand.** The score only orders the queue. Also search Web of Science/Scopus if you can, and hand-search reference lists; OpenAlex alone will miss some papers.
 4. **Extract** into `data/extraction_template.csv` following `data/CODEBOOK.md`. Every number must be checked against the paper, and 20% should be double-extracted.
 5. `make meta`. Outputs per outcome: pooled % change, I², Egger-type small-study test (at ≥10 studies), and moderator tables with cluster-robust tests.
