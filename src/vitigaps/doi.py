@@ -59,7 +59,7 @@ def check_dois(dois: list[str], session: requests.Session | None = None) -> pd.D
         rows.append({"doi": normalize_doi(d), "status": status, "target": url,
                      "checked_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
         time.sleep(0.2)
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["doi", "status", "target", "checked_utc"])
 
 
 def main(argv=None):

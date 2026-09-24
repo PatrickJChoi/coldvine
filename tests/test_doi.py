@@ -38,3 +38,8 @@ def test_check_dois_network_error_is_not_reported_as_missing(monkeypatch):
     monkeypatch.setattr("vitigaps.doi.time.sleep", lambda s: None)
     res = check_dois(["10.1/ok", "10.1/missing", "10.1/boom"], S())
     assert res.status.tolist() == ["resolves", "NOT FOUND", "error: ConnectionError"]
+
+
+def test_check_dois_empty_list_has_columns():
+    res = check_dois([], S())
+    assert list(res.columns) == ["doi", "status", "target", "checked_utc"] and len(res) == 0
