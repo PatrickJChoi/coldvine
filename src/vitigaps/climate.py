@@ -61,14 +61,15 @@ def open_climate(path, chunks: dict | None = None) -> xr.Dataset:
         path = sorted(glob.glob(path))
         if not path:
             raise FileNotFoundError(f"No files match {path!r}")
+    # Chunks must be given at open time: rechunking afterwards would first read each (often
+    # unchunked, i.e. whole-variable) on-disk block into memory. Translate to the file's own names.
+    back = {v: k for k, v in _RENAME.items()}
+    file_chunks = {} if not chunks else {n: c for k, c in chunks.items() for n in (k, back.get(k)) if n}
     if isinstance(path, (list, tuple)):
-        ds = xr.open_mfdataset([str(p) for p in path], combine="by_coords", chunks={})
+        ds = xr.open_mfdataset([str(p) for p in path], combine="by_coords", chunks=file_chunks)
     else:
-        ds = xr.open_dataset(path, chunks={})
-    ds = ds.rename({k: v for k, v in _RENAME.items() if k in ds.dims or k in ds.coords})
-    if chunks:
-        ds = ds.chunk({k: v for k, v in chunks.items() if k in ds.dims})
-    return ds
+        ds = xr.open_dataset(path, chunks=file_chunks)
+    return ds.rename({k: v for k, v in _RENAME.items() if k in ds.dims or k in ds.coords})
 
 
 def to_celsius(da: xr.DataArray) -> xr.DataArray:
@@ -130,9 +131,9 @@ def huglin_k(lat: xr.DataArray) -> xr.DataArray:
 # ---------------------------------------------------------------- indices
 def season_indices(ds: xr.Dataset, fstar: dict[str, float], heat_thr=35.0,
                    hemisphere: str = "N", tol_missing_days: int = 2) -> xr.Dataset:
-    """Indices per season-year (lazy if the input is dask-backed). Season-years whose time axis
-    lacks more than `tol_missing_days` growing-season days are dropped; cells with more than that
-    many missing values in a window get NaN."""
+    """Indices per season-year, computed one season-year at a time (dask-backed input is read
+    chunk by chunk). Season-years whose time axis lacks more than `tol_missing_days`
+    growing-season days are dropped; cells with more than that many missing values get NaN."""
     cal = ds["time"].dt.calendar
     need = {name: window_days(cal, mo, hemisphere) - tol_missing_days
             for name, mo in (("gs", GS_MONTHS), ("hi", HI_MONTHS), ("gfv", (GFV_START_MONTH, 12)))}
@@ -159,7 +160,9 @@ def season_indices(ds: xr.Dataset, fstar: dict[str, float], heat_thr=35.0,
         for cv, F in fstar.items():
             first = g["sdoy"].where(tt >= F).min("time")        # NaN if never reached
             rec[f"ver_doy|{cv}"] = first.where(ok_gfv)
-        out.append(xr.Dataset(rec).expand_dims(syear=[yr]))
+        # Finish each season-year before the next: memory then scales with one year of the grid,
+        # not the whole record (computing all years in one dask graph held many years at once).
+        out.append(xr.Dataset(rec).compute().expand_dims(syear=[yr]))
     if not out:
         raise ValueError("No complete growing seasons found; check time coverage and hemisphere.")
     return xr.concat(out, "syear")
@@ -224,7 +227,7 @@ def run(cfg: dict) -> pd.DataFrame:
         ds = add_season_coords(load_scenario(path, cfg["tmax_var"], cfg["tmin_var"], cfg.get("chunks")),
                                cfg["hemisphere"])
         idx = season_indices(ds, fstar, cfg["heat_day_threshold_c"], cfg["hemisphere"],
-                             cfg.get("tol_missing_days", 2)).compute()   # small: years x cells
+                             cfg.get("tol_missing_days", 2))
         idx.to_netcdf(out / f"indices_{name}.nc")
         suit[name] = suitability(idx, params, cfg["suitable_year_fraction"])
         w = np.cos(np.deg2rad(idx["lat"]))

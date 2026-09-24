@@ -131,7 +131,7 @@ def test_load_scenario_units_era5_names_and_warning(tmp_path):
         assert np.allclose(load_scenario(_write(ds + 273.15, tmp_path / "n.nc", None)).tmean, 20.0)
 
 
-def test_dask_chunked_is_lazy_and_matches_eager(tmp_path):
+def test_dask_chunked_matches_eager(tmp_path):
     rng = np.random.default_rng(1)
     ds = const_ds(15.0, lat=(40.0, 41.0, 42.0), lon=(0.0, 1.0))
     ds["tmax"] = ds.tmax + rng.normal(0, 4, ds.tmax.shape)
@@ -140,9 +140,8 @@ def test_dask_chunked_is_lazy_and_matches_eager(tmp_path):
     lazy = load_scenario(_write(ds, tmp_path / "r.nc", "degC"), chunks={"time": -1, "lat": 1, "lon": 1})
     assert lazy.tmax.chunks is not None
     idx_lazy = season_indices(add_season_coords(lazy), {"X": 1500.0})
-    assert idx_lazy.GDD.chunks is not None                               # nothing computed yet
     idx_eager = season_indices(add_season_coords(ds), {"X": 1500.0})
-    xr.testing.assert_allclose(idx_lazy.compute(), idx_eager)
+    xr.testing.assert_allclose(idx_lazy, idx_eager)
 
 
 def test_multi_file_glob_equals_single_file(tmp_path):

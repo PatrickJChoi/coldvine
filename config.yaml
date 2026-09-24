@@ -47,7 +47,7 @@ climate:
   tmax_var: "tasmax"
   tmin_var: "tasmin"
   hemisphere: "N"                # "N" or "S"; S shifts the season so it doesn't split across calendar years
-  chunks: {time: -1, lat: 50, lon: 50}   # dask chunk sizes; keeps big grids out of memory
+  chunks: {time: 366, lat: 50, lon: 50}  # dask chunks (~1 year x 50x50 cells); keeps big grids out of memory
   tol_missing_days: 2            # a cell with more missing days in a window gets NaN (e.g. sea cells)
   cultivar_params: "data/cultivar_params.csv"
   incumbent_cultivars: ["Pinot noir", "Chardonnay"]   # what is grown now (no-adaptation scenario)
