@@ -1,0 +1,5 @@
+# Keep LF line endings in the repo on every OS (Makefile recipes and shell scripts need them).
+* text=auto eol=lf
+*.nc binary
+*.png binary
+*.pdf binary

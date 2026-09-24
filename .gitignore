@@ -6,3 +6,4 @@ data/processed/*
 outputs/*
 !**/.gitkeep
 *.nc
+.venv/
