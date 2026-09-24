@@ -132,3 +132,13 @@ Entries marked **[decision pending]** track methodological questions to evaluate
 - Separate per-variable files (CMIP6 tasmax/tasmin, ERA5-Land daily-statistics products), longitude conventions (0-360 vs ±180), and local vs UTC day boundaries: Phase 3.
 
 ---
+
+## 2026-09-24: Phase 2 decisions
+
+| Decision | Consequence / follow-up |
+|---|---|
+| **Huglin k north of 50°: keep 1.06.** Huglin's table stops at 50°, so hold the last tabulated value. | Applies only to Minusinsk (~53.7 N). Recorded in PARAM_SOURCES.md and the `huglin_k` docstring. State it in any write-up that uses Huglin for Minusinsk. |
+| xclim: Draft a bug report after checking docs and existing issues. | Draft in `drafts/` (git-ignored) ready to submit upstream. |
+| **Daily Tmin/Tmax use local standard time** (fixed UTC offset, no daylight saving) for each region. | The Phase 3 plan must specify how to get this (Copernicus daily-statistics time-zone option vs aggregating hourly data directly) and what each costs in download size. |
+| Left email blank for OpenAlex (`mailto` stays blank); set the API key in system environment. | No code change needed; reads `OPENALEX_API_KEY` if present. |
+| Sent inquiry email to Kovaleski and Londo. | Awaiting response. |

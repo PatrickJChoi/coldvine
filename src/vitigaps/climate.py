@@ -119,7 +119,8 @@ def window_days(calendar: str, months: tuple[int, int], hemisphere: str = "N") -
 
 def huglin_k(lat: xr.DataArray) -> xr.DataArray:
     """Day-length coefficient for the Huglin index by absolute latitude band.
-    The published table covers 40-50 deg; >50 deg keeps 1.06 (extrapolation, e.g. Minusinsk)."""
+    Huglin's table stops at 50 deg; above that we hold the last value, 1.06 (PI decision
+    2026-09-24; affects Minusinsk, ~53.7 N). See PARAM_SOURCES.md."""
     a = np.abs(lat)
     return xr.where(a <= 40, 1.00,
            xr.where(a <= 42, 1.02,
