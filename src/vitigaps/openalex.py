@@ -21,7 +21,8 @@ from pathlib import Path
 
 import pandas as pd
 import requests
-import yaml
+
+from vitigaps.config import load_config
 
 API = "https://api.openalex.org/works"
 SELECT = ",".join([
@@ -147,7 +148,7 @@ def main(argv=None):
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--download-pdfs", action="store_true")
     a = ap.parse_args(argv)
-    cfg = yaml.safe_load(open(a.config))["openalex"]
+    cfg = load_config(a.config, "openalex")
     if not cfg.get("mailto") or "example" in cfg["mailto"]:
         raise SystemExit("Set openalex.mailto in config.yaml to your real email first.")
     out = Path(cfg["out_dir"]); out.mkdir(parents=True, exist_ok=True)

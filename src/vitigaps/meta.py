@@ -23,8 +23,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import yaml
 from scipy import optimize, stats
+
+from vitigaps.config import load_config
 
 
 # ---------------------------------------------------------------- effect sizes
@@ -201,7 +202,7 @@ def main(argv=None):
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--input", help="override meta.input_csv")
     a = ap.parse_args(argv)
-    cfg = yaml.safe_load(open(a.config))["meta"]
+    cfg = load_config(a.config, "meta")
     df = pd.read_csv(a.input or cfg["input_csv"])
     S, M = run(df, cfg["moderators"], cfg["min_studies_per_level"], Path(cfg["out_dir"]))
     pd.set_option("display.width", 160)

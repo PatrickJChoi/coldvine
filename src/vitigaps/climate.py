@@ -31,7 +31,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xarray as xr
-import yaml
+
+from vitigaps.config import load_config
 
 GS_START, GS_END = 91, 304     # ~Apr 1 .. Oct 31 in season-day-of-year
 HI_END = 273                   # ~Sep 30
@@ -190,7 +191,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="config.yaml")
     a = ap.parse_args(argv)
-    res = run(yaml.safe_load(open(a.config))["climate"])
+    res = run(load_config(a.config, "climate"))
     print(res.round(3).to_string(index=False))
 
 
