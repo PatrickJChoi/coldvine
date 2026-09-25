@@ -66,6 +66,13 @@ extremes.
 **Recommendation: A.** If Phase 4 wants frost *duration*, add **hourly 2 m temperature only, for spring
 months only** (roughly March–June), a fraction of option B's size, as a separate later request.
 
+**Measured 2026-09-25:** one request (t2m daily maximum, January 2001, Finger Lakes box, `utc-05:00`)
+took **188 s** end to end (mostly queue) and returned **35.6 kB** for 16 × 11 = 176 cells × 31 days (6.5 B/value,
+mostly file header; a full-year request should approach the 4 B/value assumed below). **At ~3 min per request, the
+2,280 requests of option A would take ~5 days one after another**, so requests must run in parallel within the CDS
+per-user limits (to be measured in the pilot). The file uses `valid_time`/`latitude`/`longitude`, K, and an
+extra `number` coordinate, all of which `climate.load_scenario` already handles.
+
 Request limits and costs were read from the public CDS costing endpoint (2026-09-24). The bounding box does not
 change the cost; days × variables does. ERA5-Land hourly NetCDF costs twice GRIB. **Real byte sizes
 need your account to measure.** The figures assume 4 bytes per value uncompressed, so they are upper bounds.
@@ -151,7 +158,7 @@ Anything above 1 GB (ISIMIP full, hourly ERA5-Land, whole raw files) needs your 
 
 ## 7. Proposed order
 
-1. You create the CDS account, accept the ERA5-Land licence, and put the token in `%USERPROFILE%\.cdsapirc`.
+1. ~~CDS account, licence, token~~ **Done 2026-09-25** (created account; CC-BY licence accepted and token saved to `%USERPROFILE%\.cdsapirc`; authentication verified).
 2. **Pilot, Finger Lakes:** ERA5-Land daily statistics for 1985–2014 (~40 MB; measures real sizes and request
    times), plus the NEX and ISIMIP historical pilots (~240 MB). Compare winter variability.
 3. With your model and product choice: full ERA5-Land download (0.74 GB) and the chosen future product.

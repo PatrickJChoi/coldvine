@@ -1,5 +1,7 @@
-# Exact versions verified on 2026-09-23 (Python 3.12.7, Windows 11): full test suite passes, demo runs.
+# Exact versions verified on 2026-09-25 (Python 3.12.7, Windows 11): full test suite passes, demo runs.
 # Regenerate after an intentional upgrade:  .venv/Scripts/python -m pip freeze > requirements-lock.txt
+attrs==26.1.0
+cdsapi==0.7.7
 certifi==2026.7.22
 cftime==1.6.5
 charset-normalizer==3.5.1
@@ -9,6 +11,7 @@ colorama==0.4.6
 contourpy==1.4.0
 cycler==0.12.1
 dask==2026.8.0
+ecmwf-datastores-client==0.5.3
 fonttools==4.66.0
 fsspec==2026.9.0
 idna==3.20
@@ -16,6 +19,7 @@ iniconfig==2.3.0
 kiwisolver==1.5.1
 locket==1.0.0
 matplotlib==3.11.2
+multiurl==0.3.9
 netCDF4==1.7.4
 numpy==2.5.3
 packaging==26.3
@@ -27,11 +31,14 @@ Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.1.1
 python-dateutil==2.9.0.post0
+pytz==2026.4
 PyYAML==6.0.3
 requests==2.34.2
 scipy==1.18.1
 six==1.17.0
 toolz==1.1.0
+tqdm==4.70.1
+typing_extensions==4.16.0
 tzdata==2026.4
 urllib3==2.8.0
 xarray==2026.7.0

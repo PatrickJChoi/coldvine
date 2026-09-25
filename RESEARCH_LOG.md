@@ -173,3 +173,18 @@ Deliverable: `DATA_PLAN.md`. Draft regions: `configs/regions.yaml`. Sizes: `scri
 - **Project B future snow/soil method (B1-B4):** select preferred method.
 - Day-definition mismatch handling: (i) accept or (ii) re-adjust futures to local-time ERA5-Land. To be decided after confirming the references' day definition.
 - Set up CDS account, accept licence, and configure API token.
+
+## 2026-09-25: Copernicus CDS access set up
+
+| Action | Detail |
+|---|---|
+| Created CDS account and configured API token. | Token obtained from cds.climate.copernicus.eu/how-to-api and saved to `%USERPROFILE%\.cdsapirc` (outside the repo; never committed). |
+| Accepted ERA5-Land data licence. | Accepted CC-BY licence on `derived-era5-land-daily-statistics` and `reanalysis-era5-land` pages. Account accepted licences via API: `cc-by` (rev 1), `terms-of-use-cds` (rev 11), `data-protection-privacy-statement` (rev 24). |
+| Installed `cdsapi` 0.7.7 (+ `ecmwf-datastores-client` 0.5.3). Pinned in requirements. | Authentication check: OK. Note: `ecmwf-datastores-client` alone looks for `~/.ecmwfdatastoresrc`; using `cdsapi` / passing url+key explicitly avoids needing a second token file. |
+| One test request (t2m daily max, Jan 2001, Finger Lakes box, `utc-05:00`) | **188 s** (mostly queue), **35.6 kB**, 176 cells as predicted, K, `valid_time`/`latitude`/`longitude` + `number`. Mean Tmax -0.85 °C. Deleted after inspection. |
+
+### Consequence for the plan
+- At ~3 min per request, option A's 2,280 requests would take ~5 days run one after another, so downloads must run in parallel. The CDS per-user concurrency limit is still to be measured in the pilot.
+- To verify during the pilot: that `time_zone` really shifts the day window (compare `utc-05:00` vs `utc+00:00` for the same month, and against daily max/min computed from hourly data).
+
+---
