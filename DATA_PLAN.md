@@ -1,5 +1,48 @@
 # Data plan (Phase 3)
 
+## ▶ Update 2 (2026-09-26, later): day definitions, stations, Minusinsk and Primorsky pilots
+
+**Day definitions of the future products.** CMIP6 daily files use 00–24 UTC model days (MPI-ESM1-2-HR
+`time_bnds` 0–1 day; CF default UTC). NEX and ISIMIP inherit their day-to-day sequence from these. **ISIMIP's
+reference W5E5 is on UTC days, tested empirically:** its day-to-day changes match ERA5-Land hours aggregated
+at offset 0 (Tmax r = 0.951) better than on local days (0.888) (`docs/phase3/w5e5_day_definition_test.csv`).
+**NEX's reference GMFD:** day definition undocumented; testing it needs ~1.8 GB (one year of 0.25° Tmax and Tmin
+files). **[PI]**
+
+**GHCN-Daily stations, DJF 1986–2014** (`scripts/station_compare.py`; windows detected per station and
+decade; full tables `docs/phase3/stations_*`). "ERA5-L" = ERA5-Land on the station's own window;
+NEX/ISIMIP = the 5 models at the cell containing the station, compared with the station translated to UTC days.
+
+| Region (stations) | ERA5-L vs station: day-to-day SD of Tmin | ERA5-L vs station: mean Tmin | NEX vs station (UTC) | ISIMIP vs station (UTC) |
+|---|---|---|---|---|
+| Finger Lakes (4) | 8–18% lower | +0.2 to +1.0 °C | SD close (5.4–5.6 vs 5.0–6.2) | SD lower (4.6–5.0) |
+| Minusinsk (4) | **22–39% lower** | **+2.2 to +3.4 °C** | SD close; **coldest night 6–9 °C too cold** | SD lower; extremes closer |
+| Primorsky valley (Timiryazevskij) | 23% lower | **+2.9 °C** | **7.0 °C too warm** (mean Tmin) | **7.7 °C too warm** |
+| Primorsky uplands (2) | similar | within 1 °C | **SD 41–55% too high**; coldest 5–6 °C too cold | close |
+
+**Box-level pilots (5 models, DJF 1986–2014; Minusinsk masked ≤ 500 m):**
+
+| | ERA5-Land UTC: day-to-day SD / coldest night | ISIMIP | NEX |
+|---|---|---|---|
+| Minusinsk | 4.27 °C / −33.4 °C | 4.67–5.26 / −37.7 to −42.0 | 6.08–6.98 / −40.5 to −46.8 |
+| Primorsky* | 3.38 / −26.4 | 3.15–3.35 / −23.0 to −24.2 | 3.55–4.73 / −25.3 to −27.9 |
+
+\*The Primorsky box includes sea; ERA5-Land has no sea cells, while the GCM products' coastal cells appear to be
+included. So box means are not like for like until the ERA5-Land land–sea mask is applied to the GCM grids
+(to do).
+
+**What this means for the ensemble decision.**
+1. ERA5-Land is not a neutral reference in basins and valleys (warm, damped).
+2. Neither NEX nor ISIMIP matches the stations on every metric, and they err in opposite directions on
+   variability. ISIMIP's closeness to ERA5-Land is partly shared lineage (W5E5 ← ERA5).
+3. With futures expressed as each model's change against its own historical run, level biases
+   matter less than whether variability *changes* are credible.
+4. **Suggested registered design:** carry **both** products as pre-specified ensembles and require
+   conclusions to hold in both. Use station-based results as the historical anchor where ERA5-Land is known to
+   be biased.
+
+---
+
 ## ▶ Update 2026-09-26: route changed, pilot results (supersedes sections 2 and 6 where they conflict)
 
 **ERA5-Land route: the hourly *time-series* product, tiled.** `reanalysis-era5-land-timeseries` returns the
@@ -131,7 +174,7 @@ Brief: at least 5 models × SSP2-4.5 and SSP5-8.5, for 2041–2070 and 2071–21
 | Longitudes | 0–360 (needs converting) | −180–180 |
 | Access | No account. Server-side subset (NASA THREDDS NetCDF Subset Service). **Tested:** 1 year, Finger Lakes box = 72 kB | No account. Server-side `cutout_bbox` jobs (ISIMIP files API). **Tested:** 6 years, Finger Lakes box, done in ~31 s, 4.4 MB |
 | Size, 5 models, tasmax+tasmin, hist 1985–2014 + 2 SSPs × 2041–2100, 6 regions | **~0.57 GB**, ~9,000 small requests (one per file-year) | **~6.7 GB** (overhead of ~2 kB per day from the product's per-day compression, not data) |
-| Licence | per model in file metadata (e.g. ACCESS-CM2: CC-BY-SA 4.0) | **CC0 1.0**; terms ask for credit and "strongly encourage" offering co-authorship to data providers |
+| Licence | **CC0** for all NEX-GDDP-CMIP6 outputs since Sept 2022 (NASA tech note, section 0; older file metadata still says CC-BY-SA) | **CC0 1.0**; terms ask for credit and "strongly encourage" offering co-authorship to data providers |
 
 **Suggested model set: GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL** (ISIMIP3b's 5 primary
 models). All five are complete in both products, and all five also publish raw daily snow water equivalent
@@ -188,7 +231,7 @@ I will check the references' documentation first; if they are UTC, I'd suggest (
 |---|---|---|---|---|---|---|---|
 | ERA5-Land daily statistics (CDS) | t2m max/min; snow depth; soil T L1–L2 (daily mean) | 1950–2025 | 0.1° | **0.74 GB** (+0.44 GB optional) | 2,280 | **Free CDS account (you create), accept the dataset licence on the CDS website (you), personal API token**; Python `cdsapi` | CC-BY 4.0 |
 | ERA5-Land hourly (CDS), statics only | land-sea mask, geopotential | 1 time step | 0.1° | < 1 MB | 1 | same | CC-BY 4.0 |
-| NEX-GDDP-CMIP6 v2.0 (NASA) | tasmax, tasmin | hist 1985–2014; SSP2-4.5, SSP5-8.5 2041–2100 | 0.25° | 0.57 GB (5 models) | ~9,000 (small) | none (public THREDDS) | per model (e.g. CC-BY-SA 4.0) |
+| NEX-GDDP-CMIP6 v2.0 (NASA) | tasmax, tasmin | hist 1985–2014; SSP2-4.5, SSP5-8.5 2041–2100 | 0.25° | 0.57 GB (5 models) | ~9,000 (small) | none (public THREDDS) | CC0 (since Sept 2022, NASA tech note) |
 | ISIMIP3b | tasmax, tasmin (+ tas, pr, prsn if B2/B3) | same | 0.5° | 6.7 GB (+10 GB) | ~1,000 cut-out jobs | none (public files API) | CC0 1.0, credit requested |
 | Raw CMIP6 (ESGF) | snw, tsl (if B1/B3) | same | ~1–2.5° | small via OPeNDAP; whole files 2.4–9.8 GiB (tsl) per model-scenario | per file | none for search; download terms per data node (**to check**) | per model |
 

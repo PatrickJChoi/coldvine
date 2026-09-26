@@ -42,6 +42,11 @@ configs/regions.yaml        the six study regions: site, bounding box, local sta
 scripts/estimate_data_sizes.py       download sizes / request counts per region and source
 src/vitigaps/fetch.py       request builders + runners: ERA5-Land (CDS, incl. <=1x1 deg time-series tiles), NEX (NCSS), ISIMIP (cut-outs)
 src/vitigaps/winter.py      DJF winter variability metrics (any calendar)
+src/vitigaps/era5land.py    read ERA5-Land time-series tiles (multi-variable zips), join tiles
+src/vitigaps/masks.py       elevation mask (ETOPO1 cell mean) at any grid resolution
+src/vitigaps/stations.py    GHCN-Daily: read, QC, detect each station's observation day window
+scripts/station_compare.py, configs/stations.yaml   stations vs ERA5-Land / NEX / ISIMIP on matched day definitions
+PREREGISTRATION.md          draft preregistration (hypotheses, metrics, screening, decision rules) for OSF
 scripts/fetch_era5land_ts.py         ERA5-Land hourly time series per region, tile by tile
 scripts/fetch_pilot.py, configs/pilot_finger_lakes.yaml   NEX / ISIMIP pilot downloads
 scripts/pilot_compare.py, scripts/plot_pilot_winter.py    pilot comparison table and figure (docs/phase3/)

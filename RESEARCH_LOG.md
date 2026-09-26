@@ -243,3 +243,43 @@ README "Data attribution" section. Wording copied from the CDS "Citation and att
 - Total downloaded 2026-09-26: ~0.65 GB (ERA5-Land 414 MB, ISIMIP 179 MB, NEX 21 MB, Open-Meteo 36 MB, small tests).
 
 ---
+
+## 2026-09-26 (later): Decisions on the Phase 3 checkpoint, and what followed
+
+### Methodological decisions
+1. **Minusinsk: keep the box, exclude cells above 500 m in analysis.** Implemented as `max_elevation_m: 500` in configs/regions.yaml. Elevation = ETOPO1 mean over each grid cell (consistent terrain source for all products; `vitigaps.masks`). Keeps 84% of ERA5-Land, 90% of NEX, 87% of ISIMIP cells. (Downloaded ERA5-Land's own geopotential for a cross-check.)
+2. **Full ERA5-Land download (~15 GB, all variables, all regions) initiated.** Running: Minusinsk done (6 tiles, 21 min), Primorsky done (4 tiles, 29 min), then Finger Lakes (4 remaining variables), Mountain Grove, Tampa, Santa Cruz.
+3. **Ensemble decision paused** until (a) the pilot is repeated for Minusinsk, (b) GHCN-Daily stations are added as an independent reference, and NEX/ISIMIP day definitions are confirmed.
+4. Day definition plan: local days for historical analysis; UTC only for model-vs-ERA5 comparisons; futures as each model's change relative to its own historical run.
+5. **Adopted B3 with degree-day cross-check.** Formulated screening rule based on published practice.
+6. **Drafted PREREGISTRATION.md.**
+
+### Findings
+- **Day definitions of the future products:**
+  - Raw CMIP6 daily files use 00-24 UTC model days (MPI-ESM1-2-HR `time_bnds` 0.0-1.0 day; units "days since 1850-1-1 00:00:00", no time zone -> UTC by CF default). NEX and ISIMIP take their day-to-day sequence from these.
+  - **W5E5 (ISIMIP3b's reference) is on UTC days**, tested empirically: its day-to-day changes best match ERA5-Land hours aggregated at offset 0 (Tmax r = 0.951 vs 0.888 on local days; Tmin peaks at -2 h, flatter). Documentation (ISIMIP page; C3S W5E5 product guide) says "daily max/min of hourly WFDE5" but gives no day boundary.
+  - **GMFD (NEX's reference):** day definition undocumented. The NEX tech note confirms GMFD 0.25° daily Tmax/Tmin 1960-2014 as reference, with BCSD quantile mapping (day of year ±15). An empirical test needs one year of GMFD Tmax+Tmin ≈ 1.8 GB (HDF5; no subsetting); decided to download and test.
+- **NEX licence is CC0** since Sept 2022 (NASA tech note), not CC-BY-SA as file metadata suggests. DATA_PLAN and DATA_SOURCES corrected.
+- **Day-definition cancellation, checked (Finger Lakes box, ERA5-Land):** the local-UTC difference changed by only 0.02-0.14 between 1951-1987 and 1988-2025 (|z| < 1.6) for every metric. This supports the within-model delta approach.
+  - **Disclosure:** the same script printed the actual 1951-87 -> 1988-2025 change in the metrics for the Finger Lakes (WVI -0.49 °C; mean Tmin +1.66 °C; DJF warm days +5.1). This is the H-A2 outcome for that region, seen before registration. Disclosed in PREREGISTRATION section 0.
+- **GHCN-Daily (11 usable stations; Vladivostok dropped because its nearest ERA5-Land cell is sea):**
+  - **Observation windows detected empirically** (`vitigaps.stations`). They agree with NOAA HOMR where available: Finger Lakes COOP readings at 06-08 local; Elmira NWS on calendar days; Minusinsk, Abakan, Timiryazevskij and Pogranichnyj at ~18 local; Idrinskoe and Ermakovskoe on calendar days; Suifenhe at ~20-21 (UTC+10).
+  - **ERA5-Land vs stations on the station's own window:**
+    - Finger Lakes: ERA5-Land is damped (DJF day-to-day SD of Tmin 8-18% lower; coldest night 0.9-2.5 °C warmer).
+    - Minusinsk: strongly damped and warm (SD -22 to -39%; mean Tmin +2.2 to +3.4 °C; coldest night up to +5.3 °C).
+    - Primorsky valley station (Timiryazevskij): +2.9 °C mean Tmin, damped. Upland stations: close.
+  - **NEX/ISIMIP vs stations on UTC days:** neither is uniformly better. NEX tends to match or exceed station day-to-day variability and is too cold on the coldest nights (Minusinsk by 6-9 °C). ISIMIP tends to damp day-to-day variability (it inherits ERA5 via W5E5) and is closer on extremes. At the Ussuriysk valley station **both are 7-8 °C too warm** in mean Tmin (NEX +7.0, ISIMIP +7.7) (the coarse grids miss the valley cold pool).
+- **Minusinsk pilot (500 m mask, box level):** vs ERA5-Land (UTC), ISIMIP is ~3 °C colder in mean Tmin with +9 to +23% day-to-day SD; NEX is ~3.5 °C colder with +42 to +63% and coldest nights 7-13 °C colder. **The "DJF days with Tmax > 5 °C" metric is ~0 in Minusinsk: a region-appropriate threshold is needed.**
+
+### Implications
+- ERA5-Land is not a neutral reference in basins and valleys, where vineyards are. This matters for **Project B too**: ERA5-Land root-zone temperatures may be too mild there. Russian station soil-temperature records would be the right check (Phase 5).
+- Consequence for the ensemble decision: futures as within-model changes reduce dependence on level biases. The choice then hinges on how credibly each product represents **changes** in variability; see the report.
+
+### Full ERA5-Land download complete (2026-09-26, 11:54)
+All six regions, 5 variables, 1950-01-02 to 2026-09-21: 17 tile zips, 15.86 GB zipped, in line with the
+15.6 GB estimate in DATA_PLAN.md (measured 4.05 B/value; sea cells are stored as missing values and still
+take space). *Correction:* commit e949d88 first recorded 17.86 GB and gave a reason for an overshoot; that
+was an addition error, and there was no overshoot. Integrity check: all zips pass `testzip`; every member covers 672,528 hours; no
+cell has partial gaps. Always-missing cells are sea, the same in every variable (Primorsky 104 of 400,
+Tampa 27 of 100, Santa Cruz 7 of 36), and are dropped by ERA5-Land's own land mask. Sizes in
+`data/DATA_SOURCES.md`.
