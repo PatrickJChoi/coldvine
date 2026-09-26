@@ -40,6 +40,13 @@ data/DATA_SOURCES.md        where every dataset came from, when, and under what 
 DATA_PLAN.md                Phase 3 plan: sources, variables, sizes, access
 configs/regions.yaml        the six study regions: site, bounding box, local standard UTC offset (draft)
 scripts/estimate_data_sizes.py       download sizes / request counts per region and source
+src/vitigaps/fetch.py       request builders + runners: ERA5-Land (CDS, incl. <=1x1 deg time-series tiles), NEX (NCSS), ISIMIP (cut-outs)
+src/vitigaps/winter.py      DJF winter variability metrics (any calendar)
+scripts/fetch_era5land_ts.py         ERA5-Land hourly time series per region, tile by tile
+scripts/fetch_pilot.py, configs/pilot_finger_lakes.yaml   NEX / ISIMIP pilot downloads
+scripts/pilot_compare.py, scripts/plot_pilot_winter.py    pilot comparison table and figure (docs/phase3/)
+scripts/utc_vs_local_days.py         UTC vs local-standard-time days: effect on key indices
+scripts/map_region_box.py            region box on ETOPO1 elevation (docs/maps/)
 RESEARCH_LOG.md, PARAM_SOURCES.md   decision log; every model parameter with its source and status
 data/extraction_template.csv + data/CODEBOOK.md    what to extract from each paper, and how
 data/cultivar_params.csv    PLACEHOLDER cultivar thresholds (replace before real use)
@@ -75,3 +82,37 @@ examples/                   synthetic data generator + demo config
 - Suitable-area shares use the latitude-weighted grid, not planted area. Mask to vineyard land-cover for realistic numbers.
 - Robust tests use the CR1 correction. With fewer than about 20 studies, prefer the CR2 results from the R script.
 - The demo outputs are synthetic and mean nothing.
+
+## Data attribution
+
+### ERA5-Land (Copernicus Climate Change Service), licence CC-BY 4.0
+
+Copernicus requires, in addition to the licence: cite the CDS catalogue entry, and give clear, visible
+attribution to the Copernicus programme and to each data product used. Wording below is copied from the
+"Citation and attribution" boxes on the CDS dataset pages (retrieved 2026-09-26).
+
+**Copernicus programme:** Generated using Copernicus Climate Change Service information 2026. Neither the
+European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or
+data it contains. *(Use "Contains modified Copernicus Climate Change Service information" for derived
+products such as derived indices.)*
+
+**Datasets used**
+
+- Copernicus Climate Change Service, Climate Data Store, (2024): ERA5-land post-processed daily-statistics
+  from 1950 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS),
+  DOI: 10.24381/cds.e9c9c792 (Accessed on 25-SEP-2026)
+- Copernicus Climate Change Service (C3S) (2019): ERA5-Land hourly data from 1950 to present. Copernicus
+  Climate Change Service (C3S) Climate Data Store (CDS). DOI: 10.24381/cds.e2161bac (Accessed on 26-SEP-2026)
+
+**Data citations** (as given by CDS)
+
+- Muñoz Sabater, J., Comyn-Platt, E., Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Horányi, A.,
+  Muñoz Sabater, J., Nicolas, J., Peubey, C., Radu, R., Rozum, I., Schepers, D., Simmons, A., Soci, C.,
+  Dee, D., Thépaut, J-N., Cagnazo, C., Cucchi, M. (2024): ERA5-land post-processed daily-statistics from
+  1950 to present. C3S CDS, DOI: 10.24381/cds.e9c9c792
+- Muñoz Sabater, J. (2019): ERA5-Land hourly data from 1950 to present. C3S CDS,
+  DOI: 10.24381/cds.e2161bac
+
+Update the "Accessed on" dates to the final download date before publication. Attribution for the other
+sources (NEX-GDDP-CMIP6, ISIMIP3b, raw CMIP6, Open-Meteo) is added here when their data enter an analysis;
+see `data/DATA_SOURCES.md`.

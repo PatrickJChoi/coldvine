@@ -1,5 +1,43 @@
 # Data plan (Phase 3)
 
+## ▶ Update 2026-09-26: route changed, pilot results (supersedes sections 2 and 6 where they conflict)
+
+**ERA5-Land route: the hourly *time-series* product, tiled.** `reanalysis-era5-land-timeseries` returns the
+hourly record for a box and date range (1950-01-02 to 2026-09-21). Cost = variables × grid points
+(limit 500), independent of the date range. It fails for boxes larger than **1° × 1°**, so each region is
+split into ≤1°×1° tiles (`vitigaps.fetch.tiles`): **15 requests for all six regions × 5 variables**
+(2 m temperature, snow depth, soil temperature levels 1–3). We compute local-standard-time daily max/min/mean
+(including the soil daily minima) from the hours ourselves.
+- **Measured:** Finger Lakes, 2 m temperature, full record, 2 tiles: **214 s end to end, 414 MB**
+  (4.35 B/value, uncompressed float32).
+- **Validated:** our local-day daily maxima equal the CDS daily-statistics product (`time_zone=utc-05:00`)
+  for **all 365 days × 150 cells of 1985** (max difference 0.0001 K). On UTC days they differ on 21% of days
+  (up to 10.9 K). So the fast route gives exactly the same numbers as the slow one.
+- **Daily-statistics route rejected:** 1 variable × 1 statistic × 1 year per request is the maximum; one
+  such request took **~22 min**; its jobs ran one at a time → 4,104 requests ≈ weeks.
+- **Full download ≈ 15 GB** (≈15.6 GB at the measured 4.35 B/value; ≈14 GB if Tampa and Santa Cruz get
+  2 m temperature only, since they have no snow season). **Over the 1 GB threshold, so it needs your
+  approval.** Estimated time ~1–2 h, limited by download speed.
+
+**Future product (pilot, Finger Lakes, 5 models, DJF 1986–2014, `docs/phase3/pilot_winter_*.csv`,
+figure `docs/phase3/pilot_winter_variability.png`):**
+
+| | Day-to-day SD of Tmin (°C) | SD of daily Tmin (°C) | Coldest night (°C) |
+|---|---|---|---|
+| ERA5-Land, local days | 4.43 | 5.81 | −21.1 |
+| ERA5-Land, UTC days | 4.78 | 5.85 | −21.1 |
+| ISIMIP3b, 5 models | 4.54 – 5.04 (mean 4.75) | 5.71 – 6.21 | −20.2 to −23.3 |
+| NEX-GDDP-CMIP6, same 5 models | **5.22 – 5.78 (mean 5.47)** | **6.27 – 7.11** | **−22.4 to −25.1** |
+
+**ISIMIP3b reproduces ERA5-Land's winter day-to-day variability closely (its mean matches ERA5-Land on UTC
+days, which suggests W5E5 uses UTC days). NEX inflates it by ~15–25% and makes the coldest nights 1–4 °C
+colder.** For a project about winter variability that's a disqualifying bias for NEX's *levels*; changes
+within each NEX model may still be usable. **Recommendation:** use ISIMIP3b (12 models with SSP2-4.5 and
+SSP5-8.5) as the primary Project A ensemble, with NEX's broad ensemble as a sensitivity check on *change
+signals* only. Before deciding, repeat this pilot for one Russian region (cheap: ~0.5 GB).
+
+---
+
 Date: 2026-09-24. Nothing larger than two small test cut-outs (72 kB and 4.4 MB, since deleted) has been
 downloaded. Sizes come from `scripts/estimate_data_sizes.py` (inputs: `configs/regions.yaml`; results:
 `docs/phase3/size_estimates.csv`). Byte-per-value figures are measured where marked, otherwise stated
@@ -165,3 +203,107 @@ Anything above 1 GB (ISIMIP full, hourly ERA5-Land, whole raw files) needs your 
 4. Project B future data once you choose among B1–B4.
 
 Every download is logged in `data/DATA_SOURCES.md` with its request, date and size.
+
+---
+
+# Additions 2026-09-26 (Phase 3 decisions and updates)
+
+## 3b. Model sets
+
+**Project A: temperature only, broad NEX-GDDP-CMIP6 ensemble.** All models with tasmax + tasmin for
+historical, SSP2-4.5 and SSP5-8.5 (31 of 35, S3 listing 2026-09-24), minus **GFDL-CM4_gr2** (the same model
+as GFDL-CM4 on a second grid, i.e. a duplicate): **30 models, one run each** (runs as listed in the S3 check,
+e.g. r1i1p1f1; UKESM1-0-LL r1i1p1f2; HadGEM3-GC31-LL r1i1p1f3).
+- Models from the same institution share code and are not independent (by name: ACCESS-CM2/ACCESS-ESM1-5,
+  CMCC-CM2-SR5/CMCC-ESM2, CNRM-CM6-1/CNRM-ESM2-1, EC-Earth3/EC-Earth3-Veg-LR, GFDL-CM4/GFDL-ESM4,
+  INM-CM4-8/INM-CM5-0, MIROC6/MIROC-ES2L, MPI-ESM1-2-HR/LR, NorESM2-LM/MM; there are also cross-institution
+  links not checked here). Suggest reporting the full ensemble and a one-per-institution subset as a
+  sensitivity check.
+- Cost: 30 models × 6 regions × 2 variables × 150 years (1985–2014 + 2 SSPs × 2041–2100) = **54,000 NCSS
+  requests**, measured **~6 s each** (pilot) → ~90 h sequential, **~23 h with 4 parallel workers**; ~3.4 GB.
+  Files are stored as one whole-globe day per chunk (`_ChunkSizes 1, 600, 1440`), so reading directly from
+  S3 would move far more data than the server-side subset.
+
+**Project B: the five models with daily snow water equivalent (`snw`) and soil temperature (`tsl`) in both
+SSPs:** AWI-ESM-1-REcoM, HadGEM3-GC31-LL, IPSL-CM6A-LR, MPI-ESM1-2-LR, UKESM1-0-LL.
+- Raw `snw`, `tsl` from ESGF (OPeNDAP subset). Bias-adjusted air temperature is available from NEX for four of
+  them; **AWI-ESM-1-REcoM is not in NEX or ISIMIP**, so its temperature would need our own bias adjustment
+  against ERA5-Land (same method as below).
+- The five overlap the Project A ensemble in four models (HadGEM3-GC31-LL, IPSL-CM6A-LR, MPI-ESM1-2-LR,
+  UKESM1-0-LL), which lets us check that Project B's temperature futures are typical of the broad ensemble.
+
+## 4b. B3: where the future snow comes from, and how its bias is handled
+
+B3 learns, from ERA5-Land, how soil temperature at each level (daily minimum and mean) depends on air
+temperature and snow. It then applies that relation to future air temperature and future snow. So B3 needs a
+future snow series. Proposed:
+
+**S1 (primary): each Project B model's own daily snow water equivalent (`snw`), bias-adjusted to ERA5-Land.**
+1. *Reference:* ERA5-Land snow water equivalent (and depth, density), 1985–2014, per 0.1° cell. **Caveat:**
+   ERA5-Land's snow is modelled, not observed. Per the CDS page, "observations are not directly used in the
+   production of ERA5-Land"; they act only through the ERA5 atmospheric forcing (Muñoz-Sabater et al. 2021,
+   *Earth Syst Sci Data* 13:4349–4383, doi:10.5194/essd-13-4349-2021). **ERA5-Land snow must itself be
+   checked against station snow records in Phase 5**, especially in Siberia.
+2. *Method:* **quantile delta mapping (QDM)**, per model, calendar month and ERA5-Land cell (using the model
+   cell that contains it). QDM keeps each model's projected *relative* change in every quantile while mapping
+   its historical distribution onto ERA5-Land's (Cannon, Sobie & Murdock 2015, *J Climate* 28:6938–6959,
+   doi:10.1175/JCLI-D-14-00754.1). Multiplicative form, because snow water equivalent is non-negative.
+3. *Snow-free days:* snow is zero-inflated, and QDM alone mishandles the zeros (i.e. snow-season timing).
+   Use **singularity stochastic removal (SSR)** before and after mapping (Vrac, Noël & Vautard 2016,
+   *J Geophys Res Atmos* 121:5237–5258, doi:10.1002/2015JD024511), so changes in how often there is snow
+   (later onset, earlier melt) are carried through.
+4. *Why snow water equivalent, not depth:* only one model publishes daily snow depth (MIROC6). B3 will use
+   water equivalent as its snow predictor. If depth is needed (insulation depends on depth and density), convert with
+   ERA5-Land's monthly density climatology. That assumes snow density doesn't change, which is flagged as an assumption.
+5. *What bias adjustment cannot fix:* a model whose historical snow season is badly wrong (much too short, or
+   missing warm-spell melt), and the coarse model grid. **Screening rule, to be fixed before looking at the
+   futures:** compare each adjusted model's historical snow season (onset, melt date, duration, peak water
+   equivalent) with ERA5-Land. A model outside an agreed tolerance is dropped, or reported separately.
+
+**S2 (cross-check): a simple degree-day snow model** driven by bias-adjusted daily air temperature and
+precipitation (NEX `pr`, or ISIMIP `prsn` + `tas`), calibrated on ERA5-Land 1985–2014. It works for any
+model with bias-adjusted inputs, but assumes the calibrated melt rates still hold in a warmer climate. If S1
+and S2 disagree on the *direction* of change for a region, we report that as uncertainty rather than pick one.
+
+**B3's own validation:** hold out whole winters, and in particular train on snowy winters and test on
+low-snow winters, since the future is the low-snow case. **B1 cross-check:** each model's raw `tsl`
+(delta-adjusted) should agree with B3 on the direction of change.
+
+## 5b. UTC vs local days: measured
+
+`scripts/utc_vs_local_days.py`: hourly ERA5-Land 2 m temperature, 1985–2014, the cell nearest each site
+(via Open-Meteo), aggregated to daily max/min twice from the same hours. Table: mean (local − UTC) per year,
+with the local-day mean for scale (full table: `docs/phase3/utc_vs_local_summary.csv`).
+
+| Index | Finger Lakes (−5) | Mountain Grove (−6) | Santa Cruz (−8) | Tampa (−5) | Minusinsk (+7) | Primorsky (+10) |
+|---|---|---|---|---|---|---|
+| GDD (°C·d) | −50 (of 1563) | −43 (of 2182) | −66 (of 1758) | −10 (of 3385) | +11 (of 1033) | +3 (of 1014) |
+| Huglin | −43 | −40 | −67 | −6 | +11 | 0 |
+| Coldest night of winter | 0 | 0 | 0 | 0 | 0 | 0 |
+| Nights ≤ −20 °C per winter | +0.3 (of 2.1) | 0 | 0 | 0 | **−3.9 (of 46.9)** | −0.5 (of 1.7) |
+| Day-to-day SD of Tmin, DJF (°C) | **−0.38 (of 4.7)** | **−0.40 (of 3.9)** | −0.24 (of 1.9) | −0.29 (of 3.4) | **+0.31 (of 4.9)** | **+0.34 (of 3.0)** |
+| DJF days Tmax > 5 °C | −0.9 (of 23) | −2.7 (of 53) | 0 | 0 | 0 | +0.1 |
+| Apr–May frost nights | +0.3 (of 5.5) | +0.1 | 0 | 0 | −1.2 (of 22) | +0.5 (of 5.9) |
+| Last spring frost (day of year) | 0 | 0 | 0 | 0 | +0.9 | +1.0 |
+
+**Reading:** the day definition barely matters for seasonal heat sums (≤ 4%), not at all for the absolute
+winter minimum, and ≤ 1 day for last spring frost. **It matters for day-to-day variability (7–13%) and for
+cold-threshold counts (Minusinsk nights ≤ −20 °C: 8%)**, which are exactly Project A's reframed quantity and
+Project B's cold metric. Two consequences:
+- Historical and future data must share one day definition, or the "change" will contain a definition
+  artefact of this size.
+- Bias adjustment by quantile mapping corrects *distributions*, not day-to-day sequencing. So adjusting
+  UTC-day futures to local-day ERA5-Land would **not** fully remove the variability difference. The cleaner
+  options are **(a)** compute *all* variability metrics from UTC days (historical ERA5-Land too), keeping
+  local days only for metrics shown to be insensitive; or **(b)** use local days throughout and treat the
+  futures' day definition as an extra uncertainty. Evaluated options; adopted (a) for
+  variability metrics.
+
+Caveats: one cell per region, 30 years. The Finger Lakes box-level comparison from the Copernicus data will
+confirm or adjust these numbers.
+
+**5b addendum: box level (Finger Lakes, all 150 ERA5-Land cells, 1985–2014, time-series data;
+`docs/phase3/utc_vs_local_finger_lakes_box.csv`).** Local − UTC, mean over cells (range across cells):
+GDD −45 °C·d, −3.5% (−50 to −42); coldest night 0; last spring frost 0 days; **DJF day-to-day SD of Tmin
+−0.36 °C, −7.7% (−0.44 to −0.22)**; **Apr–May frost nights +0.74, +7%**; nights ≤ −20 °C +0.32 (+10% of a
+small base, 3.2 per winter). This confirms the single-cell result, with the same sign in every cell.

@@ -1,4 +1,4 @@
-# Study regions. DRAFT (2026-09-24): initial box definitions.
+# Study regions. Boxes evaluated 2026-09-26, except minusinsk.
 # site: town coordinates from the Open-Meteo geocoding API (2026-09-24).
 # utc_offset_h: local STANDARD time (no daylight saving), from the IANA tz database via Python zoneinfo;
 #   used for daily Tmin/Tmax (decision 2026-09-24).

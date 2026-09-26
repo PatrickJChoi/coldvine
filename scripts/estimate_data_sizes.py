@@ -26,9 +26,14 @@ GCM_HIST, FUT = (1985, 2014), (2041, 2100)
 SSPS = 2
 MB = 1e6
 DAILY_CORE = ["t2m daily_maximum", "t2m daily_minimum", "snow_depth daily_mean",
-              "soil_temperature_level_1 daily_mean", "soil_temperature_level_2 daily_mean"]
-DAILY_OPTIONAL = ["soil_temperature_level_1 daily_minimum", "soil_temperature_level_2 daily_minimum",
-                  "soil_temperature_level_3 daily_mean"]
+              "soil_temperature_level_1 daily_mean", "soil_temperature_level_2 daily_mean",
+              # added by the PI 2026-09-26: soil daily minima and the 28-100 cm layer
+              "soil_temperature_level_3 daily_mean", "soil_temperature_level_1 daily_minimum",
+              "soil_temperature_level_2 daily_minimum", "soil_temperature_level_3 daily_minimum"]
+DAILY_OPTIONAL: list[str] = []
+TS_VARS = 5                              # time-series route: t2m, snow_depth, soil L1-L3 (hourly)
+TS_LIMIT = 500                           # cost = variables x grid points (CDS costing, 2026-09-26)
+TS_HOURS = (date(2026, 9, 1) - date(1950, 1, 1)).days * 24   # record length returned (1950-present)
 HOURLY_VARS = 4                          # t2m, snow_depth, soil L1, soil L2
 
 
@@ -48,8 +53,15 @@ def cells(box, step, offset=0.0):
     return n_points(s, n, step, offset) * n_points(w, e, step, offset)
 
 
+def ts_points(box):
+    """Grid points the time-series product charges for: half-open box at 0.1 deg (1 x 1 deg -> 100)."""
+    n, w, s, e = box
+    return int(round((n - s) / 0.1)) * int(round((e - w) / 0.1))
+
+
 def estimate(box, n_models=5):
     c01, c025, c05 = cells(box, 0.1), cells(box, 0.25, 0.125), cells(box, 0.5, 0.25)
+    pts = ts_points(box)
     d_hist, years = ndays(*HIST), HIST[1] - HIST[0] + 1
     d_gcm = ndays(*GCM_HIST) + SSPS * ndays(*FUT)
     files_gcm_years = (GCM_HIST[1] - GCM_HIST[0] + 1) + SSPS * (FUT[1] - FUT[0] + 1)
@@ -57,6 +69,10 @@ def estimate(box, n_models=5):
         "era5l_cells": c01,
         "era5l_daily_core_MB": d_hist * c01 * len(DAILY_CORE) * 4 / MB,
         "era5l_daily_core_requests": years * len(DAILY_CORE),
+        "era5l_timeseries_points": pts,
+        "era5l_timeseries_5var_MB": TS_HOURS * pts * TS_VARS * 4 / MB,
+        "era5l_timeseries_t2m_only_MB": TS_HOURS * pts * 4 / MB,
+        "era5l_timeseries_requests": int(np.ceil(pts * TS_VARS / TS_LIMIT)),
         "era5l_daily_optional_MB": d_hist * c01 * len(DAILY_OPTIONAL) * 4 / MB,
         "era5l_hourly_netcdf_MB": d_hist * 24 * c01 * HOURLY_VARS * 4 / MB,
         "era5l_hourly_netcdf_requests": years * 6,

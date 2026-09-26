@@ -188,3 +188,58 @@ Deliverable: `DATA_PLAN.md`. Draft regions: `configs/regions.yaml`. Sizes: `scri
 - To verify during the pilot: that `time_zone` really shifts the day window (compare `utc-05:00` vs `utc+00:00` for the same month, and against daily max/min computed from hourly data).
 
 ---
+
+## 2026-09-26: Phase 3 decisions, route measurements, and pilot started
+
+### Decisions and action plan
+1. Before parallelising, check larger requests and per-user concurrency limit; choose the plan with the least total queue time.
+2. Region boxes approved, except Minusinsk: inspect topographic map (Minusinsk and Abakan marked) first.
+3. Add daily minimum soil temperature and the 28-100 cm layer.
+4. Run the NEX vs ISIMIP pilot. Propose a broad NEX ensemble for Project A and the five snow/soil models for Project B.
+5. Adopt B3 with B1 as a cross-check, documenting where B3's future snow comes from and how its bias is handled.
+6. Quantify UTC vs local days on historical ERA5-Land (run both ways) instead of assuming.
+7. Add ERA5-Land (CC-BY) attribution to the README.
+Then start the Finger Lakes pilot.
+
+### Item 1: what the measurements showed
+- **Daily-statistics product:** 1 variable x 1 statistic x 1 year per request is the maximum. The server states "Multiple daily statistic values in a single request is not supported"; `year` is single-valued; two years cost 730 > 400. With the added soil statistics: 9 combos -> **4,104 requests**.
+- **Concurrency:** 6 requests submitted together (4 daily-stats, 2 hourly) -> only **1 ran**; the rest stayed "accepted". The live dashboard also showed 526 running requests for 566 running users. **But a time-series job started while a daily-stats job was running**, so the limit looks per product/queue, not per user overall.
+- **Speed:** one daily-stats request (1 year x 1 variable, Finger Lakes) was still running after **>20 min**. -> Daily route ≈ weeks. **Rejected.**
+- **New route: `reanalysis-era5-land-timeseries`**, the hourly record for a box and date range. Cost = variables x grid points (limit 500) and does not depend on dates.
+  - `date` is **required** even though the process description omits it (without it: `MultiAdaptorNoDataError`).
+  - **Boxes larger than 1° x 1° fail** (1.0x1.2 and 1.1x1.0 fail; 1.0x1.0 works; also with 2 variables; 0.5x0.5 with 5 variables works), although the costing endpoint accepts them.
+  - Boxes are half-open (N and W edges excluded).
+  - Output: a zip holding one NetCDF, gridded (`valid_time`, `latitude`, `longitude`), float32, 4.35 B/value.
+  - One-month test requests returned in 2-48 s.
+  - -> Tile each region into <=1°x1° tiles: **15 requests for all 6 regions** with all 5 variables. Local-standard-time daily stats (min/mean/max; frost durations) are computed directly from the hourly series.
+- Four queued test jobs (and later a fifth) were cancelled once no longer needed; no data lost.
+
+### Item 2
+Generated map `docs/maps/minusinsk_box.png` (ETOPO1 via NOAA ERDDAP; `scripts/map_region_box.py`). Box: 82% below 500 m, 0% >= 1000 m (median 390 m); west strip 90.5-90.8°E median 505 m; lowland continues north of 54.5°N (62% < 500 m). Evaluating elevation threshold.
+
+### Items 4-6
+Written into DATA_PLAN.md sections 3b, 4b and 5b.
+- **Item 6 result (one cell per region, 1985-2014, hourly ERA5-Land via Open-Meteo):**
+  - GDD/HI <= 4%; absolute winter minimum 0; last spring frost <= 1 day.
+  - **DJF day-to-day SD of Tmin 7-13%**, and **Minusinsk nights <= -20 °C 8%** (-3.9 of 46.9).
+  - Quantile-mapping bias adjustment does not fix day-to-day sequencing. Requires explicit day-definition choice for variability metrics.
+- References used in 4b, all checked via Crossref and resolving: Cannon et al. 2015 (QDM); Vrac et al. 2016 (SSR); Muñoz-Sabater et al. 2021 (ERA5-Land).
+
+### Item 7
+README "Data attribution" section. Wording copied from the CDS "Citation and attribution" boxes; DOIs 10.24381/cds.e9c9c792 and 10.24381/cds.e2161bac resolve.
+
+### Pilot (running)
+- NEX and ISIMIP: 5 models, 1985-2014, tasmax/tasmin, Finger Lakes (`configs/pilot_finger_lakes.yaml`, `scripts/fetch_pilot.py`). NEX ~6 s per file; ISIMIP ~32 s per decadal cut-out.
+- ERA5-Land: time-series route, 2 m temperature, full record, 2 tiles (`scripts/fetch_era5land_ts.py`).
+
+### Pilot results (2026-09-26, later the same day)
+- **Time-series route works:** Finger Lakes t2m, full record 1950-01-02 to 2026-09-21, 2 tiles in **214 s**, 414 MB.
+- **CDS time_zone option confirmed:** its 1985 daily maxima (`utc-05:00`) = aggregation of hourly data shifted -5 h, all 365 days x 150 cells (max |diff| 0.0001 K). The time-series route reproduces the daily product exactly.
+- **UTC vs local at box level (150 cells):** same picture as one cell; sign consistent in every cell.
+- **NEX vs ISIMIP (5 models, DJF 1986-2014):** ISIMIP3b day-to-day SD of Tmin 4.54-5.04 °C vs ERA5-Land 4.43 (local) / 4.78 (UTC). NEX 5.22-5.78 (+15-25%), and its coldest nights are 1-4 °C too cold. -> Identified ISIMIP3b as the candidate primary Project A ensemble; NEX for change signals only. Test Minusinsk before finalising.
+- **Bugs found and fixed:**
+  - NEX requests with an explicit 31 Dec end date fail for 360_day models (UKESM1-0-LL: HTTP 400) -> use `temporal=all`.
+  - Warm-spell run-length bug in the first version of the pilot script -> metrics moved to the tested module `vitigaps/winter.py`.
+- Total downloaded 2026-09-26: ~0.65 GB (ERA5-Land 414 MB, ISIMIP 179 MB, NEX 21 MB, Open-Meteo 36 MB, small tests).
+
+---
