@@ -283,3 +283,65 @@ was an addition error, and there was no overshoot. Integrity check: all zips pas
 cell has partial gaps. Always-missing cells are sea, the same in every variable (Primorsky 104 of 400,
 Tampa 27 of 100, Santa Cruz 7 of 36), and are dropped by ERA5-Land's own land mask. Sizes in
 `data/DATA_SOURCES.md`.
+
+## 2026-09-26 (evening): Decisions on the second Phase 3 checkpoint
+
+### Decisions and methodology
+1. Run the GMFD day-definition test (~1.8 GB). **Done; result below.**
+2. Ensemble: **both products; conclusions must hold in both.** Defined precise criteria for "hold".
+3. Warm spells: **primary = false-spring events from the bud cold-hardiness model** (deacclimation, then frost
+   below predicted hardiness); **secondary = thaw days (Tmax > 0 °C)**; local high-percentile threshold =
+   sensitivity only.
+4. ERA5-Land bias: **report ERA5-Land and station results side by side, no adjustment.** Stations anchor
+   site-level claims; ERA5-Land used for maps with the bias flagged. Check Russian station soil temperatures
+   (RIHMI-WDC) for Phase 5.
+5. H-A2: **keep the original direction.** Finger Lakes historical = disclosed and non-confirmatory. Confirmatory
+   tests only on unseen data (other regions, future runs). **False-spring frequency = primary Project A
+   outcome; variability secondary.** Add the literature on warming and mid-latitude winter variance to the
+   preregistration background.
+6. Document each open item: plain-language explanation, recommended value with basis, and what changes otherwise.
+
+### GMFD day definition (item 1)
+- Downloaded GMFD v3 daily tmax/tmin for 2000 (1.79 GB; DATA_SOURCES). New `vitigaps.daydef.offset_scores`
+  (tested on synthetic data with known day boundaries) and `scripts/reference_day_definition.py`, which
+  also re-runs the W5E5 test so both are reproducible from the repo (the first W5E5 test was an ad-hoc
+  one-cell run; its CSV is replaced by the script's output: same conclusion, Tmax r 0.949 UTC vs 0.885 local).
+- **GMFD is on UTC days:** best offset within 2 h of UTC in 138 of 212 cell x variable cases, within 2 h of
+  local time in none. So NEX, ISIMIP and the raw models all use UTC days, and the delta approach
+  (futures as each model's change against its own historical run) is consistent across products.
+
+### Items 2-6 (same evening)
+- **"Hold" (item 2):** adopted IPCC AR6 Approach C per product (Gutiérrez et al. 2021, Atlas, Cross-Chapter
+  Box Atlas.1; chapter text read): a model's change is significant if |Δ| > √(2/30)·1.645·σ; robust if >= 66% of
+  models are significant and >= 80% agree on sign. A conclusion holds if both NEX and ISIMIP are robust in the
+  same direction and both medians >= SESOI. AR6 explicitly rejects the 66% sign-agreement rule originally drafted;
+  replaced.
+- **Warm spells (item 3):** `winter_metrics` gains `thaw_days` (Tmax > 0 °C), with a test. Historical pilots
+  and station comparisons re-run to add it; all previous values reproduced exactly (max difference 0.0).
+- **Soil temperature (item 4):** RIHMI-WDC "soil temperature at depths up to 320 cm" (daily, 1963-2024,
+  version 3) is open but served through AISORI, which requires an account. Under
+  snow >= 15 cm, readings are **once a day near 14:00 local**, not daily minima. The same station data are in
+  the Tran et al. 2024 compilation (Figshare, CC BY 4.0, 240 MB, to 2021) with observed (flag 1) vs
+  ERA5-Land-based reconstructions (flag 2) separated; only flag 1 may be used. All 7 of the Russian GHCN stations
+  in the study have 0.2/0.4/0.8 m records, plus 21 more stations around Minusinsk and 8 in Primorye.
+- **Variance literature (item 5), all opened (abstracts or publisher text) and DOIs verified:** Karl et al.
+  1995; Screen 2014; Schneider et al. 2015; Holmes et al. 2016; Dai & Deng 2021; Tamarin-Brodsky et al. 2020;
+  Cohen et al. 2014; Blackport & Screen 2020; Zohner et al. 2020; Chamberlain et al. 2019. The weight of
+  evidence is for **decreasing** winter variability with warming, the opposite of H-A2's registered direction.
+  Added as PREREGISTRATION section 1b.
+- **NYUS.1 full text:** obtained abstract (ScienceDirect CAPTCHA blocked immediate web access); confirmed
+  parameters are published for Concord, Cabernet Sauvignon and Riesling only. Added PDF to `literature/`.
+- **PREREGISTRATION.md revision 2** and `docs/prereg_PI_items.md` (explanations and recommendations for each
+  open item). Key methodological updates: AR6 robustness rule; screening envelope without the products' own references
+  (circular) but with station-corrected ERA5-Land; 95% widening for a difference of means; logistic H-A1 with region x
+  season clustering; H-A2b (future WVI); QDM vs direct route for false springs; uncovered vines in Project A.
+- **Screening preview** (`scripts/screening_preview.py`; historical pilot only; Finger Lakes and Minusinsk,
+  Primorsky left out until model grids are land-masked). Without the station-corrected reference, every
+  model in both products fails in Minusinsk (ERA5-Land ~2.7 °C too warm there; the products are closer to the
+  stations). With the recommended rule (1.96·√2·σ/√30, station-corrected reference, >= 2 of 4), 0 of 5 are
+  excluded in the Finger Lakes (both products) and Minusinsk ISIMIP, but **4 of 5 NEX models in Minusinsk**:
+  coldest nights -44.5 to -46.8 °C vs -36.1 station-corrected, and WVI just above the envelope. That bias is
+  shared across NEX (likely inherited from GMFD through BCSD), so it is a product limitation rather than a
+  model defect. Adopted after the preview (disclosed in PREREGISTRATION section 0): a shared-bias clause
+  (a metric failing for >= 80% of a product's models is reported, not used to exclude models) and a minimum
+  of 5 models per product and region.

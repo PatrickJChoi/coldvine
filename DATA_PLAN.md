@@ -5,9 +5,15 @@
 **Day definitions of the future products.** CMIP6 daily files use 00–24 UTC model days (MPI-ESM1-2-HR
 `time_bnds` 0–1 day; CF default UTC). NEX and ISIMIP inherit their day-to-day sequence from these. **ISIMIP's
 reference W5E5 is on UTC days, tested empirically:** its day-to-day changes match ERA5-Land hours aggregated
-at offset 0 (Tmax r = 0.951) better than on local days (0.888) (`docs/phase3/w5e5_day_definition_test.csv`).
-**NEX's reference GMFD:** day definition undocumented; testing it needs ~1.8 GB (one year of 0.25° Tmax and Tmin
-files). **[PI]**
+at offset 0 (Tmax r = 0.949 over 2 cells, 1981–1990) better than on local days (0.885).
+**NEX's reference GMFD is also on UTC days** (tested 2026-09-26; year 2000, 106 GMFD cells in
+all six regions): in 138 of 212 cell × variable cases the best offset is within 2 h of UTC, in **none** within
+2 h of local time, although local offsets span −8 to +10 h. Example: Primorsky Tmin r = 0.55 on UTC days vs
+−0.08 on local days. GMFD's own metadata says Tmax/Tmin come from 6-hourly NCEP–NCAR reanalysis temperature
+interpolated to 3-hourly. Its day-to-day changes match ERA5-Land only weakly in Minusinsk (r 0.43–0.63), which
+matters little for NEX because BCSD maps only the distribution, not the sequence. Both tests:
+`scripts/reference_day_definition.py`, `docs/phase3/{gmfd,w5e5}_day_definition_{test,summary}.csv`.
+**So all future-product days (model, NEX, ISIMIP) are UTC days.**
 
 **GHCN-Daily stations, DJF 1986–2014** (`scripts/station_compare.py`; windows detected per station and
 decade; full tables `docs/phase3/stations_*`). "ERA5-L" = ERA5-Land on the station's own window;
