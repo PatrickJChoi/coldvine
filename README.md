@@ -45,8 +45,12 @@ src/vitigaps/winter.py      DJF winter variability metrics (any calendar)
 src/vitigaps/era5land.py    read ERA5-Land time-series tiles (multi-variable zips), join tiles
 src/vitigaps/masks.py       elevation mask (ETOPO1 cell mean) at any grid resolution
 src/vitigaps/stations.py    GHCN-Daily: read, QC, detect each station's observation day window
+src/vitigaps/daydef.py      find the day boundary (UTC offset) of a gridded daily Tmax/Tmin product
+scripts/reference_day_definition.py  GMFD (NEX) and W5E5 (ISIMIP) day-definition tests (docs/phase3/)
+scripts/screening_preview.py         what each variant of screening Rule A does on the historical pilot
 scripts/station_compare.py, configs/stations.yaml   stations vs ERA5-Land / NEX / ISIMIP on matched day definitions
 PREREGISTRATION.md          draft preregistration (hypotheses, metrics, screening, decision rules) for OSF
+docs/prereg_PI_items.md     methodological evaluation and rationale for key preregistration decisions
 scripts/fetch_era5land_ts.py         ERA5-Land hourly time series per region, tile by tile
 scripts/fetch_pilot.py, configs/pilot_finger_lakes.yaml   NEX / ISIMIP pilot downloads
 scripts/pilot_compare.py, scripts/plot_pilot_winter.py    pilot comparison table and figure (docs/phase3/)
