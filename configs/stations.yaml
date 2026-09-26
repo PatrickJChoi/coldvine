@@ -1,0 +1,21 @@
+# GHCN-Daily stations used as an independent reference (PI item 3b, 2026-09-26).
+# Selection: TMAX+TMIN covering 1985-2014 in ghcnd-inventory.txt, inside the region box (Minusinsk:
+# below its 500 m mask), plus network variety (US Weather Service vs cooperative) where available.
+# network: NWS = US Weather Service (calendar days, local standard time, expected); COOP = observer's reading
+# time; RU/CN = national synoptic networks (day definition determined empirically, see vitigaps.stations).
+stations:
+  finger_lakes:
+    USC00304174: {name: ITHACA CORNELL UNIV, network: COOP}
+    USC00303184: {name: GENEVA RSCH FARM, network: COOP}
+    USC00300331: {name: AURORA RSCH FARM, network: COOP}
+    USW00014748: {name: ELMIRA CORNING RGNL AP, network: NWS}
+  minusinsk:
+    RSM00029866: {name: MINUSINSK, network: RU}
+    RSM00029862: {name: ABAKAN, network: RU}          # record ends 2019
+    RSM00029766: {name: IDRINSKOE, network: RU}
+    RSM00029869: {name: ERMAKOVSKOE, network: RU}
+  primorsky:
+    RSM00031960: {name: VLADIVOSTOK, network: RU}
+    RSM00031961: {name: TIMIRYAZEVSKIJ, network: RU}  # Ussuriysk area
+    RSM00031915: {name: POGRANICHNYJ, network: RU}
+    CHM00054096: {name: SUIFENHE, network: CN}
