@@ -1,9 +1,10 @@
-# Study regions. Boxes evaluated 2026-09-26, except minusinsk.
+# Study regions. Boxes finalized 2026-09-26 (minusinsk: box kept, cells > 500 m excluded).
 # site: town coordinates from the Open-Meteo geocoding API (2026-09-24).
 # utc_offset_h: local STANDARD time (no daylight saving), from the IANA tz database via Python zoneinfo;
 #   used for daily Tmin/Tmax (decision 2026-09-24).
 # box: [north, west, south, east] in degrees, longitudes -180..180 (the CDS "area" order).
 # limiting: the limiting factors named in the project brief.
+# max_elevation_m: optional; cells above it are excluded in analysis (vitigaps.masks.elevation_mask).
 
 regions:
   tampa:
@@ -39,7 +40,8 @@ regions:
     site: {lat: 53.7012, lon: 91.7080}
     tz: "Asia/Krasnoyarsk"
     utc_offset_h: 7
-    box: [54.5, 90.5, 53.0, 93.0]          # 1.5 x 2.5 deg first guess; refine with a basin outline / elevation mask
+    box: [54.5, 90.5, 53.0, 93.0]          # 1.5 x 2.5 deg; box kept (2026-09-26)
+    max_elevation_m: 500                   # analysis excludes cells whose ETOPO1 mean elevation > 500 m (2026-09-26)
     limiting: ["extreme cold", "buried (covered) viticulture"]
   mountain_grove:
     name: "Southern Missouri (Mountain Grove)"
