@@ -25,8 +25,10 @@ def test_winter_metrics_known_values():
     df["tasmax"] = 0.0
     df.loc[10:13, "tasmax"] = 8.0                       # one 4-day warm spell
     df.loc[40, "tasmax"] = 8.0                          # one isolated warm day
+    df.loc[60, "tasmax"] = 0.5                          # a thaw day that is not a warm day
     m = winter_metrics(df).iloc[0]
     assert m.winter == 2001 and m.days_tmax_gt_warm == 5 and m.warm_spells == 1
+    assert m.thaw_days == 6                             # Tmax exactly 0 is not a thaw
     assert np.isclose(m.mean_tmin, -8.0) and m.coldest_night == -10.0
     assert np.isclose(m.sd_dtmin, np.diff(df.tasmin).std(ddof=1))
 

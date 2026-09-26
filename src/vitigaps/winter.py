@@ -11,6 +11,7 @@ import pandas as pd
 
 WARM_THRESHOLD_C = 5.0      # "midwinter warm day": Tmax above this (a working definition for the pilot)
 SPELL_MIN_DAYS = 3
+THAW_THRESHOLD_C = 0.0      # thaw day: Tmax above 0 degC (PI 2026-09-26: secondary Project A metric)
 
 
 def run_lengths(mask) -> np.ndarray:
@@ -21,7 +22,7 @@ def run_lengths(mask) -> np.ndarray:
 
 
 def winter_metrics(df: pd.DataFrame, warm_c: float = WARM_THRESHOLD_C, spell_days: int = SPELL_MIN_DAYS) -> pd.DataFrame:
-    """One row per complete DJF winter: means, day-to-day variability, warm days/spells, coldest night."""
+    """One row per complete DJF winter: means, day-to-day variability, thaw days, warm days/spells, coldest night."""
     d = df.assign(winter=np.where(df.month == 12, df.year + 1, df.year))
     d = d[d.month.isin([12, 1, 2])]
     rows = []
@@ -35,6 +36,6 @@ def winter_metrics(df: pd.DataFrame, warm_c: float = WARM_THRESHOLD_C, spell_day
         rows.append({"winter": w, "mean_tmin": tn.mean(), "mean_tmax": tx.mean(), "sd_tmin": tn.std(ddof=1),
                      "sd_dtmin": np.diff(tn).std(ddof=1), "sd_dtmax": np.diff(tx).std(ddof=1),
                      "lag1_ac_tmin_anom": pd.Series(anom).autocorr(1) if np.nanstd(anom) > 0 else np.nan,
-                     "days_tmax_gt_warm": int(warm.sum()),
+                     "thaw_days": int((tx > THAW_THRESHOLD_C).sum()), "days_tmax_gt_warm": int(warm.sum()),
                      "warm_spells": int((run_lengths(warm) >= spell_days).sum()), "coldest_night": tn.min()})
     return pd.DataFrame(rows)
