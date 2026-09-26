@@ -1,0 +1,73 @@
+region,product,variant,exclude_if_at_least,n_excluded_of_5,excluded
+finger_lakes,ISIMIP,widen 2 (draft: 2 SE) | stations yes,1,2,"MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,ISIMIP,widen 2 (draft: 2 SE) | stations yes,2,0,
+finger_lakes,ISIMIP,widen 2 (draft: 2 SE) | stations yes,3,0,
+finger_lakes,ISIMIP,widen 2 (draft: 2 SE) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,ISIMIP,widen 2 (draft: 2 SE) | stations no,2,3,"GFDL-ESM4, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,ISIMIP,widen 2 (draft: 2 SE) | stations no,3,1,GFDL-ESM4
+finger_lakes,ISIMIP,widen 1.96*sqrt2 (recommended) | stations yes,1,0,
+finger_lakes,ISIMIP,widen 1.96*sqrt2 (recommended) | stations yes,2,0,
+finger_lakes,ISIMIP,widen 1.96*sqrt2 (recommended) | stations yes,3,0,
+finger_lakes,ISIMIP,widen 1.96*sqrt2 (recommended) | stations no,1,3,"GFDL-ESM4, MPI-ESM1-2-HR, MRI-ESM2-0"
+finger_lakes,ISIMIP,widen 1.96*sqrt2 (recommended) | stations no,2,1,GFDL-ESM4
+finger_lakes,ISIMIP,widen 1.96*sqrt2 (recommended) | stations no,3,0,
+finger_lakes,ISIMIP,widen 3*sqrt2 (lenient) | stations yes,1,0,
+finger_lakes,ISIMIP,widen 3*sqrt2 (lenient) | stations yes,2,0,
+finger_lakes,ISIMIP,widen 3*sqrt2 (lenient) | stations yes,3,0,
+finger_lakes,ISIMIP,widen 3*sqrt2 (lenient) | stations no,1,0,
+finger_lakes,ISIMIP,widen 3*sqrt2 (lenient) | stations no,2,0,
+finger_lakes,ISIMIP,widen 3*sqrt2 (lenient) | stations no,3,0,
+finger_lakes,NEX,widen 2 (draft: 2 SE) | stations yes,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 2 (draft: 2 SE) | stations yes,2,2,"GFDL-ESM4, UKESM1-0-LL"
+finger_lakes,NEX,widen 2 (draft: 2 SE) | stations yes,3,0,
+finger_lakes,NEX,widen 2 (draft: 2 SE) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 2 (draft: 2 SE) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 2 (draft: 2 SE) | stations no,3,4,"GFDL-ESM4, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 1.96*sqrt2 (recommended) | stations yes,1,3,"GFDL-ESM4, MPI-ESM1-2-HR, UKESM1-0-LL"
+finger_lakes,NEX,widen 1.96*sqrt2 (recommended) | stations yes,2,0,
+finger_lakes,NEX,widen 1.96*sqrt2 (recommended) | stations yes,3,0,
+finger_lakes,NEX,widen 1.96*sqrt2 (recommended) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 1.96*sqrt2 (recommended) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 1.96*sqrt2 (recommended) | stations no,3,2,"GFDL-ESM4, MRI-ESM2-0"
+finger_lakes,NEX,widen 3*sqrt2 (lenient) | stations yes,1,0,
+finger_lakes,NEX,widen 3*sqrt2 (lenient) | stations yes,2,0,
+finger_lakes,NEX,widen 3*sqrt2 (lenient) | stations yes,3,0,
+finger_lakes,NEX,widen 3*sqrt2 (lenient) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 3*sqrt2 (lenient) | stations no,2,4,"GFDL-ESM4, IPSL-CM6A-LR, MRI-ESM2-0, UKESM1-0-LL"
+finger_lakes,NEX,widen 3*sqrt2 (lenient) | stations no,3,1,GFDL-ESM4
+minusinsk,ISIMIP,widen 2 (draft: 2 SE) | stations yes,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 2 (draft: 2 SE) | stations yes,2,0,
+minusinsk,ISIMIP,widen 2 (draft: 2 SE) | stations yes,3,0,
+minusinsk,ISIMIP,widen 2 (draft: 2 SE) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 2 (draft: 2 SE) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 2 (draft: 2 SE) | stations no,3,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 1.96*sqrt2 (recommended) | stations yes,1,3,"GFDL-ESM4, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 1.96*sqrt2 (recommended) | stations yes,2,0,
+minusinsk,ISIMIP,widen 1.96*sqrt2 (recommended) | stations yes,3,0,
+minusinsk,ISIMIP,widen 1.96*sqrt2 (recommended) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 1.96*sqrt2 (recommended) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 1.96*sqrt2 (recommended) | stations no,3,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 3*sqrt2 (lenient) | stations yes,1,2,"GFDL-ESM4, MRI-ESM2-0"
+minusinsk,ISIMIP,widen 3*sqrt2 (lenient) | stations yes,2,0,
+minusinsk,ISIMIP,widen 3*sqrt2 (lenient) | stations yes,3,0,
+minusinsk,ISIMIP,widen 3*sqrt2 (lenient) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 3*sqrt2 (lenient) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,ISIMIP,widen 3*sqrt2 (lenient) | stations no,3,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 2 (draft: 2 SE) | stations yes,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 2 (draft: 2 SE) | stations yes,2,4,"GFDL-ESM4, IPSL-CM6A-LR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 2 (draft: 2 SE) | stations yes,3,0,
+minusinsk,NEX,widen 2 (draft: 2 SE) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 2 (draft: 2 SE) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 2 (draft: 2 SE) | stations no,3,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 1.96*sqrt2 (recommended) | stations yes,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 1.96*sqrt2 (recommended) | stations yes,2,4,"GFDL-ESM4, IPSL-CM6A-LR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 1.96*sqrt2 (recommended) | stations yes,3,0,
+minusinsk,NEX,widen 1.96*sqrt2 (recommended) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 1.96*sqrt2 (recommended) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 1.96*sqrt2 (recommended) | stations no,3,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 3*sqrt2 (lenient) | stations yes,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 3*sqrt2 (lenient) | stations yes,2,3,"GFDL-ESM4, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 3*sqrt2 (lenient) | stations yes,3,0,
+minusinsk,NEX,widen 3*sqrt2 (lenient) | stations no,1,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 3*sqrt2 (lenient) | stations no,2,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+minusinsk,NEX,widen 3*sqrt2 (lenient) | stations no,3,5,"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
