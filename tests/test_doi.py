@@ -27,6 +27,8 @@ def test_normalize_doi():
 def test_find_dois_in_markdown():
     md = "| a | https://doi.org/10.1093/aob/mcr242 |\n(doi:10.5344/ajev.2013.13098), again 10.1093/AOB/mcr242."
     assert find_dois(md) == ["10.1093/aob/mcr242", "10.5344/ajev.2013.13098"]
+    assert find_dois("see (doi:10.1016/S0022-1694(97)00125-X).") == ["10.1016/s0022-1694(97)00125-x"]
+    assert find_dois("(Mastrandrea et al. 2011, doi:10.1007/s10584-011-0178-6):") == ["10.1007/s10584-011-0178-6"]
 
 
 def test_doi_resolves():

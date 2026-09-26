@@ -35,6 +35,8 @@ def test_isimip_bbox_and_file_overlap():
     assert isimip_bbox(BOX) == [-77.5, -76.0, 42.0, 43.0]
     names = ["a_1971_1980.nc", "a_1981_1990.nc", "a_1991_2000.nc", "a_2011_2014.nc", "a_2015_2020.nc"]
     assert files_overlapping(names, 1985, 2014) == ["a_1981_1990.nc", "a_1991_2000.nc", "a_2011_2014.nc"]
+    w5e5 = ["tasmax_W5E5v2.0_19790101-19801231.nc", "tasmax_W5E5v2.0_19810101-19901231.nc"]
+    assert files_overlapping(w5e5, 1985, 1990) == ["tasmax_W5E5v2.0_19810101-19901231.nc"]
 
 
 def test_manifest_appends_with_header(tmp_path):

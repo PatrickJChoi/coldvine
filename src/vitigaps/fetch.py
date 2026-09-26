@@ -70,10 +70,10 @@ def isimip_bbox(box) -> list[float]:
 
 
 def files_overlapping(names: list[str], y0: int, y1: int) -> list[str]:
-    """ISIMIP files named ..._YYYY_YYYY.nc that overlap [y0, y1]."""
+    """ISIMIP files named ..._YYYY_YYYY.nc or ..._YYYYMMDD-YYYYMMDD.nc (W5E5) that overlap [y0, y1]."""
     out = []
     for nm in names:
-        m = re.search(r"_(\d{4})_(\d{4})\.nc$", nm)
+        m = re.search(r"_(\d{4})(?:\d{4})?[_-](\d{4})(?:\d{4})?\.nc$", nm)
         if m and int(m.group(1)) <= y1 and int(m.group(2)) >= y0:
             out.append(nm)
     return sorted(out)

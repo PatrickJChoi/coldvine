@@ -21,13 +21,15 @@ import pandas as pd
 import requests
 
 HANDLE_API = "https://doi.org/api/handles/"
-DOI_RE = re.compile(r"10\.\d{4,9}/[^\s|)\]>\"'`,;]+", re.I)
+DOI_RE = re.compile(r"10\.\d{4,9}/[^\s|\]>\"'`,;]+", re.I)   # may contain "(...)", e.g. S0022-1694(97)00125-X
 
 
 def normalize_doi(doi: str) -> str:
     """Bare lower-case DOI without URL/'doi:' prefix or trailing punctuation."""
-    d = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", doi.strip(), flags=re.I)
-    return d.rstrip(".").lower()
+    d = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", doi.strip(), flags=re.I).rstrip(".:")
+    while d.endswith(")") and d.count(")") > d.count("("):      # "(doi:10.x/y)" in prose
+        d = d[:-1].rstrip(".:")
+    return d.lower()
 
 
 def find_dois(text: str) -> list[str]:
