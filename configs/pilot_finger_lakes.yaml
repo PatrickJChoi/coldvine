@@ -1,0 +1,34 @@
+# Phase 3 pilot (PI go-ahead 2026-09-26): Finger Lakes, 1985-2014.
+# Compare NEX-GDDP-CMIP6 vs ISIMIP3b historical runs against ERA5-Land (winter mean, day-to-day variability,
+# warm spells), and measure ERA5-Land download behaviour. Run:
+#   $env:PYTHONPATH="src"; .venv\Scripts\python scripts\fetch_pilot.py --config configs/pilot_finger_lakes.yaml --source nex
+region: finger_lakes
+years: [1985, 2014]
+out_dir: data/raw/pilot
+manifest: data/raw/pilot/manifest.csv
+
+gcm:
+  variables: [tasmax, tasmin]
+  scenario: historical
+  # Same 5 models in both products (ISIMIP3b primary set); run labels checked on the NEX S3 listing / ISIMIP API.
+  models:
+    GFDL-ESM4:     r1i1p1f1
+    IPSL-CM6A-LR:  r1i1p1f1
+    MPI-ESM1-2-HR: r1i1p1f1
+    MRI-ESM2-0:    r1i1p1f1
+    UKESM1-0-LL:   r1i1p1f2
+
+era5land:
+  # Daily statistics in local standard time (utc_offset_h from regions.yaml) and, for the UTC-vs-local
+  # comparison (PI item 6), 2 m temperature also at UTC.
+  combos:
+    - [2m_temperature, daily_maximum]
+    - [2m_temperature, daily_minimum]
+    - [snow_depth, daily_mean]
+    - [soil_temperature_level_1, daily_mean]
+    - [soil_temperature_level_2, daily_mean]
+    - [soil_temperature_level_3, daily_mean]
+    - [soil_temperature_level_1, daily_minimum]
+    - [soil_temperature_level_2, daily_minimum]
+    - [soil_temperature_level_3, daily_minimum]
+  utc_also: [[2m_temperature, daily_maximum], [2m_temperature, daily_minimum]]
