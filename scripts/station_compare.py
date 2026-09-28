@@ -10,6 +10,7 @@ Day definitions are matched, not assumed:
   3. delta = ERA5-Land(UTC days) - ERA5-Land(matched) estimates the day-definition effect on each metric;
      "station on UTC days" = station + delta. NEX/ISIMIP (native UTC model days, the model cell containing
      the station) are compared with that.
+Regions without pilot model data (data/raw/pilot/nex_<region>) get the station and ERA5-Land parts only.
 Outputs: docs/phase3/stations_<region>_windows.csv, docs/phase3/stations_<region>_metrics.csv
 """
 from __future__ import annotations
@@ -23,7 +24,7 @@ import xarray as xr
 
 from vitigaps.config import load_config
 from vitigaps.era5land import open_variable
-from vitigaps.stations import read_ghcnd_csv, station_daily, window_scores, windowed
+from vitigaps.stations import nearest_land_cell, read_ghcnd_csv, station_daily, window_scores, windowed
 from vitigaps.winter import winter_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +85,8 @@ def main(argv=None):
     for sid, m in sts.items():
         lat, lon = meta.loc[sid, "lat"], meta.loc[sid, "lon"]
         d = station_daily(read_ghcnd_csv(ROOT / f"data/raw/ghcnd/by_station/{sid}.csv.gz"))
-        cell = h.sel(latitude=lat, longitude=lon, method="nearest").load()
+        clat, clon = nearest_land_cell(h.isel(valid_time=0), lat, lon)   # nearest cell may be sea (missing)
+        cell = h.sel(latitude=clat, longitude=clon).load()
         hs = pd.Series(cell.values - 273.15, index=pd.DatetimeIndex(cell.valid_time.values))
         mx, mn = [], []
         for d0, d1 in DECADES:
@@ -107,7 +109,8 @@ def main(argv=None):
         S, E, U = summarise(station), summarise(matched), summarise(utc)
         rows = {"station (own window)": S, "ERA5-Land matched window": E, "ERA5-Land UTC days": U,
                 "station on UTC days (S + U - E)": S + (U - E)}
-        for model, run in models.items():
+        have_pilot = (ROOT / "data" / "raw" / "pilot" / f"nex_{a.region}").exists()
+        for model, run in (models.items() if have_pilot else []):   # model part only where the pilot was run
             nx = gcm_cell(f"data/raw/pilot/nex_{a.region}/{model}/tasmax_historical_*.nc", "tasmax", lat, lon, True).merge(
                  gcm_cell(f"data/raw/pilot/nex_{a.region}/{model}/tasmin_historical_*.nc", "tasmin", lat, lon, True),
                  on=["year", "month", "day"])

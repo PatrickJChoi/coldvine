@@ -43,3 +43,27 @@ def test_read_and_quality_filter(tmp_path):
     assert d.loc["1985-01-01", "tasmax"] == -2.1 and d.loc["1985-01-01", "tasmin"] == -10.5
     assert np.isnan(d.loc["1985-01-02", "tasmax"]) and d.loc["1985-01-02", "tasmin"] == -8.0   # flagged value dropped
     assert d.loc["1985-01-01", "obs_time"] == "0800"
+
+
+def test_nearest_land_cell_skips_sea():
+    import pytest
+    import xarray as xr
+    from vitigaps.stations import nearest_land_cell
+    v = np.array([[1.0, np.nan, np.nan], [1.0, 1.0, np.nan]])          # rows: lat 43.0, 43.1; cols: lon 131.8-132.0
+    f = xr.DataArray(v, coords={"latitude": [43.0, 43.1], "longitude": [131.8, 131.9, 132.0]},
+                     dims=["latitude", "longitude"])
+    assert nearest_land_cell(f, 43.0, 132.0) == (43.1, 131.9)        # nearest cell (43.0, 132.0) is sea
+    assert nearest_land_cell(f, 43.1, 131.9) == (43.1, 131.9)
+    with pytest.raises(ValueError):
+        nearest_land_cell(f * np.nan, 43.0, 132.0)
+
+
+def test_anchor_eligible():
+    from vitigaps.stations import anchor_eligible
+    w = lambda det, homr: pd.DataFrame({"reading_hour_tmax": det, "homr_obs_time": homr})
+    assert anchor_eligible(w([8, 7, 6], ["0700"] * 3))[0]                     # within 1 h of HOMR
+    assert not anchor_eligible(w([10, 24, 2], ["0800"] * 3))[0]               # 24 vs 08: 8 h off
+    assert anchor_eligible(w([24, 24, 23], ["2400"] * 3))[0]                  # midnight wraps: 24 = 0
+    assert anchor_eligible(w([1, 23, 24], ["-"] * 3))[0]                      # no HOMR: spread 2 h across midnight
+    assert not anchor_eligible(w([23, 23, 19], ["-", "-", "-"]))[0]           # no HOMR: spread 4 h
+    assert anchor_eligible(w([15, 7, 6], ["1600", "0700", "0700"]))[0]        # observer changed time; HOMR follows

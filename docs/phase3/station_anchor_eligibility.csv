@@ -1,0 +1,25 @@
+region,id,name,network,reading_hours,homr,min_corr,anchor,reason
+finger_lakes,USC00304174,ITHACA CORNELL UNIV,COOP,8/8/8,0800/0700/0700,0.928,True,vs HOMR: max 1.0 h
+finger_lakes,USC00303184,GENEVA RSCH FARM,COOP,8/7/7,0800/0800/0800,0.916,True,vs HOMR: max 1.0 h
+finger_lakes,USC00300331,AURORA RSCH FARM,COOP,8/8/6,0800/0800/0800,0.92,True,vs HOMR: max 2.0 h
+finger_lakes,USW00014748,ELMIRA CORNING RGNL AP,NWS,23/23,2400/2400,0.927,True,vs HOMR: max 1.0 h
+minusinsk,RSM00029866,MINUSINSK,RU,18/18/18,-/-/-,0.884,True,no HOMR time; spread 0.0 h
+minusinsk,RSM00029862,ABAKAN,RU,18/18/18,-/-/-,0.867,True,no HOMR time; spread 0.0 h
+minusinsk,RSM00029766,IDRINSKOE,RU,24/24/24,-/-/-,0.857,True,no HOMR time; spread 0.0 h
+minusinsk,RSM00029869,ERMAKOVSKOE,RU,24/24/24,-/-/-,0.867,True,no HOMR time; spread 0.0 h
+primorsky,RSM00031960,VLADIVOSTOK,RU,18/18/18,-/-/-,0.765,True,no HOMR time; spread 0.0 h
+primorsky,RSM00031961,TIMIRYAZEVSKIJ,RU,18/18/18,-/-/-,0.852,True,no HOMR time; spread 0.0 h
+primorsky,RSM00031915,POGRANICHNYJ,RU,18/18/18,-/-/-,0.858,True,no HOMR time; spread 0.0 h
+primorsky,CHM00054096,SUIFENHE,CN,20/20/21,-/-/-,0.907,True,no HOMR time; spread 1.0 h
+mountain_grove,USC00235834,MTN GROVE 2 N,COOP,8/7/6,0700/0700/0700,0.841,True,vs HOMR: max 1.0 h
+mountain_grove,USC00234019,HOUSTON,COOP,10/24/2,0800/0800/0800,0.554,False,vs HOMR: max 8.0 h
+mountain_grove,USC00238754,WASOLA 5N,COOP,15/7/6,1600/0700/0700,0.734,True,vs HOMR: max 1.0 h
+mountain_grove,USC00238880,W PLAINS,COOP,13/21/12,0600/0600/0600,0.594,False,vs HOMR: max 9.0 h
+tampa,USW00012842,TAMPA INTL AP,NWS,24/24/24,2400/2400/2400,0.832,True,vs HOMR: max 0.0 h
+tampa,USW00012883,LAKELAND LINDER RGNL AP,NWS,17/16/15,-/-/-,0.771,True,no HOMR time; spread 2.0 h
+tampa,USC00087205,PLANT CITY,COOP,17/16/15,1800/1600/1600,0.778,True,vs HOMR: max 1.0 h
+tampa,USC00087851,SAINT LEO,COOP,17/18/17,1730/1730/1730,0.763,True,vs HOMR: max 0.5 h
+santa_cruz_mtns,USC00040673,BEN LOMOND #4,COOP,17/16/16,1700/1700/1700,0.721,True,vs HOMR: max 1.0 h
+santa_cruz_mtns,USC00047916,SANTA CRUZ,COOP,23/24/24,1700/1700/1700,0.569,False,vs HOMR: max 7.0 h
+santa_cruz_mtns,USC00047821,SAN JOSE,COOP,20/16/24,1600/1600/2400,0.753,False,vs HOMR: max 4.0 h
+santa_cruz_mtns,USW00023244,MOFFETT FED AIRFIELD,NWS,23/23/19,-/-/-,0.687,False,no HOMR time; spread 4.0 h

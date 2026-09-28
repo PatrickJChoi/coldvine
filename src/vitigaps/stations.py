@@ -54,3 +54,45 @@ def window_scores(station: pd.Series, hourly_utc: pd.Series, utc_offset_h: int, 
         d = pd.concat([st.diff(), w.diff()], axis=1).dropna()
         out[h] = d.iloc[:, 0].corr(d.iloc[:, 1]) if len(d) > 30 else np.nan
     return pd.Series(out, name=f"corr_{stat}")
+
+
+def nearest_land_cell(field, lat: float, lon: float, lat_name="latitude", lon_name="longitude") -> tuple[float, float]:
+    """(lat, lon) of the grid cell nearest the station that has data (ERA5-Land is missing over sea).
+    `field` is a 2-D DataArray (lat, lon), e.g. one time step. Distance on the sphere is approximated by
+    scaling longitude differences with cos(latitude), which is adequate at these distances."""
+    la, lo = np.meshgrid(field[lat_name].values, field[lon_name].values, indexing="ij")
+    ok = np.asarray(field.transpose(lat_name, lon_name).notnull())
+    if not ok.any():
+        raise ValueError("no land cell in field")
+    d2 = (la - lat) ** 2 + ((lo - lon) * np.cos(np.deg2rad(lat))) ** 2
+    d2[~ok] = np.inf
+    i, j = np.unravel_index(np.argmin(d2), d2.shape)
+    return float(la[i, j]), float(lo[i, j])
+
+
+def _hour(obs_time) -> float | None:
+    """NOAA HOMR observation time ('0700', '1730', '2400') as hours; None if missing."""
+    s = str(obs_time).strip()
+    if not s.isdigit() or len(s) != 4:
+        return None
+    return int(s[:2]) + int(s[2:]) / 60
+
+
+def _circ(a: float, b: float) -> float:
+    """Distance between two clock hours (24 and 0 are the same)."""
+    d = abs(a - b) % 24
+    return min(d, 24 - d)
+
+
+def anchor_eligible(windows: pd.DataFrame, tol_h: float = 2.0) -> tuple[bool, str]:
+    """Can a station anchor a site? `windows`: one row per decade with reading_hour_tmax and homr_obs_time.
+    Rule (PREREGISTRATION section 4): the detected reading hour agrees with the HOMR observation time within
+    tol_h in every decade; where HOMR gives no time for some decade, the detected hour must instead be stable
+    within tol_h across all decades."""
+    det = windows.reading_hour_tmax.astype(float).tolist()
+    homr = [_hour(x) for x in windows.homr_obs_time]
+    if all(h is not None for h in homr):
+        worst = max(_circ(d, h) for d, h in zip(det, homr))
+        return worst <= tol_h, f"vs HOMR: max {worst:.1f} h"
+    spread = max(_circ(a, b) for a in det for b in det)
+    return spread <= tol_h, f"no HOMR time; spread {spread:.1f} h"

@@ -19,3 +19,20 @@ stations:
     RSM00031961: {name: TIMIRYAZEVSKIJ, network: RU}  # Ussuriysk area
     RSM00031915: {name: POGRANICHNYJ, network: RU}
     CHM00054096: {name: SUIFENHE, network: CN}
+  # Added 2026-09-27 (PI decision 10): TMAX+TMIN from <= 1985 to >= 2020 in ghcnd-inventory.txt, inside the box
+  # (Lakeland is on the Tampa box edge). Mountain Grove favours long records because H-A2a covers 1950-2025.
+  mountain_grove:
+    USC00235834: {name: MTN GROVE 2 N, network: COOP}   # in the Mountain Grove box (comparison site for Kovacs et al. 2003)
+    USC00234019: {name: HOUSTON, network: COOP}
+    USC00238754: {name: WASOLA 5N, network: COOP}
+    USC00238880: {name: W PLAINS, network: COOP}
+  tampa:
+    USW00012842: {name: TAMPA INTL AP, network: NWS}
+    USW00012883: {name: LAKELAND LINDER RGNL AP, network: NWS}
+    USC00087205: {name: PLANT CITY, network: COOP}
+    USC00087851: {name: SAINT LEO, network: COOP}
+  santa_cruz_mtns:
+    USC00040673: {name: "BEN LOMOND #4", network: COOP}  # the only long-record station in the mountains (133 m, from 1972)
+    USC00047916: {name: SANTA CRUZ, network: COOP}     # record ends 2022
+    USC00047821: {name: SAN JOSE, network: COOP}
+    USW00023244: {name: MOFFETT FED AIRFIELD, network: NWS}
