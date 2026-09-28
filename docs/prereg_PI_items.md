@@ -1,5 +1,12 @@
 # Preregistration methodological items: explanations, evaluation, and decisions
 
+> **Decisions finalized 2026-09-27; kept as the record of the reasoning.** Items 2, 3, 5 (day definitions), 6, 7
+> and 9 were adopted as evaluated, with additions. Item 1: AR6 thresholds kept, with decision tiers and a
+> single primary scenario and period (SSP2-4.5, 2071-2100). Item 4: station-corrected values are now
+> primary at sites. Item 8: superseded by the tiers. Item 9: Project A is labelled "potential if uncovered", and
+> spring frost after uncovering is also counted in Minusinsk. Item 10: stations added. Author: Patrick Choi,
+> University of South Florida. See PREREGISTRATION.md revision 3 and RESEARCH_LOG.md (2026-09-27).
+
 Prepared 2026-09-26 (evening) to systematically evaluate open methodological choices for the preregistration.
 For each item: what it means in plain language, the proposed value with its basis (literature sources or
 quantitative reasoning), and sensitivity implications of alternative choices.

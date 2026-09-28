@@ -345,3 +345,58 @@ Tampa 27 of 100, Santa Cruz 7 of 36), and are dropped by ERA5-Land's own land ma
   model defect. Adopted after the preview (disclosed in PREREGISTRATION section 0): a shared-bias clause
   (a metric failing for >= 80% of a product's models is reported, not used to exclude models) and a minimum
   of 5 models per product and region.
+
+## 2026-09-27: Decisions on preregistration revision 2, and what followed
+
+### Methodological decisions
+1. "Hold": keep AR6 thresholds; pre-register tiers (a) robust in both products + SESOI = supported, (b) robust in
+   one product, (c) no robust change; designated primary scenario and period as SSP2-4.5, 2071-2100. Others
+   secondary (direction consistency only).
+2. SESOIs approved. 3. Screening approved (shared-bias clause, minimum of 5, disclosure); flag NEX Minusinsk as
+   unreliable in the direct route. 4. **Station-correction decision: station-corrected values primary wherever
+   a station anchors a site; raw ERA5-Land for maps only, bias flagged.** 5. Day definitions approved (QDM
+   primary, direct run sensitivity). 6. H-A2a/H-A2b approved. 7. H-A1 logistic model approved.
+8. Root zone: 7-28 cm, -5.8 °C, no burial primary; sensitivity 28-100 cm, sourced hardier root thresholds,
+   Chinese-trial burial offset. 9. Project A: uncovered everywhere, labelled "potential if uncovered";
+   Minusinsk also counts frost after the usual uncovering date (to be sourced). 10. Add GHCN stations for
+   Mountain Grove, Tampa, Santa Cruz. 11. Download the Tran et al. 2024 compilation (observed only).
+12. Check Ferguson et al. 2014 for cold-hardy hybrid parameters. 13. Author: Patrick Choi, University of South Florida.
+- Obtained NYUS.1 full text PDF for `literature/`.
+
+### Done
+- **Primary scenario and period selected: SSP2-4.5, 2071-2100** (plausibility per Hausfather & Peters 2020 and
+  IPCC 2021 SPM Box SPM.1; detectability: a model's FSF change must exceed γ ≈ 0.13-0.17 under the AR6 rule;
+  validity of hardiness models).
+- **Ferguson et al. 2014 (full text, Table 4 image read):** 21 *vinifera* + Concord + Sunbelt; **no
+  interspecific hybrids.** Concord, Sunbelt and Riesling parameters, green-tissue hardiness (-2.5 / -1.2 °C) and
+  budbreak thresholds (-6.4 / -2.2 °C) recorded in PARAM_SOURCES (unverified).
+- **Hardier root thresholds:** only secondary citations found, in Gale & Moyer 2017's introduction: *V. riparia*
+  -11.4 °C and *V. amurensis* -15.5 °C (Guo et al. 1987; the paper also attributes -15.5 °C to Okamoto et al. 2000),
+  Concord about -5 °C. Recorded as unverified.
+- **Minusinsk uncovering:** only an amateur-practice source (Khakassia National Library 2012 collection,
+  Dobrodomov, p. 39): cover removed "approximately in April", light cover kept until frost danger passes. No
+  research source found. Proposed analysis date 15 April (1 and 30 April sensitivity).
+- **Stations:** 12 added (4 per new region). `station_compare.py` now uses the nearest *land* cell (new
+  `nearest_land_cell`, tested), which recovers Vladivostok; model comparison skipped where no pilot exists.
+  Other Primorsky values unchanged (max difference 0.0). **Anchor rule** (`anchor_eligible`, tested): detected
+  reading hour within 2 h of HOMR, or stable within 2 h if no HOMR time. 19 of 24 qualify; Mountain Grove 2
+  (Mountain Grove 2 N, Wasola 5N), Santa Cruz Mountains 1 (Ben Lomond #4). Houston, W Plains, Santa Cruz,
+  San Jose and Moffett fail.
+- **Soil temperatures:** Tg.7z downloaded (239.6 MB); py7zr 1.1.3 added (lock file updated). New
+  `vitigaps.soil` (tested) keeps flag 1 only. 25 stations near Minusinsk (17) and Primorsky (8) extracted.
+  None near the US regions (a gap for Project B validation there).
+- **PREREGISTRATION.md revision 3**, including the station-correction method (monthly empirical quantile
+  mapping on matched windows, 1985-2014, applied to local-day ERA5-Land 1950-2025).
+
+### NYUS.1 full text (2026-09-28)
+- Obtained Kovaleski et al. 2023 in `literature/` (git-ignored), open access (CC BY-NC-ND 4.0). Parameters for
+  Concord, Cabernet Sauvignon and Riesling (Table 2) and fixed values recorded in PARAM_SOURCES (unverified).
+- **Two consequences for Phase 4:** (1) NYUS.1 needs chill portions from **hourly** temperature, but the
+  station-corrected and future series are daily, so the amendment must fix how hourly values are obtained;
+  (2) NYUS.1 **does not predict budbreak**, so the budbreak rule must come from elsewhere (candidates: Ferguson
+  2014 thresholds; NYUS.1 + PhenoFlex as in Campos-Arguedas et al. 2026).
+- **Hybrid parameters found:** NYUS.1 cites North, Workmaster & Atucha 2021 (AJEV 72:318-327, open full text),
+  which refits WAUS.2 for five cold-climate interspecific hybrids (Brianna, Frontenac, La Crescent, Marquette,
+  Petite Pearl; Table 5). Caveat: their H_c,min is the least-hardy observed LT50 (-9 to -11.4 °C), so the refit
+  cannot represent late deacclimation. Added to the preregistration as a secondary hybrid group with Concord
+  primary.

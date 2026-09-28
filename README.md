@@ -46,6 +46,9 @@ src/vitigaps/era5land.py    read ERA5-Land time-series tiles (multi-variable zip
 src/vitigaps/masks.py       elevation mask (ETOPO1 cell mean) at any grid resolution
 src/vitigaps/stations.py    GHCN-Daily: read, QC, detect each station's observation day window
 src/vitigaps/daydef.py      find the day boundary (UTC offset) of a gridded daily Tmax/Tmin product
+src/vitigaps/soil.py        station soil temperature (Tran et al. 2024 compilation), observed values only
+scripts/extract_soil_stations.py     observed soil temperatures near each region (data/processed/)
+scripts/station_eligibility.py       which stations can anchor a site (docs/phase3/)
 scripts/reference_day_definition.py  GMFD (NEX) and W5E5 (ISIMIP) day-definition tests (docs/phase3/)
 scripts/screening_preview.py         what each variant of screening Rule A does on the historical pilot
 scripts/station_compare.py, configs/stations.yaml   stations vs ERA5-Land / NEX / ISIMIP on matched day definitions
