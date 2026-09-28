@@ -429,3 +429,25 @@ Sauvignon and Riesling within NYUS.1. 6. Pre-registered check of hourly temperat
 - **Section 10 (known limitations)** added, noting that the low bias is *not* conservative for refutation by
   equivalence.
 - All open decision items resolved; 32 DOIs resolve.
+
+## 2026-09-28 (later): Revisions before registration; preregistration revision 5
+
+Decisions and what was implemented:
+1. **Firewall** (sections 3 and 11): no false-spring outcome, including midwinter kill, on study-region weather
+   until the Phase 4 amendment is registered; validation only against observed phenology or hardiness data,
+   reporting only error metrics. Consequences written in:
+   - The hourly-rebuild check (5b) is split. Stage 1 (hourly temperature and chill errors) may run any time.
+     Stage 2 (hardiness and false-spring differences) runs only after the amendment.
+   - A safeguard is added to the day-definition stationarity check (section 5): for the other regions it
+     outputs only local-minus-UTC differences, never period means or changes of metrics. This prevents a repeat
+     of the Finger Lakes incident, which would compromise H-A2a in Mountain Grove.
+   - The note says use of the Campos-Arguedas (VitisPhenology) and NYUS.1 data needs their licence or the
+     owners' permission; VitisPhenology has no licence file (Phase 1 finding).
+2. **Midwinter kill** a priori rule: spring-phase exposure, not survival; reported alongside; no seasons dropped.
+3. **Scope:** H-A1 and H-A4a restricted to the four cold regions; Tampa and Santa Cruz descriptive only in
+   Project A; Pierce's disease, chill as an outcome, and heat/drought out of scope.
+4. **WVI 1 Nov-30 Apr** sensitivity for H-A1 and H-A2.
+5. **H-A2a raw-GHCN sensitivity:** WMO 5/3 rule per month and >= 80% of winters (WMO-No. 1203, 2017, sections
+   4.4.1-4.4.2; PDF opened). Availability counted from the presence of QC-passed TMIN only, with no values used:
+   Mountain Grove 2 N 74/75 winters (DJF) and 71/75 (Nov-Apr); Wasola 5N 54/75 and 49/75, so it does not qualify.
+- H-A1 now uses **region fixed effects** instead of a random intercept.

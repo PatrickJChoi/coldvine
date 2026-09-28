@@ -3,7 +3,7 @@
 **Title:** Winter temperature variability, false-spring risk and snow-insulated root-zone risk for cold-hardy
 grapevines across six regions, 1950–2100
 **Author:** Patrick Choi, University of South Florida (sole author).
-**Status:** final draft (revision 4), 2026-09-28, incorporating all of the author's decisions of 2026-09-26 to
+**Status:** final draft (revision 5), 2026-09-28, incorporating all of the author's decisions of 2026-09-26 to
 2026-09-28, for the author's full reading before posting. To be registered on OSF **before any future-scenario
 climate data are examined.**
 **Repository:** viti-gaps (git); this file's commit hash is recorded at registration.
@@ -23,6 +23,7 @@ Disclosed so that confirmatory and exploratory analyses can be told apart.
 | Russian soil-temperature stations | **Coverage only** | Observed values (flag 1) for 25 stations extracted from the Tran et al. 2024 compilation on 2026-09-27; only the number of observed days per depth was computed. No temperature values examined. |
 | GCM **future** runs (any SSP, 2015–2100) | **Essentially no** | Two access tests only: (1) 2026-09-24, one year (2050) of NEX ACCESS-CM2 SSP2-4.5 tasmax, Finger Lakes box, **annual mean printed (18.4 °C)**; (2) 2026-09-24, ISIMIP3b GFDL-ESM4 SSP5-8.5 tasmax 2015–2020 cut-out, **format only inspected** (grid, calendar, file size), no statistics. Both files were deleted. No other future data downloaded. |
 | ERA5-Land **historical change in winter metrics** (Finger Lakes) | **Yes, incidentally** | 2026-09-26, during the day-definition stationarity check (section 5), the script also printed the change in each metric between 1951–1987 and 1988–2025 for the Finger Lakes box mean. **WVI (DJF SD of day-to-day Tmin changes) fell by 0.49 °C**; mean Tmin rose 1.66 °C; DJF days with Tmax > 5 °C rose by 5.1. **Author's decision: this result is disclosed and non-confirmatory; H-A2 keeps its original direction and is tested confirmatorily only on unseen data** (section 2). |
+| GHCN-Daily raw record, Mountain Grove anchors (1950–2025) | **Availability only** | 2026-09-28: the number of winters meeting the completeness rule of section 9 was counted from the presence of quality-controlled TMIN values; no temperature values were used or printed (H-A2a stays unseen). |
 | Hardiness/budbreak model outputs (false-spring events) | **No** | Not yet implemented (Phase 4). No false-spring frequency has been computed for any region or period. |
 | Choice of screening thresholds (section 7) | - | The widening, "≥ 2 of 4" and the station-corrected reference were proposed after the historical pilot biases above were seen, but before the screening preview (`scripts/screening_preview.py`, 2026-09-26) was run. The **shared-bias clause and the minimum ensemble of 5 were proposed after the preview**, which showed 4 of 5 pilot NEX models failing in Minusinsk on a bias common to the product. Historical data only; disclosed because the pilot informs which models pass. |
 
@@ -39,8 +40,12 @@ Disclosed so that confirmatory and exploratory analyses can be told apart.
   - **Primary comparison:** within NYUS.1, the cold-origin cultivar Concord (*V. labruscana*) against the two
     *V. vinifera* cultivars, Cabernet Sauvignon and Riesling (H-A4). Concord is the primary stand-in; five
     cold-climate interspecific hybrids form a fixed secondary group.
+  - **Scope:** H-A1 and H-A4a use the four cold regions (Finger Lakes, Mountain Grove, Minusinsk, Primorsky).
+    Tampa and the Santa Cruz Mountains are descriptive only in Project A.
 - **Project B (the snow paradox):** For buried ("covered") vines, warming reduces cold but may also thin the
   insulating snow cover. Where and when does each effect dominate the root-zone lethal-frost exposure?
+- **Out of scope for this registration:** Pierce's disease, winter chill as an outcome (for example chill
+  adequacy), and heat and drought questions. Chill portions still enter the hardiness model as an input.
 
 ## 1b. Background: does warming make mid-latitude winters more or less variable?
 
@@ -86,7 +91,8 @@ Directional where stated; two-sided otherwise. "Confirmatory" tests use only dat
 registration (section 0). Future hypotheses are judged in the **primary scenario and period (SSP2-4.5,
 2071–2100; section 8)**; the other three combinations are secondary.
 
-- **H-A1 (primary relation; historical, confirmatory):** Across cells and winters (1950–2025), the probability of
+- **H-A1 (primary relation; historical, confirmatory):** Across cells and winters in the four cold regions
+  (Finger Lakes, Mountain Grove, Minusinsk, Primorsky; 1950–2025), the probability of
   a false spring for the primary stand-in, Concord, **increases with WVI**, controlling for mean dormant-season
   temperature (MDST). (No false-spring outcome has been computed yet.)
 - **H-A2 (secondary; WVI trend; direction as originally registered):** WVI **increases** in the currently
@@ -96,18 +102,22 @@ registration (section 0). Future hypotheses are judged in the **primary scenario
   - **H-A2b (future): confirmatory.** WVI increases relative to each model's 1985–2014 run in Mountain Grove and
     the Finger Lakes (future runs unseen).
 - **H-A3 (primary; future, confirmatory):** Relative to 1985–2014, **false-spring frequency increases** in the
-  **currently steady-cold regions (Primorsky, Minusinsk)**. Other regions: two-sided (reported, not
-  hypothesised). Secondary, descriptive: change in thaw days in all regions.
+  **currently steady-cold regions (Primorsky, Minusinsk)**. Finger Lakes and Mountain Grove: two-sided (reported,
+  not hypothesised). Tampa and the Santa Cruz Mountains: descriptive only. Secondary, descriptive: change in thaw
+  days in all regions.
 - **H-A4 (primary comparison; cold-origin vs *vinifera* within NYUS.1, confirmatory):** driven by the same
   weather, the cold-origin cultivar is more exposed than the *vinifera* cultivars.
-  - **H-A4a (historical):** the increase in false-spring probability per 1 SD of WVI (H-A1) is **larger for
-    Concord** than for Cabernet Sauvignon and than for Riesling.
+  - **H-A4a (historical; four cold regions):** the increase in false-spring probability per 1 SD of WVI (H-A1) is
+    **larger for Concord** than for Cabernet Sauvignon and than for Riesling.
   - **H-A4b (future):** in the steady-cold regions, the projected **increase in false-spring frequency is larger
     for Concord** than for each *vinifera* cultivar.
   - Basis for the direction: cold-origin genotypes deacclimated faster and were more exposed in warmer
     environments (Ferguson et al. 2014). In NYUS.1's calibration data, Concord gained hardiness faster but also
     lost it faster than both *vinifera* cultivars (Kovaleski et al. 2023, p. 5). The Missouri spring-frost losses in
     *V. amurensis* hybrids (Kovács et al. 2003) motivate the question.
+- **Midwinter kill (a priori rule):** H-A3 and H-A4b measure **spring-phase exposure, not survival**. Every
+  false-spring result in the steady-cold regions is reported alongside the share of seasons with predicted
+  midwinter kill for the same cultivar. Seasons are **not** dropped for midwinter kill.
 - **H-B1 (two-sided):** For buried vines, the future change in root-zone lethal-frost exposure is decomposed
   into an **air-temperature effect** and a **snow-insulation effect** (section 6). Primary question: in which
   regions, periods and scenarios does the snow-insulation effect **outweigh** the air-temperature effect
@@ -119,6 +129,13 @@ All daily values are computed in **local standard time** (fixed UTC offset, no d
 configs/regions.yaml) unless stated otherwise (section 5). Site-level values use station-corrected series and
 area values use ERA5-Land (section 4).
 
+**Firewall:** no false-spring outcome, including midwinter kill, is computed on study-region weather until the
+Phase 4 amendment is registered. Before then, the hardiness models are validated only against observed phenology
+and hardiness data (for example the budbreak records of Campos-Arguedas et al. 2026 and the NYUS.1 hardiness data),
+with the model run only for the sites and seasons that have observations (even where these lie inside a study
+region, such as Geneva, NY), and only validation error metrics (RMSE, bias, correlation) are reported. Use of those
+datasets is subject to their licences or the owners' permission.
+
 | Name | Definition | Notes |
 |---|---|---|
 | **False-spring event (primary)** | Within a dormant season, after **deacclimation onset** (the day after the season's maximum predicted bud hardiness, i.e. its most negative LT50): (i) before predicted budbreak, a day with Tmin below the predicted bud LT50; or (ii) after predicted budbreak, within a post-budbreak window, a day with Tmin below a green-tissue damage threshold. Consecutive event days count as one event. Reported as **potential if uncovered**. | Model, cultivar parameters, season start, post-budbreak window and thresholds are fixed in a **registration amendment before any future data are examined** (Phase 4), with values only from opened sources (PARAM_SOURCES.md). **Primary model: NYUS.1** (Kovaleski et al. 2023, doi:10.1016/j.agrformet.2023.109324) for Concord, Cabernet Sauvignon and Riesling; **WAUS.2** (Ferguson et al. 2014; North et al. 2021) for the hybrid group and as a sensitivity analysis for Concord. NYUS.1 (full text opened) predicts bud cold hardiness from daily Tmax and Tmin plus chill portions computed from **hourly** temperature, and **does not predict budbreak**. The budbreak rule therefore comes from another source. How hourly values are obtained is fixed in section 5b. Candidate values from Ferguson et al. 2014 (opened; unverified): green-tissue hardiness −2.5 °C (*V. labruscana*) and −1.2 °C (*V. vinifera*); budbreak when predicted hardiness first reaches −6.4 °C (*labruscana*) or −2.2 °C (*vinifera*). |
@@ -126,8 +143,8 @@ area values use ERA5-Land (section 4).
 | **False-spring frequency (FSF)** | Share of dormant seasons with ≥ 1 false-spring event (an annual probability). Secondary summary: events per season. | |
 | **Minusinsk: frost after uncovering** (secondary, Minusinsk only) | For buried vines, events as above counted only on or after the uncovering date. The bud hardiness state at uncovering is fixed in the Phase 4 amendment. **Fixed date: 15 April** (1 April and 30 April as sensitivity checks). | Source: amateur-practice guide for the Minusinsk Basin (Dobrodomov 2012, in *Опыт сибирского садоводства. Минусинская котловина*, Abakan: National Library of Khakassia, p. 39): the cover is removed "approximately in April" and a light cover is kept "until the threat of frost has passed". It gives no single day, so 15 April is the middle of the stated month (unverified; no research source found). Counted events are therefore potential exposure without that light cover. |
 | **Minusinsk: condition-based uncovering date** (pre-registered secondary) | The first day on or after 1 March that completes **3 consecutive days with daily mean air temperature above 0 °C**, evaluated day by day without looking ahead; 31 May if the condition is never met. Frost after uncovering is then counted as above from that date. | *Why:* growers uncover when the soil has thawed and warmed, and not too early because of spring frost (Ningxia Department of Agriculture and Rural Affairs 2024; China Meteorological Administration 2014, both on buried wine grapes). They are likely to uncover earlier as winters warm. *Why 3 days:* a run of ≥ 3 days is the standard "three-day continuous" criterion for a stable passage through a temperature threshold in agrometeorology. It gives nearly the same dates as the 5-day running-mean method (Wang 1982, as described and compared in Song & Xie 2022, doi:10.7519/j.issn.1000-0526.2022.070102). The standard also requires no later 3-day relapse; that look-ahead is dropped, because growers decide without knowing later weather, and later relapses are the frosts being counted. *Why air, not soil:* air temperature is available for every model in both future products; soil and snow are not. **Historical check:** compare with a soil-based date (ERA5-Land 0–7 cm daily minimum above 0 °C on 3 consecutive days with snow depth < 1 cm) and report the difference in days and in counted events. |
-| Midwinter kill (descriptive) | days before deacclimation onset with Tmin below the predicted bud LT50 | Reported per cultivar, because uncovered *vinifera* would be killed in midwinter in the steady-cold regions; there their spring comparisons (H-A4) are hypothetical. |
-| WVI (secondary) | SD of day-to-day changes in daily Tmin over DJF, per winter | `vitigaps.winter.winter_metrics` (`sd_dtmin`) |
+| Midwinter kill (descriptive) | share of seasons with ≥ 1 day before deacclimation onset on which Tmin is below the predicted bud LT50 (and the number of such days) | Reported per cultivar. Uncovered *vinifera* would be killed in midwinter in the steady-cold regions, so there their spring comparisons (H-A4) are hypothetical. A priori rule (section 2): H-A3 and H-A4b measure spring-phase exposure, not survival; every false-spring result in the steady-cold regions is reported next to this share for the same cultivar; seasons are not dropped. Subject to the firewall above. |
+| WVI (secondary) | SD of day-to-day changes in daily Tmin over DJF, per winter | `vitigaps.winter.winter_metrics` (`sd_dtmin`). Sensitivity: WVI over 1 Nov–30 Apr (the MDST window) for H-A1 and H-A2; DJF is primary. |
 | Thaw days (secondary) | DJF days with Tmax > 0 °C | `thaw_days` |
 | Warm spells, percentile (sensitivity only) | DJF days with Tmax above the cell's 1985–2014 DJF 90th percentile of Tmax; runs of ≥ 3 such days | |
 | MDST | mean daily temperature 1 Nov–30 Apr | as in Campos-Arguedas et al. 2026 (abstract) |
@@ -196,7 +213,9 @@ area values use ERA5-Land (section 4).
 - **Check (confirmatory, before futures):** in ERA5-Land, the local-minus-UTC difference in each metric must be
   the same in 1950–1987 as in 1988–2025 (within its sampling uncertainty). Done for the Finger Lakes (changes
   0.02–0.14, all |z| < 1.6); repeated for all regions before futures. If it fails anywhere, the day definition
-  does not cancel in changes there, and this is reported as a limitation.
+  does not cancel in changes there, and this is reported as a limitation. **Safeguard:** for the other regions the
+  check outputs only the local-minus-UTC differences and their change between the two periods, never the period
+  means or changes of the metrics themselves (the Finger Lakes incident, section 0).
 
 ## 5b. Hourly temperatures and the rebuild check
 
@@ -210,14 +229,15 @@ series are daily.
   daily curve implemented in chillR's `make_hourly_temps`. The curve warms along a sine by day and cools
   logarithmically at night, with sunrise and sunset from latitude. It follows Linvill 1990
   (doi:10.21273/HORTSCI.25.1.14) as documented in chillR (primary not opened).
-- **Pre-registered check (before any future data are examined):**
+- **Pre-registered check, in two stages because of the firewall (section 3):**
   - *Procedure:* in every region, for the 1985–2014 dormant seasons, at every anchor-station cell and for the
     region-mean series, hourly values are rebuilt from ERA5-Land daily Tmin and Tmax and compared with the
     actual ERA5-Land hourly values.
-  - *Reported:* RMSE of hourly temperature; the error in season-total chill portions; RMSE and bias of NYUS.1
-    predicted hardiness for each cultivar; the differences in false-spring frequency and in the date of
+  - *Stage 1 (any time):* RMSE of hourly temperature and the error in season-total chill portions.
+  - *Stage 2 (after the Phase 4 amendment is registered, before any future data are examined):* RMSE and bias of
+    NYUS.1 predicted hardiness for each cultivar; the differences in false-spring frequency and in the date of
     deacclimation onset.
-  - *Criterion:* the rebuild is adequate if predicted-hardiness RMSE is ≤ 1.0 °C (under half of NYUS.1's own
+  - *Criterion (stage 2):* the rebuild is adequate if predicted-hardiness RMSE is ≤ 1.0 °C (under half of NYUS.1's own
     validation RMSE of 2.1–2.7 °C) and the false-spring frequency differs by ≤ 0.05 (half the SESOI) in every
     region and cultivar.
   - *If it fails:* direct-route results are flagged as affected by the rebuild, and the size of the error is
@@ -227,16 +247,17 @@ series are daily.
 
 ## 6. Analysis plan
 
-- **H-A1:** logistic mixed model of false-spring occurrence per cell and season on standardized WVI and MDST,
-  with a random intercept for region; standard errors clustered by region × season, because neighbouring cells
-  share the same weather in a given season. Effect reported as the average change in false-spring probability
+- **H-A1:** logistic model of false-spring occurrence per cell and season in the four cold regions, on
+  standardized WVI and MDST with **region fixed effects** (with four regions, fixed effects are preferred to a
+  random intercept); standard errors clustered by region × season, because neighbouring cells share the same
+  weather in a given season. Effect reported as the average change in false-spring probability
   per 1 SD of WVI. Area analysis on ERA5-Land (bias flagged); site-level analysis on station-corrected series.
 - **H-A2a:** Sen's slope with a modified Mann–Kendall test for autocorrelated series (Hamed & Rao 1998,
   doi:10.1016/S0022-1694(97)00125-X) on WVI per winter, 1950–2025. **Primary: the station-corrected series at
   Mountain Grove's anchor station(s).** The ERA5-Land box mean is reported alongside, with the bias flagged.
 - **H-A2b, H-A3:** per model, region, scenario and period, the change in the 30-winter mean against the model's
   own 1985–2014 run. Per product, the AR6 robustness classification; then the decision tiers of section 8.
-- **H-A4a:** the H-A1 model fitted with cultivar (Concord, Cabernet Sauvignon, Riesling; all NYUS.1) as a factor
+- **H-A4a:** the H-A1 model (four cold regions, region fixed effects) fitted with cultivar (Concord, Cabernet Sauvignon, Riesling; all NYUS.1) as a factor
   and a cultivar × WVI interaction. The contrasts are Concord minus Cabernet Sauvignon and Concord minus Riesling
   in the average change in false-spring probability per 1 SD of WVI, with 95% CIs from the region × season
   clustered errors.
@@ -365,6 +386,22 @@ scenario and period combinations are reported in full.
   secondary analysis (section 3).
 - **Minusinsk uncovering date:** 1 April and 30 April instead of 15 April.
 - **Warm spells:** percentile-based warm spells instead of thaw days.
+- **WVI window:** 1 Nov–30 Apr instead of DJF, for H-A1 and H-A2.
+- **H-A2a on the raw station record:** Sen's slope and modified Mann–Kendall test on WVI from the raw GHCN-Daily
+  TMIN of each Mountain Grove anchor station, with no ERA5-Land and no correction.
+  - *Winter completeness:* a winter counts only if each of its months meets the WMO "5/3" rule: at most 5
+    missing days, and no run of more than 3 consecutive missing days (WMO-No. 1203, 2017, section 4.4.1, citing
+    WMO 1989). Values failing GHCN quality control count as missing. Day-to-day changes are formed only between
+    consecutive days that are both present.
+  - *Station completeness:* a station is used only if at least 80% of the winters 1951–2025 qualify
+    (WMO-No. 1203, section 4.4.2).
+  - *Why the stricter rule:* the stricter 5/3 rule is used rather than WMO's current 11/5 rule because WVI is built
+    from day-to-day changes, and every missing day breaks two of them.
+  - *Availability (presence only, no values; 2026-09-28):* Mountain Grove 2 N qualifies (74 of 75 winters for
+    DJF; 71 of 75 for Nov–Apr). Wasola 5N does not (54 and 49 of 75). The sensitivity therefore uses Mountain
+    Grove 2 N.
+  - *Homogeneity:* the raw record is not homogenized; the observation times recorded in the GHCN-Daily file over
+    1950–2025 are listed with the result.
 - **Day definition:** UTC days throughout.
 - **Ensemble:** unscreened vs screened vs weighted; and the **matched-model subset** (the ISIMIP models that are
   also in NEX, run through both products), which separates the choice of models from the bias-adjustment
@@ -405,3 +442,11 @@ scenario and period combinations are reported in full.
 
 Any change after registration is logged in RESEARCH_LOG.md with date and reason, and reported as a deviation.
 Analyses not listed here are labelled exploratory.
+
+**Firewall:** no false-spring outcome, including midwinter kill, is computed on study-region weather until the
+Phase 4 amendment is registered. Before then, the hardiness models are validated only against observed phenology
+and hardiness data (for example the budbreak records of Campos-Arguedas et al. 2026 and the NYUS.1 hardiness data),
+with the model run only for the sites and seasons that have observations (even where these lie inside a study
+region, such as Geneva, NY), and only validation error metrics (RMSE, bias, correlation) are reported. Use of those
+datasets is subject to their licences or the owners' permission. Any breach is logged in RESEARCH_LOG.md and
+reported as a deviation.
