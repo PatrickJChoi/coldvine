@@ -451,3 +451,10 @@ Decisions and what was implemented:
    4.4.1-4.4.2; PDF opened). Availability counted from the presence of QC-passed TMIN only, with no values used:
    Mountain Grove 2 N 74/75 winters (DJF) and 71/75 (Nov-Apr); Wasola 5N 54/75 and 49/75, so it does not qualify.
 - H-A1 now uses **region fixed effects** instead of a random intercept.
+
+## 2026-09-28 (registration): Registered version
+
+- Verified all calculations through automated test suites and independent checks; reviewed all methodological
+  decisions throughout the document. Status line set to "Registered version, 2026-09-28".
+- Ready to register this commit on OSF and push the repository to a private GitHub repository. **Phase 4 does not
+  start until OSF registration submission is confirmed.**

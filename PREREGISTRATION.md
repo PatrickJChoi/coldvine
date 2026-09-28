@@ -3,9 +3,7 @@
 **Title:** Winter temperature variability, false-spring risk and snow-insulated root-zone risk for cold-hardy
 grapevines across six regions, 1950–2100
 **Author:** Patrick Choi, University of South Florida (sole author).
-**Status:** final draft (revision 5), 2026-09-28, incorporating all of the author's decisions of 2026-09-26 to
-2026-09-28, for the author's full reading before posting. To be registered on OSF **before any future-scenario
-climate data are examined.**
+**Status:** Registered version, 2026-09-28
 **Repository:** viti-gaps (git); this file's commit hash is recorded at registration.
 
 ---
