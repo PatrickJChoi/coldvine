@@ -400,3 +400,32 @@ Tampa 27 of 100, Santa Cruz 7 of 36), and are dropped by ERA5-Land's own land ma
   Petite Pearl; Table 5). Caveat: their H_c,min is the least-hardy observed LT50 (-9 to -11.4 °C), so the refit
   cannot represent late deacclimation. Added to the preregistration as a secondary hybrid group with Concord
   primary.
+
+## 2026-09-28: Final preregistration (revision 4)
+
+### Confirmed decisions
+1. Primary SSP2-4.5, 2071-2100 confirmed. 2. Station-correction method confirmed; limitations state that it
+does not restore sequencing, so false-spring counts are likely biased low. 3. Anchor rule confirmed.
+4. Minusinsk: 15 April primary (1 and 30 April sensitivity), plus a pre-registered condition-based uncovering
+date. 5. Stand-ins: Concord primary, five hybrids fixed secondary; explicit primary comparison Concord vs Cabernet
+Sauvignon and Riesling within NYUS.1. 6. Pre-registered check of hourly temperatures rebuilt from daily min/max.
+7. Author: Patrick Choi, University of South Florida.
+
+### Done
+- **Condition-based uncovering (proposal in the prereg):** first day from 1 March completing 3 consecutive days
+  with daily mean air temperature > 0 °C, evaluated without look-ahead; 31 May if never met. Basis: Chinese grower
+  guidance ties uncovering to soil warming (Ningxia 2024; CMA 2014). The 3-day run is the agrometeorological
+  "three-day continuous" stable-passage criterion (Song & Xie 2022, citing Wang 1982), with its look-ahead
+  clause dropped, because growers cannot see later weather and later relapses are the frosts being counted. Air
+  rather than soil, because soil and snow are not in the future products. A historical check against a
+  soil-based date (0-7 cm daily minimum > 0 °C, snow < 1 cm) is pre-registered.
+- **H-A4 added** (Concord vs Cabernet Sauvignon and Riesling within NYUS.1): larger WVI effect (historical) and
+  larger projected false-spring increase (future) for Concord; direction from Ferguson 2014 and NYUS.1 p. 5.
+  NYUS.1 stated as the primary model; WAUS.2 for the hybrids. "Midwinter kill" added as a descriptive outcome,
+  since uncovered *vinifera* would die in midwinter in the steady-cold regions.
+- **Section 5b (hourly temperatures):** rescaled actual ERA5-Land hourly traces for the station-corrected and QDM
+  series; chillR-style idealized curve for the direct route. Pre-registered rebuild check with criteria:
+  hardiness RMSE <= 1.0 °C and false-spring difference <= 0.05.
+- **Section 10 (known limitations)** added, noting that the low bias is *not* conservative for refutation by
+  equivalence.
+- All open decision items resolved; 32 DOIs resolve.
