@@ -3,7 +3,7 @@
     $env:PYTHONPATH="src"; .venv\\Scripts\\python scripts\\station_eligibility.py
 
 Reads docs/phase3/stations_<region>_windows.csv (from scripts/station_compare.py) and applies
-vitigaps.stations.anchor_eligible. Also records whether the station's nearest ERA5-Land cell is land.
+coldvine.stations.anchor_eligible. Also records whether the station's nearest ERA5-Land cell is land.
 Output: docs/phase3/station_anchor_eligibility.csv
 """
 from __future__ import annotations
@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from vitigaps.config import load_config
-from vitigaps.stations import anchor_eligible
+from coldvine.config import load_config
+from coldvine.stations import anchor_eligible
 
 ROOT = Path(__file__).resolve().parents[1]
 

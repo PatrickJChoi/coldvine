@@ -1,4 +1,4 @@
-from vitigaps.config import load_config
+from coldvine.config import load_config
 
 
 def test_load_config_reads_non_ascii_as_utf8(tmp_path):

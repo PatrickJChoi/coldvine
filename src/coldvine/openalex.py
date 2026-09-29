@@ -1,8 +1,8 @@
 """Search OpenAlex, de-duplicate, and build a screening sheet for a systematic review.
 
 Usage:
-    python -m vitigaps.openalex --config config.yaml
-    python -m vitigaps.openalex --config config.yaml --download-pdfs
+    python -m coldvine.openalex --config config.yaml
+    python -m coldvine.openalex --config config.yaml --download-pdfs
 
 Access (checked 2026-09-23): no key needed for light use, but keyless search is throttled
 (Retry-After ~30 s) and capped at 1000 credits/day (one results page = 10 credits). A free key
@@ -29,7 +29,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-from vitigaps.config import load_config
+from coldvine.config import load_config
 
 API = "https://api.openalex.org/works"
 SELECT = ",".join([
@@ -176,7 +176,7 @@ def dedupe(df: pd.DataFrame) -> pd.DataFrame:
 def download_pdfs(df: pd.DataFrame, out_dir: Path, mailto: str | None) -> pd.Series:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
-    headers = {"User-Agent": f"viti-gaps/0.1 (mailto:{mailto})" if mailto else "viti-gaps/0.1"}
+    headers = {"User-Agent": f"coldvine/0.1 (mailto:{mailto})" if mailto else "coldvine/0.1"}
     for _, row in df.iterrows():
         url, path = row.get("oa_pdf_url"), None
         if isinstance(url, str) and url:

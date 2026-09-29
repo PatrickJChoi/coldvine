@@ -1,17 +1,17 @@
-"""Live checks against external services. Skipped unless VITIGAPS_LIVE=1 (they cost API budget).
+"""Live checks against external services. Skipped unless COLDVINE_LIVE=1 (they cost API budget).
 
-    $env:VITIGAPS_LIVE = "1"; .venv\Scripts\python -m pytest -m live -v
+    $env:COLDVINE_LIVE = "1"; .venv\Scripts\python -m pytest -m live -v
 """
 import os
 
 import pytest
 import requests
 
-from vitigaps.doi import doi_resolves
-from vitigaps.openalex import fetch_query
+from coldvine.doi import doi_resolves
+from coldvine.openalex import fetch_query
 
 pytestmark = [pytest.mark.live,
-              pytest.mark.skipif(os.environ.get("VITIGAPS_LIVE") != "1", reason="set VITIGAPS_LIVE=1")]
+              pytest.mark.skipif(os.environ.get("COLDVINE_LIVE") != "1", reason="set COLDVINE_LIVE=1")]
 
 
 def test_openalex_live_small_query():

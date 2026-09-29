@@ -1,6 +1,6 @@
 import numpy as np
 import xarray as xr
-from vitigaps.masks import cell_mean_elevation, elevation_mask
+from coldvine.masks import cell_mean_elevation, elevation_mask
 
 
 def fake_etopo():

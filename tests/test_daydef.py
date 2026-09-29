@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
-from vitigaps.daydef import offset_scores
-from vitigaps.stations import windowed
+from coldvine.daydef import offset_scores
+from coldvine.stations import windowed
 
 
 def synthetic_hourly(days=400, seed=0):

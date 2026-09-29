@@ -1,4 +1,4 @@
-# viti-gaps configuration. Paths are relative to the repo root.
+# coldvine configuration. Paths are relative to the repo root.
 
 openalex:
   mailto: "you@example.org"      # optional; no longer in OpenAlex docs (2026). Placeholder is not sent.

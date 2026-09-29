@@ -13,8 +13,8 @@ import argparse
 import time
 from pathlib import Path
 
-from vitigaps.config import load_config
-from vitigaps.fetch import fetch_isimip, fetch_nex
+from coldvine.config import load_config
+from coldvine.fetch import fetch_isimip, fetch_nex
 
 ROOT = Path(__file__).resolve().parents[1]
 

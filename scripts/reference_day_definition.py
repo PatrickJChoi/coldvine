@@ -6,7 +6,7 @@
 For every reference cell inside a region box that is fully covered by ERA5-Land land cells, the ERA5-Land
 hourly 2 m temperature (mean of the 0.1 deg cells inside the reference cell) is aggregated to daily max/min
 on calendar days of UTC offset h = -12..+12, and h is scored by the correlation of day-to-day changes with
-the reference (vitigaps.daydef.offset_scores). UTC days predict h = 0 in every region; local days predict
+the reference (coldvine.daydef.offset_scores). UTC days predict h = 0 in every region; local days predict
 h = the region's UTC offset (configs/regions.yaml), which ranges from -8 to +10 across our regions.
 Outputs: docs/phase3/<ref>_day_definition_test.csv (mean over cells per region, variable, offset) and
 docs/phase3/<ref>_day_definition_summary.csv.
@@ -20,9 +20,9 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from vitigaps.config import load_config
-from vitigaps.daydef import offset_scores
-from vitigaps.era5land import open_variable, region_tiles
+from coldvine.config import load_config
+from coldvine.daydef import offset_scores
+from coldvine.era5land import open_variable, region_tiles
 
 ROOT = Path(__file__).resolve().parents[1]
 REFS = {

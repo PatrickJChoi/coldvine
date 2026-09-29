@@ -1,4 +1,4 @@
-from vitigaps.soil import read_tran_metadata, read_tran_tg
+from coldvine.soil import read_tran_metadata, read_tran_tg
 
 FILE = ("Time\tDepth_0.2\tDepth_0.4\tFlag_0.2\tFlag_0.4\r\n"
         "01-Jan-1960\t-7.9\t-7.4\t2\t2\r\n"

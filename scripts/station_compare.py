@@ -4,7 +4,7 @@
 
 Day definitions are matched, not assumed:
   1. Each station's reading hour is found per decade from its TMAX day-to-day changes against hourly
-     ERA5-Land at the nearest cell (vitigaps.stations.window_scores); NOAA HOMR times are reported alongside.
+     ERA5-Land at the nearest cell (coldvine.stations.window_scores); NOAA HOMR times are reported alongside.
   2. ERA5-Land is aggregated on that same window ("ERA5-Land matched"): station vs matched is a like-for-like
      test of whether the reanalysis damps variability or extremes at this point.
   3. delta = ERA5-Land(UTC days) - ERA5-Land(matched) estimates the day-definition effect on each metric;
@@ -22,10 +22,10 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from vitigaps.config import load_config
-from vitigaps.era5land import open_variable
-from vitigaps.stations import nearest_land_cell, read_ghcnd_csv, station_daily, window_scores, windowed
-from vitigaps.winter import winter_metrics
+from coldvine.config import load_config
+from coldvine.era5land import open_variable
+from coldvine.stations import nearest_land_cell, read_ghcnd_csv, station_daily, window_scores, windowed
+from coldvine.winter import winter_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 DECADES = [(1985, 1994), (1995, 2004), (2005, 2014)]

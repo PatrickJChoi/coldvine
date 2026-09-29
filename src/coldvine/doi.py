@@ -1,8 +1,8 @@
 """Check that DOIs resolve before they are cited (brief, Rule 2).
 
 Usage:
-    python -m vitigaps.doi NOVELTY_REPORT.md          # every DOI found in a text/markdown file
-    python -m vitigaps.doi 10.5344/ajev.2013.13098    # or DOIs given directly
+    python -m coldvine.doi NOVELTY_REPORT.md          # every DOI found in a text/markdown file
+    python -m coldvine.doi 10.5344/ajev.2013.13098    # or DOIs given directly
 
 Uses the doi.org Handle API, which covers every registration agency (Crossref, DataCite,
 Chinese and Russian agencies, ...): responseCode 1 = registered, 100 = not found.

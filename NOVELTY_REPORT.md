@@ -1,7 +1,7 @@
 # Novelty report (Phase 1)
 
 Date: 2026-09-23. Search config: [`configs/phase1_novelty.yaml`](configs/phase1_novelty.yaml).
-Search log and shortlist: [`docs/phase1/`](docs/phase1/). DOI check: `python -m vitigaps.doi NOVELTY_REPORT.md`.
+Search log and shortlist: [`docs/phase1/`](docs/phase1/). DOI check: `python -m coldvine.doi NOVELTY_REPORT.md`.
 
 ## Bottom line
 

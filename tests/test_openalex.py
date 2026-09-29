@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
-from vitigaps import openalex as oa
-from vitigaps.openalex import _norm_title, dedupe, fetch_query, reconstruct_abstract, score_record
+from coldvine import openalex as oa
+from coldvine.openalex import _norm_title, dedupe, fetch_query, reconstruct_abstract, score_record
 
 
 def test_reconstruct_abstract():

@@ -4,7 +4,7 @@
 #   used for daily Tmin/Tmax (decision 2026-09-24).
 # box: [north, west, south, east] in degrees, longitudes -180..180 (the CDS "area" order).
 # limiting: the limiting factors named in the project brief.
-# max_elevation_m: optional; cells above it are excluded in analysis (vitigaps.masks.elevation_mask).
+# max_elevation_m: optional; cells above it are excluded in analysis (coldvine.masks.elevation_mask).
 
 regions:
   tampa:

@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from vitigaps.climate import add_season_coords, season_indices  # noqa: E402
+from coldvine.climate import add_season_coords, season_indices  # noqa: E402
 
 RAW = ROOT / "data" / "raw" / "openmeteo_hourly"
 Y0, Y1 = 1985, 2014

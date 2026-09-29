@@ -2,7 +2,7 @@
 # Selection: TMAX+TMIN covering 1985-2014 in ghcnd-inventory.txt, inside the region box (Minusinsk:
 # below its 500 m mask), plus network variety (US Weather Service vs cooperative) where available.
 # network: NWS = US Weather Service (calendar days, local standard time, expected); COOP = observer's reading
-# time; RU/CN = national synoptic networks (day definition determined empirically, see vitigaps.stations).
+# time; RU/CN = national synoptic networks (day definition determined empirically, see coldvine.stations).
 stations:
   finger_lakes:
     USC00304174: {name: ITHACA CORNELL UNIV, network: COOP}

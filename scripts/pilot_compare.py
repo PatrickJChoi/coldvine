@@ -19,10 +19,10 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from vitigaps.config import load_config
-from vitigaps.era5land import open_variable
-from vitigaps.masks import elevation_mask
-from vitigaps.winter import winter_metrics
+from coldvine.config import load_config
+from coldvine.era5land import open_variable
+from coldvine.masks import elevation_mask
+from coldvine.winter import winter_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 

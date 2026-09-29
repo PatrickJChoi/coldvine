@@ -40,7 +40,7 @@ def make(path: Path, years: int, size: int):
 def measure(path: Path, mode: str):
     import dask
     sys.path.insert(0, str(ROOT / "src"))
-    from vitigaps.climate import add_season_coords, load_scenario, season_indices
+    from coldvine.climate import add_season_coords, load_scenario, season_indices
     warnings.simplefilter("ignore")
     dask.config.set(scheduler="threads", num_workers=2)
     tracemalloc.start(); t0 = time.time()

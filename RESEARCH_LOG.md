@@ -458,3 +458,17 @@ Decisions and what was implemented:
   decisions throughout the document. Status line set to "Registered version, 2026-09-28".
 - Ready to register this commit on OSF and push the repository to a private GitHub repository. **Phase 4 does not
   start until OSF registration submission is confirmed.**
+
+## 2026-09-29: Project renamed: viti-gaps -> coldvine
+
+- Renamed project before the OSF registration was submitted. Everything renamed: GitHub repository, local
+  folder, documentation, and the Python package (`src/vitigaps` -> `src/coldvine`, via `git mv`, so file history
+  is kept; the environment variable `VITIGAPS_LIVE` -> `COLDVINE_LIVE`).
+- History is **not** rewritten. Commits up to dee3e33 keep the old name, and so do earlier entries in this log.
+  PREREGISTRATION.md now says "coldvine (git; named viti-gaps before 2026-09-29)".
+- The tag `prereg-osf-2026-09-28` (on dee3e33, which was never submitted) is replaced by `prereg-osf` on the new
+  registered commit.
+- The git-ignored download manifests (`data/raw/*/manifest.csv`) record absolute paths under the old folder name
+  at download time. They are historical provenance; no code reads them back, and paths relative to the
+  repository are unchanged.
+- Tests: 64 passed, 2 skipped after the rename; all 12 modules import as `coldvine.*`.

@@ -1,4 +1,4 @@
-# viti-gaps
+# coldvine
 
 Desk-research toolkit for two contested questions in viticulture:
 
@@ -8,7 +8,7 @@ Desk-research toolkit for two contested questions in viticulture:
 ```
 python3 -m venv .venv   # Windows: py -3.12 -m venv .venv
 make install     # installs exact versions from requirements-lock.txt into .venv
-make test        # unit tests (live API tests: set VITIGAPS_LIVE=1, run pytest -m live)
+make test        # unit tests (live API tests: set COLDVINE_LIVE=1, run pytest -m live)
 make demo        # runs everything on SYNTHETIC data -> outputs/demo/
 ```
 
@@ -20,19 +20,19 @@ versions last verified. Without `make` (e.g. plain Windows PowerShell), run the 
 .venv\Scripts\python -m pytest -q
 $env:PYTHONPATH = "src"
 .venv\Scripts\python examples\make_demo_data.py
-.venv\Scripts\python -m vitigaps.meta --config examples/demo_config.yaml
-.venv\Scripts\python -m vitigaps.climate --config examples/demo_config.yaml
+.venv\Scripts\python -m coldvine.meta --config examples/demo_config.yaml
+.venv\Scripts\python -m coldvine.climate --config examples/demo_config.yaml
 ```
 
 ## Repo layout
 
 ```
 config.yaml                 all settings for real runs
-src/vitigaps/openalex.py    search -> dedupe -> prioritised screening sheet (+ optional OA PDFs)
-src/vitigaps/meta.py        lnRR effect sizes, REML random effects, study-clustered meta-regression, forest plots
-src/vitigaps/climate.py     GST, Winkler GDD, Huglin, heat days, GFV-style veraison, suitability, adaptation comparison
-src/vitigaps/doi.py         check that cited DOIs resolve:  python -m vitigaps.doi NOVELTY_REPORT.md
-src/vitigaps/config.py      UTF-8 config loader (non-English search terms work on Windows)
+src/coldvine/openalex.py    search -> dedupe -> prioritised screening sheet (+ optional OA PDFs)
+src/coldvine/meta.py        lnRR effect sizes, REML random effects, study-clustered meta-regression, forest plots
+src/coldvine/climate.py     GST, Winkler GDD, Huglin, heat days, GFV-style veraison, suitability, adaptation comparison
+src/coldvine/doi.py         check that cited DOIs resolve:  python -m coldvine.doi NOVELTY_REPORT.md
+src/coldvine/config.py      UTF-8 config loader (non-English search terms work on Windows)
 configs/phase1_novelty.yaml Phase 1 literature search (EN/RU/ZH); results in NOVELTY_REPORT.md + docs/phase1/
 scripts/check_indices_real_cell.py   GDD/Huglin for a real ERA5-Land cell vs a hand loop and xclim (docs/phase2/)
 scripts/benchmark_memory.py          peak memory, whole grid vs dask-chunked
@@ -40,13 +40,13 @@ data/DATA_SOURCES.md        where every dataset came from, when, and under what 
 DATA_PLAN.md                Phase 3 plan: sources, variables, sizes, access
 configs/regions.yaml        the six study regions: site, bounding box, local standard UTC offset (draft)
 scripts/estimate_data_sizes.py       download sizes / request counts per region and source
-src/vitigaps/fetch.py       request builders + runners: ERA5-Land (CDS, incl. <=1x1 deg time-series tiles), NEX (NCSS), ISIMIP (cut-outs)
-src/vitigaps/winter.py      DJF winter variability metrics (any calendar)
-src/vitigaps/era5land.py    read ERA5-Land time-series tiles (multi-variable zips), join tiles
-src/vitigaps/masks.py       elevation mask (ETOPO1 cell mean) at any grid resolution
-src/vitigaps/stations.py    GHCN-Daily: read, QC, detect each station's observation day window
-src/vitigaps/daydef.py      find the day boundary (UTC offset) of a gridded daily Tmax/Tmin product
-src/vitigaps/soil.py        station soil temperature (Tran et al. 2024 compilation), observed values only
+src/coldvine/fetch.py       request builders + runners: ERA5-Land (CDS, incl. <=1x1 deg time-series tiles), NEX (NCSS), ISIMIP (cut-outs)
+src/coldvine/winter.py      DJF winter variability metrics (any calendar)
+src/coldvine/era5land.py    read ERA5-Land time-series tiles (multi-variable zips), join tiles
+src/coldvine/masks.py       elevation mask (ETOPO1 cell mean) at any grid resolution
+src/coldvine/stations.py    GHCN-Daily: read, QC, detect each station's observation day window
+src/coldvine/daydef.py      find the day boundary (UTC offset) of a gridded daily Tmax/Tmin product
+src/coldvine/soil.py        station soil temperature (Tran et al. 2024 compilation), observed values only
 scripts/extract_soil_stations.py     observed soil temperatures near each region (data/processed/)
 scripts/station_eligibility.py       which stations can anchor a site (docs/phase3/)
 scripts/reference_day_definition.py  GMFD (NEX) and W5E5 (ISIMIP) day-definition tests (docs/phase3/)

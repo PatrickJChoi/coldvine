@@ -5,7 +5,7 @@
     .venv\\Scripts\\python scripts\\fetch_era5land_ts.py --region minusinsk --vars 2m_temperature snow_depth \\
         soil_temperature_level_1 soil_temperature_level_2 soil_temperature_level_3
 
-One request per tile (<= 1 x 1 deg, see vitigaps.fetch.tiles) with all requested variables, whole period.
+One request per tile (<= 1 x 1 deg, see coldvine.fetch.tiles) with all requested variables, whole period.
 Tiles are requested concurrently (the time-series product ran alongside other jobs in tests); finished
 tiles are skipped on rerun. Output: data/raw/era5land_ts/<region>/tile<i>_<vars>.zip (a zip holding one
 NetCDF), logged in data/raw/era5land_ts/manifest.csv.
@@ -17,8 +17,8 @@ import concurrent.futures as cf
 import time
 from pathlib import Path
 
-from vitigaps.config import load_config
-from vitigaps.fetch import cds_timeseries_request, fetch_cds, tiles
+from coldvine.config import load_config
+from coldvine.fetch import cds_timeseries_request, fetch_cds, tiles
 
 ROOT = Path(__file__).resolve().parents[1]
 ABBREV = {"2m_temperature": "t2m", "snow_depth": "sde", "soil_temperature_level_1": "stl1",

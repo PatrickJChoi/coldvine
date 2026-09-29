@@ -17,8 +17,8 @@ from pathlib import Path
 import pandas as pd
 import py7zr
 
-from vitigaps.config import load_config
-from vitigaps.soil import read_tran_metadata, read_tran_tg
+from coldvine.config import load_config
+from coldvine.soil import read_tran_metadata, read_tran_tg
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "soil_stations"

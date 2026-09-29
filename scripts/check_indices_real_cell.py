@@ -6,7 +6,7 @@
 Data: ERA5-Land daily 2 m Tmax/Tmin for the cell nearest Ithaca, NY, 1991-2020, from the Open-Meteo
 archive API (models=era5_land, daily aggregation in GMT). Provenance goes in data/raw/check/.
 The "hand" calculation is a plain day-by-day loop written from the published formulas and does not
-import vitigaps.climate. xclim (Ouranos) is run in a separate environment as a second, external check.
+import coldvine.climate. xclim (Ouranos) is run in a separate environment as a second, external check.
 """
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ def by_hand(df: pd.DataFrame, lat: float) -> pd.DataFrame:
 
 def pipeline() -> pd.DataFrame:
     sys.path.insert(0, str(ROOT / "src"))
-    from vitigaps.climate import add_season_coords, load_scenario, season_indices
+    from coldvine.climate import add_season_coords, load_scenario, season_indices
     idx = season_indices(add_season_coords(load_scenario(NC)), {})
     return pd.DataFrame({"GDD_pipeline": idx.GDD.values.ravel(), "HI_pipeline": idx.HI.values.ravel()},
                         index=idx.syear.values)

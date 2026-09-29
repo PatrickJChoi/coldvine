@@ -1,5 +1,5 @@
 # Phase 1 novelty check: OpenAlex search. Run:
-#   $env:PYTHONPATH="src"; .venv\Scripts\python -m vitigaps.openalex --config configs/phase1_novelty.yaml
+#   $env:PYTHONPATH="src"; .venv\Scripts\python -m coldvine.openalex --config configs/phase1_novelty.yaml
 # Top 200 records per query by OpenAlex relevance. Results are cached per query in out_dir/cache.
 # The screening score only orders reading; inclusion is decided by reading titles/abstracts.
 

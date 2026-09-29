@@ -7,8 +7,8 @@ install: ; $(PY) -m pip install -r requirements-lock.txt
 test:    ; $(PY) -m pytest -q
 demo:
 	$(PY) examples/make_demo_data.py
-	$(PY) -m vitigaps.meta --config examples/demo_config.yaml
-	$(PY) -m vitigaps.climate --config examples/demo_config.yaml
-search:  ; $(PY) -m vitigaps.openalex --config config.yaml
-meta:    ; $(PY) -m vitigaps.meta --config config.yaml
-climate: ; $(PY) -m vitigaps.climate --config config.yaml
+	$(PY) -m coldvine.meta --config examples/demo_config.yaml
+	$(PY) -m coldvine.climate --config examples/demo_config.yaml
+search:  ; $(PY) -m coldvine.openalex --config config.yaml
+meta:    ; $(PY) -m coldvine.meta --config config.yaml
+climate: ; $(PY) -m coldvine.climate --config config.yaml

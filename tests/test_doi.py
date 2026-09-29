@@ -1,5 +1,5 @@
 import requests
-from vitigaps.doi import check_dois, doi_resolves, find_dois, normalize_doi
+from coldvine.doi import check_dois, doi_resolves, find_dois, normalize_doi
 
 
 class R:
@@ -37,7 +37,7 @@ def test_doi_resolves():
 
 
 def test_check_dois_network_error_is_not_reported_as_missing(monkeypatch):
-    monkeypatch.setattr("vitigaps.doi.time.sleep", lambda s: None)
+    monkeypatch.setattr("coldvine.doi.time.sleep", lambda s: None)
     res = check_dois(["10.1/ok", "10.1/missing", "10.1/boom"], S())
     assert res.status.tolist() == ["resolves", "NOT FOUND", "error: ConnectionError"]
 

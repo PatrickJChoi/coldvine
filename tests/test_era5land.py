@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
-from vitigaps.era5land import extract_members, open_variable
+from coldvine.era5land import extract_members, open_variable
 
 
 def make_tile(tmp_path, name, lats, lons, with_snow=True):

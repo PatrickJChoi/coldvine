@@ -1,7 +1,7 @@
 """Grape climate indices and cultivar-suitability scenarios (adaptation vs none).
 
 Usage:
-    python -m vitigaps.climate --config config.yaml
+    python -m coldvine.climate --config config.yaml
 
 Input: daily max/min temperature on (time, lat, lon), one NetCDF per scenario or a glob/list of
 files per scenario (e.g. CMIP6 split by decade). Handles any CF calendar (standard, noleap,
@@ -39,7 +39,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from vitigaps.config import load_config
+from coldvine.config import load_config
 
 # Windows in season months (northern calendar; southern data are shifted by 6 months).
 GS_MONTHS = (4, 10)            # Apr 1 .. Oct 31

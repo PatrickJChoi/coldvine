@@ -54,7 +54,7 @@ included. So box means are not like for like until the ERA5-Land land–sea mask
 **ERA5-Land route: the hourly *time-series* product, tiled.** `reanalysis-era5-land-timeseries` returns the
 hourly record for a box and date range (1950-01-02 to 2026-09-21). Cost = variables × grid points
 (limit 500), independent of the date range. It fails for boxes larger than **1° × 1°**, so each region is
-split into ≤1°×1° tiles (`vitigaps.fetch.tiles`): **15 requests for all six regions × 5 variables**
+split into ≤1°×1° tiles (`coldvine.fetch.tiles`): **15 requests for all six regions × 5 variables**
 (2 m temperature, snow depth, soil temperature levels 1–3). We compute local-standard-time daily max/min/mean
 (including the soil daily minima) from the hours ourselves.
 - **Measured:** Finger Lakes, 2 m temperature, full record, 2 tiles: **214 s end to end, 414 MB**

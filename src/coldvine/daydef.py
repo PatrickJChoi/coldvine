@@ -10,7 +10,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from vitigaps.stations import windowed
+from coldvine.stations import windowed
 
 
 def offset_scores(ref_daily: pd.Series, hourly_utc: pd.Series, stat: str,

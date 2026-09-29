@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from vitigaps.meta import fit, log_response_ratio, pct, reml_tau2
+from coldvine.meta import fit, log_response_ratio, pct, reml_tau2
 
 
 def test_lnrr_and_variance():

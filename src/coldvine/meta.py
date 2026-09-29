@@ -1,7 +1,7 @@
 """Random-effects meta-analysis of deficit-irrigation effects on grape outcomes.
 
 Usage:
-    python -m vitigaps.meta --config config.yaml
+    python -m coldvine.meta --config config.yaml
 
 Reads the extraction sheet (one row per treatment-vs-control comparison), computes
 log response ratios, and for each outcome fits:
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 from scipy import optimize, stats
 
-from vitigaps.config import load_config
+from coldvine.config import load_config
 
 
 # ---------------------------------------------------------------- effect sizes

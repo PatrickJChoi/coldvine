@@ -1,7 +1,7 @@
 """Create SYNTHETIC data so every pipeline runs end-to-end without downloads.
 None of these numbers are real findings.
 
-    python examples/make_demo_data.py && python -m vitigaps.climate --config examples/demo_config.yaml
+    python examples/make_demo_data.py && python -m coldvine.climate --config examples/demo_config.yaml
 """
 from pathlib import Path
 

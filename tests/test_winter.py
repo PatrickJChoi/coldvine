@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from vitigaps.winter import run_lengths, winter_metrics
+from coldvine.winter import run_lengths, winter_metrics
 
 
 def test_run_lengths():

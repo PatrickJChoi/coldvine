@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import xarray as xr
-from vitigaps.climate import add_season_coords, huglin_k, season_indices
+from coldvine.climate import add_season_coords, huglin_k, season_indices
 
 
 def const_ds(t, years=(2001, 2002), lat=(45.0,), lon=(0.0,)):
@@ -45,7 +45,7 @@ def test_huglin_k():
 import warnings
 
 import pytest
-from vitigaps.climate import compare, load_scenario, window_days
+from coldvine.climate import compare, load_scenario, window_days
 
 
 def cal_ds(t, calendar, years=(2001, 2002), lat=(45.0,), lon=(0.0,)):

@@ -1,5 +1,5 @@
 import pytest
-from vitigaps.fetch import (cds_daily_request, files_overlapping, isimip_bbox, log_manifest, lon360,
+from coldvine.fetch import (cds_daily_request, files_overlapping, isimip_bbox, log_manifest, lon360,
                             nex_ncss_params, pick_latest_versions, tz_string)
 
 BOX = [43.0, -77.5, 42.0, -76.0]
@@ -48,14 +48,14 @@ def test_manifest_appends_with_header(tmp_path):
 
 
 def test_cds_timeseries_request():
-    from vitigaps.fetch import cds_timeseries_request
+    from coldvine.fetch import cds_timeseries_request
     r = cds_timeseries_request(["2m_temperature"], BOX, "1950-01-02", "2026-09-21")
     assert r == {"variable": ["2m_temperature"], "area": BOX, "date": ["1950-01-02/2026-09-21"],
                  "data_format": "netcdf"}
 
 
 def test_tiles_cover_box_without_overlap():
-    from vitigaps.fetch import tiles
+    from coldvine.fetch import tiles
     t = tiles([54.5, 90.5, 53.0, 93.0])          # Minusinsk: 1.5 x 2.5 deg -> 2 x 3 tiles
     assert len(t) == 6 and t[0] == [54.5, 90.5, 53.5, 91.5] and t[-1] == [53.5, 92.5, 53.0, 93.0]
     assert all(n - s <= 1 + 1e-9 and e - w <= 1 + 1e-9 for n, w, s, e in t)

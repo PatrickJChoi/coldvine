@@ -2,7 +2,7 @@ import gzip
 
 import numpy as np
 import pandas as pd
-from vitigaps.stations import read_ghcnd_csv, station_daily, window_scores, windowed
+from coldvine.stations import read_ghcnd_csv, station_daily, window_scores, windowed
 
 
 def synthetic_hourly(days=400, seed=0):
@@ -48,7 +48,7 @@ def test_read_and_quality_filter(tmp_path):
 def test_nearest_land_cell_skips_sea():
     import pytest
     import xarray as xr
-    from vitigaps.stations import nearest_land_cell
+    from coldvine.stations import nearest_land_cell
     v = np.array([[1.0, np.nan, np.nan], [1.0, 1.0, np.nan]])          # rows: lat 43.0, 43.1; cols: lon 131.8-132.0
     f = xr.DataArray(v, coords={"latitude": [43.0, 43.1], "longitude": [131.8, 131.9, 132.0]},
                      dims=["latitude", "longitude"])
@@ -59,7 +59,7 @@ def test_nearest_land_cell_skips_sea():
 
 
 def test_anchor_eligible():
-    from vitigaps.stations import anchor_eligible
+    from coldvine.stations import anchor_eligible
     w = lambda det, homr: pd.DataFrame({"reading_hour_tmax": det, "homr_obs_time": homr})
     assert anchor_eligible(w([8, 7, 6], ["0700"] * 3))[0]                     # within 1 h of HOMR
     assert not anchor_eligible(w([10, 24, 2], ["0800"] * 3))[0]               # 24 vs 08: 8 h off
