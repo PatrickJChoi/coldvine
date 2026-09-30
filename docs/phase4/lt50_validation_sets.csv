@@ -1,0 +1,23 @@
+model,cultivar,set,rows
+NYUS.1,Concord,"Geneva, seasons 2022-2026 (after NYUS.1's data; same site)",88
+NYUS.1,Concord,all sites except Geneva,100
+NYUS.1,Concord,"Canadian monitoring (CCOVI, BCWGC, AAFC Okanagan, Quebec, Nova Scotia)",0
+WAUS.2 (Ferguson 2014),Concord,all sites except Prosser WA,414
+NYUS.1,Cabernet Sauvignon,"Geneva, seasons 2022-2026 (after NYUS.1's data; same site)",107
+NYUS.1,Cabernet Sauvignon,all sites except Geneva,938
+NYUS.1,Cabernet Sauvignon,"Canadian monitoring (CCOVI, BCWGC, AAFC Okanagan, Quebec, Nova Scotia)",715
+WAUS.2 (Ferguson 2014),Cabernet Sauvignon,all sites except Prosser WA,1063
+NYUS.1,Riesling,"Geneva, seasons 2022-2026 (after NYUS.1's data; same site)",107
+NYUS.1,Riesling,all sites except Geneva,1485
+NYUS.1,Riesling,"Canadian monitoring (CCOVI, BCWGC, AAFC Okanagan, Quebec, Nova Scotia)",1256
+WAUS.2 (Ferguson 2014),Riesling,all sites except Prosser WA,1763
+WAUS.2 refit (North et al. 2021),Brianna,all sites except Madison WI,0
+WAUS.2 refit (North et al. 2021),Brianna,Quebec (CCOVI + compilation),0
+WAUS.2 refit (North et al. 2021),Frontenac,all sites except Madison WI,554
+WAUS.2 refit (North et al. 2021),Frontenac,Quebec (CCOVI + compilation),528
+WAUS.2 refit (North et al. 2021),La Crescent,all sites except Madison WI,85
+WAUS.2 refit (North et al. 2021),La Crescent,Quebec (CCOVI + compilation),0
+WAUS.2 refit (North et al. 2021),Marquette,all sites except Madison WI,1058
+WAUS.2 refit (North et al. 2021),Marquette,Quebec (CCOVI + compilation),554
+WAUS.2 refit (North et al. 2021),Petite Pearl,all sites except Madison WI,272
+WAUS.2 refit (North et al. 2021),Petite Pearl,Quebec (CCOVI + compilation),272
