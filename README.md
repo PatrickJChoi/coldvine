@@ -47,6 +47,17 @@ src/coldvine/masks.py       elevation mask (ETOPO1 cell mean) at any grid resolu
 src/coldvine/stations.py    GHCN-Daily: read, QC, detect each station's observation day window
 src/coldvine/daydef.py      find the day boundary (UTC offset) of a gridded daily Tmax/Tmin product
 src/coldvine/soil.py        station soil temperature (Tran et al. 2024 compilation), observed values only
+src/coldvine/chill.py       Chill Portions (Dynamic model, as in chillR 0.77)
+src/coldvine/hourly.py      chillR hourly rebuild from daily Tmin/Tmax; rescaling of real hourly traces
+src/coldvine/hardiness.py   bud cold-hardiness models NYUS.1 (LT10/50/90) and WAUS.2, with parameter tables
+src/coldvine/falsespring.py false-spring events and midwinter kill from predicted hardiness
+src/coldvine/firewall.py    preregistered firewall as a code guard (configs/firewall.yaml)
+src/coldvine/lt50.py        observed LT50 tables (NYUS.2.3, NYUS.1 data)
+src/coldvine/vivc.py        pedigrees from the Vitis International Variety Catalogue
+scripts/check_models_against_sources.py  NYUS.1/WAUS.2 vs Kovaleski et al. 2023 (error metrics only)
+scripts/hourly_check_stage1.py      pre-registered hourly-rebuild check, stage 1 (docs/phase4/)
+scripts/lt50_inventory.py, scripts/vivc_pedigrees.py   Phase 4 data inventory (docs/phase4/)
+docs/phase4/AMENDMENT_1_DRAFT.md    draft amendment fixing the hardiness-model details
 scripts/extract_soil_stations.py     observed soil temperatures near each region (data/processed/)
 scripts/station_eligibility.py       which stations can anchor a site (docs/phase3/)
 scripts/reference_day_definition.py  GMFD (NEX) and W5E5 (ISIMIP) day-definition tests (docs/phase3/)

@@ -472,3 +472,59 @@ Decisions and what was implemented:
   at download time. They are historical provenance; no code reads them back, and paths relative to the
   repository are unchanged.
 - Tests: 64 passed, 2 skipped after the rename; all 12 modules import as `coldvine.*`.
+
+## 2026-09-30: Phase 4 started under the firewall
+
+### Context
+- OSF registration submitted and pending approval (auto-approves within 48 h); the link follows once approved.
+- The repository history was rewritten by the PI on 2026-09-30 (the pre-rewrite history is kept on the branch
+  `backup-full-history-20260930`). Commit hashes quoted in earlier entries refer to the pre-rewrite history. On
+  `main`, the tag `prereg-osf` points to c4a12cf, whose PREREGISTRATION.md has SHA-256 7b6e8242...c338106.
+
+### Permissions (as reported by the PI; letters to be saved under docs/permissions/)
+1. **A. Kovaleski:** use of the VitisPhenology code and budbreak data with citation; a Zenodo DOI for the dataset
+   will be created and cited once it exists. *V. amurensis* hardiness and deacclimation data: Kovaleski, Reisch &
+   Londo 2018, AoB PLANTS 10:ply066 (doi:10.1093/aobpla/ply066); more species data: Londo & Kovaleski 2017,
+   AJEV 68:203-212 (doi:10.5344/ajev.2016.16090).
+2. **J. Londo:** use of all Cornell data, compiled in the NYUS.2 repository (MIT licence; cite Wang et al. 2023,
+   doi:10.1093/hr/uhad286). NYUS.2.3 releases a standardized LT50 table with a source for each row.
+
+### Tasks a-d (inventory; nothing fitted)
+- **(a) NYUS.2.3 LT50 table:** 21,743 rows, 69 cultivars, about 30 sites, seasons 2006-2026; sources: NYUS.2.2
+  compilation 12,035, CCOVI VineAlert 7,978, BCWGC 1,076, collaborative 2025-26 654. Study cultivars: Concord 414
+  (Geneva 314, other US 100; no Canadian rows), Cabernet Sauvignon 1,225, Riesling 1,884, Marquette 1,104,
+  Frontenac 600, Petite Pearl 318, La Crescent 131, Brianna 46 (Madison only). **No V. amurensis rows.** VIVC pedigree
+  check of all 69 cultivars (68 found; NY06 not in VIVC): *V. amurensis* ancestry only in **Fleurtai and Soreli**
+  (19 rows each), about five generations back through Kozma 20-3 (docs/phase4/cultivar_pedigrees.csv).
+- **(b) Overlap with NYUS.1:** almost all NYUS.1 per-date means reappear in NYUS.2.3 at Geneva (calibration: Concord
+  135/137, Cabernet Sauvignon 112/115, Riesling 182/209; validation: 90/113, 67/69, 109/109), so Geneva rows up to
+  2021 cannot validate NYUS.1. Independent sets proposed (docs/phase4/lt50_validation_sets.csv): Canadian
+  monitoring (Cabernet Sauvignon 715, Riesling 1,256 rows), Geneva seasons 2022-2026 as a temporal hold-out
+  (Concord 88, Cabernet Sauvignon 107, Riesling 107), other US sites (Concord 100); for the WAUS.2 hybrid refit,
+  Quebec (Marquette 554, Frontenac 528, Petite Pearl 272) and La Crescent at Geneva (85); none for Brianna.
+- **(c) V. amurensis literature:** AoB PLANTS 2018 (full text via PMC, open access): lab deacclimation rates of three
+  USDA clones (PI 588632, 588635, 588641) at up to nine chill levels, 2014-2017; noisiest data set (19.5% outliers
+  removed; Psi pseudo-R2 0.79). The supplementary tables (Word file) could not be downloaded automatically. Londo &
+  Kovaleski 2017 (abstract only; full text paywalled): field LTE over three winters for 33 genotypes incl. one wild
+  Asian species. Neither duplicates NYUS.2.3 (the table has no wild-species rows).
+- **(d)** Proposals in docs/phase4/AMENDMENT_1_DRAFT.md.
+
+### Phase 4 build
+- New modules, each with tests: `coldvine.chill` (Dynamic model, transcribed from chillR 0.77), `coldvine.hourly`
+  (chillR's hourly rebuild; rescaling of real hourly traces), `coldvine.hardiness` (NYUS.1, WAUS.2),
+  `coldvine.falsespring` (event and midwinter-kill counting), `coldvine.firewall` (code guard, configs/firewall.yaml),
+  `coldvine.lt50`, `coldvine.vivc`. Tests: 86 passed, 2 skipped.
+- **Check against the source paper:** with published parameters, the implementation reproduces every error metric
+  of Kovaleski et al. 2023 to two decimals for all three cultivars: NYUS.1 RMSE_cal 2.09/1.47/1.61, RMSE_val
+  2.72/2.27/2.12, bias 1.28/-1.04/-1.46, r 0.92/0.92/0.95, n 113/69/109; WAUS.2 RMSE 4.14/3.63/2.24, bias 3.12/3.03/1.54,
+  r 0.88/0.92/0.94 (Concord/Cabernet Sauvignon/Riesling). Error metrics only (Geneva is in the Finger Lakes box).
+- The NYUS.1 authors' per-cultivar files apply WAUS.2's theta inconsistently (Concord and Riesling files: exponents 1
+  and 7; Figures.Rmd and the Cabernet Sauvignon file: theta on both terms). The published WAUS.2 metrics match the
+  Figures.Rmd form, which is the one implemented.
+- **Hourly check, stage 1** (1985-2014, 19 anchor cells and six region means; docs/phase4/hourly_check_stage1*.csv):
+  hourly RMSE of the chillR rebuild 1.7-2.3 degC in the four cold regions (Tampa 1.3-1.4; Santa Cruz 0.8-0.9), bias
+  within +/-0.3 degC; chill portions at 31 May within about 1% (median) in the cold regions (range -6% to +5%), Santa
+  Cruz -3.5 to -4.4% (median), Tampa +/-20% of a small total; mid-season cumulative differences up to 12 portions.
+  Stage 2 (hardiness and false-spring differences) waits for the amendment.
+- **Firewall compliance:** no false-spring outcome or midwinter kill was computed on study-region weather. Model runs
+  on weather were limited to the NYUS.1 source check (seasons with observations, error metrics only).
