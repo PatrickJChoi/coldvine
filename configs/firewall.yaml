@@ -1,0 +1,4 @@
+# Preregistered firewall (PREREGISTRATION sections 3 and 11), read by coldvine.firewall.
+# Set both fields only after the Phase 4 amendment is registered on OSF.
+amendment_registered: false
+amendment_reference: null        # e.g. the OSF registration URL or DOI of the amendment
