@@ -1,0 +1,4 @@
+cultivar,NYUS.1 RMSE_cal,published RMSE_cal,NYUS.1 RMSE_val,published RMSE_val,NYUS.1 bias_val (LTE-CH),published bias_val,NYUS.1 r_val,published r_val,n_val,published n_val,WAUS.2 RMSE_val,published RMSE_WA,WAUS.2 bias_val,published Bias_WA,WAUS.2 r_val,published r_WA
+Concord,2.09,2.09,2.72,2.72,1.28,1.28,0.92,0.92,113,113,4.14,4.14,3.12,3.12,0.88,0.88
+Cabernet Sauvignon,1.47,1.47,2.27,2.27,-1.04,-1.04,0.92,0.92,69,69,3.63,3.63,3.03,3.03,0.92,0.92
+Riesling,1.61,1.61,2.12,2.12,-1.46,-1.46,0.95,0.95,109,109,2.24,2.24,1.54,1.54,0.94,0.94
