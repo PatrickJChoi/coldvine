@@ -112,18 +112,18 @@ condition-based secondary).
     (15 April):
     - 15 October: the usual date in an Abakan grower's account (Alekseeva 2012, p. 27: autumn pruning "usually
       mid-October", after which the canes are laid under the cover; p. 32: final pruning a few days before);
-    - 1 October and 1 November: the two local cues, which vary between years. These are covering "at the first
-      persistent morning frosts" (Dobrodomov 2012, p. 39) and final covering "with the onset of stable cold
-      weather" (Alekseeva 2012, p. 28). Both are in the Khakassia National Library collection (2012), an
-      amateur-practice source, listed in PARAM_SOURCES.md.
+    - 1 October and 1 November: the two local cues, whose dates vary between years. 1 October stands for
+      covering "at the first persistent morning frosts" (Dobrodomov 2012, p. 39). 1 November stands for final
+      covering "with the onset of stable cold weather" (Alekseeva 2012, p. 28). Both accounts are in the Khakassia
+      National Library collection (2012), an amateur-practice source, listed in PARAM_SOURCES.md.
     - Check (weather only), at the Minusinsk and Abakan stations, 1985–2014, with the 3-day run of the uncovering
       rule (`docs/phase4/minusinsk_covering_cues.csv`):
       - first persistent morning frosts (3 days with Tmin < 0 °C): median 28 September (10th–90th percentile
         10 September – 15 October);
       - onset of stable cold (3 days with mean < 0 °C): median 25 October (14 October – 5 November).
       - So 1 October – 1 November brackets both cues, with the usual date in the middle.
-  - Outcome: the registered Minusinsk post-uncovering false-spring counts, for the same cultivars. Midwinter kill is
-    not recomputed under burial.
+  - Outcome: the registered Minusinsk post-uncovering false-spring counts (air Tmin against the predicted
+    hardiness), for the same cultivars. Midwinter kill is not recomputed under burial.
   - **Historical period only (1950–2025):** the future climate products contain no soil temperature.
 - **Limitations of the burial sensitivity:**
   - The models were calibrated on aerial buds, not buried ones.
