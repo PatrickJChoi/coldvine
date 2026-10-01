@@ -1,13 +1,16 @@
-# Amendment 1 to the preregistration: hardiness-model details (DRAFT for the author's review)
+# Amendment 1 to the preregistration: hardiness-model details (final draft for registration)
 
 **Registration amended:** "Winter temperature variability, false-spring risk and snow-insulated root-zone risk
-for cold-hardy grapevines across six regions, 1950–2100" (OSF, submitted 2026-09-30; link to be added).
+for cold-hardy grapevines across six regions, 1950–2100" (OSF, submitted 2026-09-30; registered commit `c4a12cf`,
+tag `prereg-osf`, PREREGISTRATION.md SHA-256 `7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106`;
+OSF link to be added).
 **Purpose:** fix, before any future-scenario data are examined and before any false-spring outcome is computed on
 study-region weather, the details that the registration left to this amendment (sections 3 and 5b): model and
 parameters, season, chill, hourly inputs, budbreak, damage thresholds, post-budbreak window, and the Minusinsk
-hardiness state at uncovering. It also adds the validation plan and states how *V. amurensis* and NYUS.2.3 enter.
-**Status of the data at drafting:** no false-spring outcome or midwinter kill has been computed on study-region
-weather (firewall intact). Items marked **[decide]** need the author's choice before registration.
+hardiness state at uncovering. It also fixes the validation plan and states how *V. amurensis* and NYUS.2.3 enter.
+**Status:** every choice below was made by the author on 2026-09-30. No false-spring outcome or midwinter kill has
+been computed on study-region weather (firewall intact), and no hardiness model has been run on independent
+validation data. **One registered rule changes:** spring frosts for the hybrid group (section 5).
 
 ---
 
@@ -20,6 +23,9 @@ weather (firewall intact). Items marked **[decide]** need the author's choice be
 | Hourly rebuild check, stage 1 (section 5b) | Hourly RMSE 1.7–2.3 °C in the four cold regions; chill at 31 May within about 1% (median) | `docs/phase4/hourly_check_stage1_summary.csv` |
 | Inventory of observed LT50 data (NYUS.2.3) and overlap with NYUS.1's data | Independent validation sets identified (section 9) | `docs/phase4/lt50_*.csv` |
 | Pedigree check (VIVC) of all 69 NYUS.2.3 cultivars | *V. amurensis* ancestry only in Fleurtai and Soreli, about five generations back | `docs/phase4/cultivar_pedigrees.csv` |
+| Validation weather: ERA5-Land hourly 2 m temperature at all 46 observed-LT50 sites of the study cultivars, 1 August 2005 to 31 July 2026 (24 requests, 323 grid points, 274 MB) | For the 45 sites in the validation sets: nearest land cell 1–6 km away, no missing hours, weather for every validation date. **No model run.** | `docs/phase4/validation_inputs.csv` |
+| Covering cues for buried vines dated at the Minusinsk and Abakan stations, 1985–2014 | Weather statistics only (section 6) | `docs/phase4/minusinsk_covering_cues.csv` |
+| Uncovering, covering and burial-input rules | Implemented; unit-tested on synthetic data only | `src/coldvine/burial.py` |
 
 | Cultivar | NYUS.1 RMSE_cal | RMSE_val | bias_val | r_val | n | WAUS.2 RMSE | bias | r |
 |---|---|---|---|---|---|---|---|---|
@@ -38,9 +44,13 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
     the authors' code.
   - All values are listed in PARAM_SOURCES.md.
 - **Hybrid group: WAUS.2** refitted by North et al. 2021 (doi:10.5344/ajev.2021.21001) for Brianna, Frontenac, La
-  Crescent, Marquette and Petite Pearl. WAUS.2 is run as in the NYUS.1 authors' Figures.Rmd (θ on both
-  deacclimation terms), the form that reproduces the published WAUS.2 metrics. Sensitivity: Sunbelt, and WAUS.2 for
-  Concord (Ferguson et al. 2014).
+  Crescent, Marquette and Petite Pearl. Sensitivity: Sunbelt, and WAUS.2 for Concord (Ferguson et al. 2014).
+- **WAUS.2 form:** the exponent θ is applied to the deacclimation logistic term in both endodormancy and
+  ecodormancy. Ferguson et al. 2014 add θ to "the logistic component" of the deacclimation equation and do not
+  restrict it to one phase. The NYUS.1 authors' Figures.Rmd uses this form, and it reproduces their published
+  WAUS.2 metrics (section 1). Two of their per-cultivar files (Concord, Riesling) instead fix the exponents at 1
+  (endodormancy) and 7 (ecodormancy). The authors have been asked which form they intended. Their answer will be
+  recorded, but it does not change the registered form, which follows the source paper.
 
 ## 3. Season, chill and inputs
 
@@ -58,62 +68,97 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
 ## 4. Budbreak, damage thresholds and events
 
 - **Deacclimation onset:** the day after the season's most negative predicted LT50 (registered).
-- **Predicted budbreak (BBCH 07):** the first day on or after onset on which the projected LT50 reaches +10 °C
-  (Cabernet Sauvignon, Riesling) or +5 °C (Concord). These are the thresholds of Campos-Arguedas et al. 2026, which
-  they derived from Kovaleski et al. 2018 (doi:10.1093/aobpla/ply066).
+- **Predicted budbreak (BBCH 07), NYUS.1:** the first day on or after onset on which the projected LT50 reaches
+  +10 °C (Cabernet Sauvignon, Riesling) or +5 °C (Concord). These are the thresholds of Campos-Arguedas et al. 2026,
+  which they derived from Kovaleski et al. 2018 (doi:10.1093/aobpla/ply066).
+- **Predicted budbreak, WAUS.2 sensitivity runs (Concord, Sunbelt):** Ferguson et al. 2014's rule, the first day on or
+  after onset with predicted hardiness ≥ −6.4 °C (*V. labruscana*).
 - **Damage threshold on each day:** predicted hardiness at the damage level, never less hardy than the green-tissue
   minimum of Campos-Arguedas et al. 2026 (after Gardea 1987). The minimum is −1.2 °C at LT50, and −0.82 and −1.6 °C
   at LT10 and LT90. This replaces the green-tissue values of Ferguson et al. 2014 named as candidates in section 3.
 - **False-spring event day:** on or after onset, daily Tmin below the damage threshold. Consecutive event days form
-  one event. **Post-budbreak window: to the end of the season (31 July) [decide].** This matches Campos-Arguedas
-  et al., who accumulated damage over the whole season. The alternative is 30 days after budbreak.
+  one event. **The post-budbreak window runs to the end of the season (31 July).** This matches Campos-Arguedas
+  et al., who accumulated damage over the whole season.
 - **Midwinter kill:** before onset, daily Tmin below the predicted LT50 (registered).
-- Implemented in `coldvine.falsespring` (tested on synthetic data only).
 
-## 5. Hybrid group: budbreak cannot be predicted **[decide]**
+## 5. Hybrid group: dormant-bud false springs only (change to a registered rule)
 
-The WAUS.2 refit caps hardiness at each hybrid's least-hardy observed LT50 (−9 to −11.4 °C). No sourced budbreak
-rule exists for these parameters, so post-budbreak frost cannot be assessed for the hybrids. Options:
-- **(a) Recommended:** the hybrid outcome is limited to *dormant-bud* false springs (frost below predicted hardiness
-  between onset and the end of the season) and is labelled as such. The cap makes these counts conservative (too
-  few events late in spring).
-- **(b)** Use Concord's NYUS.1 budbreak date as a proxy for the hybrids (not sourced; not recommended).
-- **(c)** Drop the hybrids from false-spring outcomes and report midwinter kill only.
+- **Registered rule:** the stand-in row of section 3 counts the hybrids' spring frosts "with the budbreak and
+  green-tissue rule".
+- **Why it cannot be applied:** the WAUS.2 refit caps predicted hardiness at each hybrid's least-hardy observed LT50
+  (−9 to −11.4 °C). Its predictions therefore never reach any sourced budbreak threshold (Ferguson et al. 2014:
+  ≥ −6.4 °C for *V. labruscana*, ≥ −2.2 °C for *V. vinifera*). No budbreak rule exists for these cultivars.
+- **Amended rule:** for the hybrids, a false-spring event day is a day from deacclimation onset to the end of the
+  season with Tmin below the predicted LT50. The outcome is labelled **"dormant-bud false springs"**. Post-budbreak
+  frosts are not assessed, and the cap makes late-spring events too few.
+- **Not comparable with Concord:** hybrid outcomes come from a different model (WAUS.2 refitted on two seasons at one
+  site, against NYUS.1). They omit post-budbreak frosts, and the cap removes late-spring events. So hybrid frequencies
+  are not comparable with Concord's. They are reported as a separate secondary group, never pooled with Concord or
+  set against it, and they enter none of H-A1 to H-A4.
 
-## 6. Minusinsk: hardiness state at uncovering **[decide]**
+## 6. Minusinsk: hardiness state at uncovering
 
-Events are counted only from the uncovering date (registered: 15 April; condition-based secondary). The open question
-is what drives the bud's hardiness while it is buried. Options:
-- **(a) Recommended for simplicity:** air temperature throughout ("potential if uncovered" hardiness). This probably
-  overstates deacclimation during burial, and so overstates events after uncovering.
-- **(b)** ERA5-Land soil layer 1 (0–7 cm) hourly temperature during burial as a proxy for the mound, air before burial
-  and after uncovering. This is more realistic but needs a burial date. The only source found gives "at the first
-  persistent morning frosts" (Dobrodomov 2012, p. 39), with no day given. The model was also calibrated on aerial
-  buds, not buried ones.
+Events are counted only from the uncovering date (registered: fixed 15 April, sensitivity 1 and 30 April;
+condition-based secondary).
 
-## 7. *V. amurensis*: exploratory secondary group, only if raw data are obtained **[decide]**
+- **Primary: air temperature drives hardiness throughout** ("potential if uncovered"), as for every other region.
+- **Sensitivity: burial.** From the covering date until the uncovering date, the hardiness model is driven by soil
+  temperature instead of air temperature. Air is used before covering and after uncovering.
+  - Soil series: ERA5-Land soil layer 1 (0–7 cm), hourly, at the same cells as the air series. Daily maximum,
+    minimum and chill portions are computed from the spliced hourly series. The canes lie on the ground surface, and
+    layer 1 is the soil layer at that level. It includes the insulation of the natural snowpack but not that of the
+    cover, so it is the less insulated, colder choice among the soil layers.
+  - **Covering dates: 1 October, 15 October and 1 November**, each run with the registered primary uncovering date
+    (15 April):
+    - 15 October: the usual date in an Abakan grower's account (Alekseeva 2012, p. 27: autumn pruning "usually
+      mid-October", after which the canes are laid under the cover; p. 32: final pruning a few days before);
+    - 1 October and 1 November: the two local cues, which vary between years. These are covering "at the first
+      persistent morning frosts" (Dobrodomov 2012, p. 39) and final covering "with the onset of stable cold
+      weather" (Alekseeva 2012, p. 28). Both are in the Khakassia National Library collection (2012), an
+      amateur-practice source, listed in PARAM_SOURCES.md.
+    - Check (weather only), at the Minusinsk and Abakan stations, 1985–2014, with the 3-day run of the uncovering
+      rule (`docs/phase4/minusinsk_covering_cues.csv`):
+      - first persistent morning frosts (3 days with Tmin < 0 °C): median 28 September (10th–90th percentile
+        10 September – 15 October);
+      - onset of stable cold (3 days with mean < 0 °C): median 25 October (14 October – 5 November).
+      - So 1 October – 1 November brackets both cues, with the usual date in the middle.
+  - Outcome: the registered Minusinsk post-uncovering false-spring counts, for the same cultivars. Midwinter kill is
+    not recomputed under burial.
+  - **Historical period only (1950–2025):** the future climate products contain no soil temperature.
+- **Limitations of the burial sensitivity:**
+  - The models were calibrated on aerial buds, not buried ones.
+  - The cover in the local source is a dry cover (boards, fabric, film, sawdust bags), not a soil mound.
+  - Air (no cover) and soil layer 1 (an insulated cover) are meant to bracket the covered bud. A cover under film
+    may warm above both on sunny spring days, which neither run captures.
+- **Clarification of the condition-based uncovering date (registered wording unchanged):** the rule is applied on
+  each day from 1 March to the 3 days ending that day, so a qualifying run may begin in late February.
+
+## 7. *V. amurensis*: exploratory secondary group, only if raw data are obtained
 
 - The available data cannot parameterize *V. amurensis* in NYUS.1 or WAUS.2 as published:
   - Kovaleski et al. 2018 gives lab deacclimation rates for three clones. These could constrain NYUS.1's
     deacclimation terms (k_deacc, a, and possibly b). But the paper reports chill in a different metric, the fitted
-    parameters sit in supplementary tables I could not download, and the raw rates are not public.
+    parameters sit in supplementary tables not yet obtained, and the raw rates are not public.
   - Acclimation and maximum hardiness need the field LTE series. Londo & Kovaleski 2017 has three winters of these
-    for the same accessions, but they are not public; I read only the abstract.
-- **Proposal:**
-  1. Ask J. Londo for both raw data sets (the Cornell data he has permitted).
-  2. Fit NYUS.1 for *V. amurensis* with the NYUS.1 authors' grid-search protocol (RMSE on the field series), with
+    for the same accessions, but they are not public.
+- The author asked A. Kovaleski and J. Londo on 2026-09-30 for the raw data, the AoB PLANTS supplement and the AJEV
+  article.
+- **Plan, if the data arrive:**
+  1. Fit NYUS.1 for *V. amurensis* with the NYUS.1 authors' grid-search protocol (RMSE on the field series), with
      the lab rates as a check on the deacclimation terms.
-  3. Validate by leaving one winter out.
-  4. Report as an **exploratory** secondary group, outside the confirmatory hypotheses. With three clones, three
+  2. Validate by leaving one winter out.
+  3. Report as an **exploratory** secondary group, outside the confirmatory hypotheses. With three clones, three
      winters and one site, it cannot carry confirmatory weight.
-- The fitting protocol would be registered in a further amendment before any fit is run.
+- The fitting protocol will be registered in a further amendment before any fit is run. If the data do not arrive,
+  the group is dropped.
 - Fleurtai and Soreli, the only cultivars with Amur ancestry in the table, have too few rows (19 each) and too
   distant an ancestry to stand in for *V. amurensis*.
 
 ## 8. NYUS.2.3: comparison model only
 
-- NYUS.2.3 (Wang et al., doi:10.1093/hr/uhad286; MIT licence) is used only to compare predicted LT50 trajectories
-  with NYUS.1, never for hypothesis tests or false-spring outcomes.
+- NYUS.2.3 (Wang et al. 2024, *Hortic Res* 11:uhad286, published online December 2023, doi:10.1093/hr/uhad286;
+  MIT licence) is used only to compare predicted LT50 trajectories with NYUS.1. It is never used for hypothesis
+  tests or false-spring outcomes.
 - It is a machine-learning model trained on all 21,743 rows, including the Canadian monitoring data. So no
   independent test exists within the released table, and its internal validation RMSE (about 1.1–1.2 °C) is not an
   external test.
@@ -125,22 +170,37 @@ is what drives the bud's hardiness while it is buried. Options:
 
 ## 9. Validation plan (error metrics only; no refitting)
 
-Rows not used to fit each model, from the NYUS.2.3 table (`docs/phase4/lt50_validation_sets.csv`):
+- **Observations:** NYUS.2.3 rows not used to fit each model, averaged per cultivar, site and date (311 dates have
+  2–4 samples). All fall between September and April.
 
-| Model | Cultivar | Independent rows |
-|---|---|---|
-| NYUS.1 | Cabernet Sauvignon | Canadian monitoring 715; Geneva 2022–2026 (temporal hold-out) 107 |
-| NYUS.1 | Riesling | Canadian monitoring 1,256; Geneva 2022–2026 107 |
-| NYUS.1 | Concord | Geneva 2022–2025 88; other US sites 100 (no Canadian rows) |
-| WAUS.2 refit | Marquette / Frontenac / Petite Pearl | Quebec 554 / 528 / 272 |
-| WAUS.2 refit | La Crescent | Geneva 85 |
-| WAUS.2 refit | Brianna | none (all rows from the refit's own site) |
+| Model | Cultivar | Set | Dates (rows) |
+|---|---|---|---|
+| NYUS.1 | Concord | Geneva, seasons 2022–2025 (after NYUS.1's data) | 88 (88) |
+| NYUS.1 | Concord | other US sites (Michigan, Lake Erie); no Canadian rows exist | 100 (100) |
+| NYUS.1 | Cabernet Sauvignon | Geneva, seasons 2022–2026 | 107 (107) |
+| NYUS.1 | Cabernet Sauvignon | Canadian monitoring | 689 (715) |
+| NYUS.1 | Cabernet Sauvignon | all sites except Geneva | 912 (938) |
+| NYUS.1 | Riesling | Geneva, seasons 2022–2026 | 107 (107) |
+| NYUS.1 | Riesling | Canadian monitoring | 1,099 (1,256) |
+| NYUS.1 | Riesling | all sites except Geneva | 1,328 (1,485) |
+| WAUS.2 refit | Frontenac / Marquette / Petite Pearl | Quebec | 465 / 492 / 243 |
+| WAUS.2 refit | Frontenac / La Crescent / Marquette / Petite Pearl | all sites except Madison WI | 491 / 85 / 934 / 243 |
+| WAUS.2 refit | Brianna | none (all rows from the refit's own site) | 0 |
+| WAUS.2 (Ferguson 2014), sensitivity | Concord / Cabernet Sauvignon / Riesling | all sites except Prosser WA | 414 / 1,037 / 1,606 |
 
-- Weather: ERA5-Land hourly 2 m temperature at each validation site's cell, via the CDS time-series product, 2005–2026.
-  That is a new, small download of well under 1 GB **[approve]**.
-- Reported: RMSE, bias and correlation per cultivar and set, next to the published calibration and validation
-  errors. A validation RMSE above 1.5 times the model's published validation RMSE is flagged in the results; the
-  model is not refitted.
+- **Weather:** ERA5-Land hourly 2 m temperature at the nearest land cell to each site, on local standard time
+  (already downloaded; section 1). Inputs as in section 3.
+- **Runs:** NYUS.1 with the registered season (1 August) and with its authors' season (1 September to 31 May). The
+  WAUS.2 runs use the whole season.
+- **Reported per model, cultivar and set:** n, RMSE, bias (observed − predicted) and r, next to a published
+  reference RMSE. A validation RMSE above **1.5 times** the reference is flagged in the results. The model is not
+  refitted.
+  - NYUS.1 reference: its published validation RMSE (2.72, 2.27 and 2.12 °C).
+  - WAUS.2 refit reference: its published RMSE of 1.01 °C. North et al. 2021 fitted and evaluated it on the same
+    two seasons, so this is an in-sample error; out-of-sample errors are expected to be larger.
+  - The WAUS.2 sensitivity model is reported without a flag.
+- **Code and timing:** `scripts/validate_hardiness.py --run`, prepared before registration and not yet run. It runs in
+  Phase 5. The firewall allows validation error metrics at any time.
 
 ## 10. Hourly rebuild check, stage 2 (registered criterion unchanged)
 
@@ -150,9 +210,22 @@ After this amendment is registered and before any future data are examined:
 - Criterion: hardiness RMSE ≤ 1.0 °C and |ΔFSF| ≤ 0.05. If it fails, direct-route results are flagged.
 - Stage 1 context: season-end chill agrees within about 1% (median), but mid-season running totals differ by up to 12
   portions at some cells.
+- The burial sensitivity (section 6) is not part of stage 2.
 
 ## 11. Firewall
 
 - `configs/firewall.yaml` records `amendment_registered: false`. Code that would compute false-spring outcomes on
   study-region weather calls `coldvine.firewall.check`, which raises until the amendment's OSF reference is entered.
-- The code commit implementing this amendment is recorded at registration.
+
+## 12. Implementation
+
+| Rule | Code |
+|---|---|
+| NYUS.1, WAUS.2, daily inputs and chill | `coldvine.hardiness` (`nyus1_season`, `waus2_season`, `daily_inputs`), `coldvine.chill.dynamic_model` |
+| Hourly rebuild and rescaling | `coldvine.hourly` (`make_hourly_temps`, `rescale_hourly`) |
+| Onset, budbreak, damage thresholds, events, midwinter kill | `coldvine.falsespring.season_events` (`BUDBREAK_CH`, `WAUS2_BUDBREAK_HC`, `GREEN_CAP`; `budbreak_ch=None` for the hybrids) |
+| Uncovering dates, covering dates, burial splice | `coldvine.burial` (`condition_uncovering`, `covered`, `splice`) |
+| Validation | `scripts/validate_hardiness.py` |
+| Firewall | `coldvine.firewall.check` |
+
+The code commit implementing this amendment is recorded at registration.

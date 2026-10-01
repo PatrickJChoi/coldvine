@@ -1,6 +1,6 @@
 """Observed bud cold hardiness (LT50) tables used to check hardiness models.
 
-- NYUS.2.3 standardized table (Wang et al.; github.com/imbaterry11/NYUS.2, MIT licence): one row per cultivar,
+- NYUS.2.3 standardized table (Wang et al. 2024, Hortic Res 11:uhad286; github.com/imbaterry11/NYUS.2, MIT licence): one row per cultivar,
   site (lat/lon) and date, with the data source of each row.
 - NYUS.1 data (Kovaleski et al. 2023; github.com/apkovaleski/NYUS.1_CHmodel): individual low-temperature
   exotherms (LTE) at Geneva, NY; NYUS.1 was fitted to per-date means across labs.

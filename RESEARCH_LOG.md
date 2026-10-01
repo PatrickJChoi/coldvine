@@ -528,3 +528,65 @@ Decisions and what was implemented:
   Stage 2 (hardiness and false-spring differences) waits for the amendment.
 - **Firewall compliance:** no false-spring outcome or midwinter kill was computed on study-region weather. Model runs
   on weather were limited to the NYUS.1 source check (seasons with observations, error metrics only).
+
+## 2026-09-30 (later): PI decisions on the Phase 4 report; amendment 1 completed
+
+### OSF record
+- The PI submitted commit **c4a12cf** to OSF, PREREGISTRATION.md SHA-256 7b6e8242...c338106 (checked:
+  `git show c4a12cf:PREREGISTRATION.md | sha256sum`). The tag `prereg-osf` already pointed to c4a12cf, locally and on
+  GitHub, so it was not moved. **It is never to be moved.** If the registration is rejected and resubmitted, the PI
+  will name the new commit.
+- The message of c4a12cf mentions dee3e33, a pre-rewrite commit that is no longer on any branch.
+
+### Decisions
+1. Post-budbreak frost window: to the end of the season (31 July).
+2. Hybrids: dormant-bud false springs only; the amendment states that hybrid outcomes are not directly comparable
+   with Concord's. This changes the registered stand-in rule ("budbreak and green-tissue rule"), so the amendment
+   says so explicitly (section 5).
+3. Minusinsk buried buds: air temperature primary. Sensitivity: soil temperature under the cover, with a range of
+   covering dates (check the Khakassia guide for a covering date; otherwise a sourced range).
+4. Validation weather download approved.
+5. Push the Phase 4 commits to GitHub.
+6. NYUS.2 citation: Wang et al. 2024 (*Hortic Res* 11, online December 2023). (The permission entry above quotes
+   the letter.)
+7. *V. amurensis*: exploratory secondary group, only if the data arrive. The PI emailed A. Kovaleski and J. Londo
+   for the raw data, the AoB PLANTS supplement and the AJEV article, and asked A. Kovaleski about theta.
+8. NYUS.2.3: comparison model only, flagging extrapolation.
+9. docs/permissions/ created (README); the PI saves both letters there.
+
+### Done
+- **Pushed** the six Phase 4 commits (c4a12cf..029e693, fast-forward).
+- **Khakassia guide** (Khakassia National Library collection, 2012) re-read in full for grapevine covering. Besides
+  Dobrodomov's cue (p. 39: "at the first persistent morning frosts"), **Alekseeva** (pp. 26-32, an Abakan grower)
+  gives a usual date: autumn pruning "usually mid-October", then the canes go under the cover (p. 27); final covering
+  "with the onset of stable cold weather" (p. 28). Her cover is a dry, air-cushion cover (boards, fabric, film,
+  sawdust bags); soil was one of several methods tried. Plekhanova (peach, pp. 41-46) covers in November. Recorded
+  in PARAM_SOURCES (unverified, extracted-by blank).
+- **Covering dates proposed: 1 October, 15 October, 1 November** (15 October from Alekseeva; the range spans the two
+  cues). Check at the Minusinsk and Abakan stations, 1985-2014, weather only
+  (`scripts/minusinsk_covering_cues.py`; Idrinskoe and Ermakovskoe miss 35+ days every autumn, so are skipped): first persistent
+  morning frosts (3 days Tmin < 0) median 28 Sep (p10-p90 10 Sep-15 Oct); onset of stable cold (3 days mean < 0)
+  median 25 Oct (14 Oct-5 Nov).
+- **Burial sensitivity specified** (amendment section 6): ERA5-Land soil layer 1 hourly during cover (already
+  downloaded), air before and after, each covering date with the 15 April uncovering, historical period only (no soil
+  temperature in the future products). New `coldvine.burial` (condition-based uncovering, covering mask, splice),
+  tested on synthetic data.
+- **Theta:** Ferguson et al. 2014 add theta to "the logistic component" of the deacclimation equation without
+  restricting it to one phase; the implemented form (both phases) follows that and reproduces the published metrics.
+  The authors' answer will be logged; the registered form follows the source paper.
+- **Hybrid budbreak:** `season_events(budbreak_ch=None)` counts dormant-bud events to the end of the season; WAUS.2
+  sensitivity runs for Concord and Sunbelt use Ferguson's budbreak rule (H_c >= -6.4 degC). Tested.
+- **Validation weather downloaded** (`scripts/fetch_validation_weather.py`): ERA5-Land hourly 2 m temperature at all
+  46 study-cultivar LT50 sites, 1 Aug 2005 to 31 Jul 2026, 24 requests, 323 grid points, 273.7 MB, 7 min.
+  Inputs check (`scripts/validate_hardiness.py` without `--run`; docs/phase4/validation_inputs.csv): nearest land
+  cell 1.1-6.4 km from each of the 45 validation sites, no missing hours, weather for every validation date.
+- **Validation script prepared, not run.** It averages the 311 cultivar-site-dates that have 2-4 samples; reference
+  RMSE for the flag (1.5x): NYUS.1 published validation RMSE; WAUS.2 refit 1.01 degC, which North et al. 2021
+  fitted and evaluated on the same two seasons (in-sample). It runs in Phase 5 (validation, per the brief).
+- `coldvine.hardiness.daily_inputs` now builds the model inputs for every script; the source check, re-run after the
+  change, gives identical metrics.
+- Amendment 1 completed (docs/phase4/AMENDMENT_1_DRAFT.md): decisions recorded, the registered-rule change for the
+  hybrids stated, validation sets counted in dates after averaging, an implementation table added.
+- Tests: 93 passed, 2 skipped.
+- **Firewall compliance:** no false-spring outcome or midwinter kill computed on study-region weather; no hardiness
+  model run on the validation weather. Weather statistics only (covering cues).
