@@ -1,6 +1,9 @@
 import numpy as np
 import pytest
-from coldvine.hardiness import NYUS1, WAUS2, NYUS1Params, _TIME, nyus1_kdeacc, nyus1_season, waus2_season
+import pandas as pd
+from coldvine.chill import dynamic_model
+from coldvine.hardiness import (NYUS1, WAUS2, NYUS1Params, _TIME, daily_inputs, nyus1_kdeacc, nyus1_season,
+                                waus2_season)
 
 P = NYUS1[("Concord", 50)]
 
@@ -61,3 +64,15 @@ def test_waus2_start_boundary_and_limits():
     assert ch.min() >= p.Hc_max - 1e-9 and ch.min() < -25                       # acclimates towards Hc_max
     assert ch[-1] > ch.min() + 5                                                # deacclimates when warm
     assert np.allclose(waus2_season(np.c_[T, T], p)[:, 1], ch)
+
+
+def test_daily_inputs_restart_chill_on_1_august():
+    h = pd.date_range("2000-07-30", "2000-08-02 23:00", freq="h")
+    temp = pd.Series(6.0 + 4.0 * np.sin(np.arange(len(h)) * 2 * np.pi / 24), index=h)
+    d = daily_inputs(temp)
+    assert list(d.index.strftime("%m-%d")) == ["07-30", "07-31", "08-01", "08-02"]
+    assert d.season.tolist() == [2000, 2000, 2001, 2001]
+    assert d.MaxC.iloc[0] == pytest.approx(temp.iloc[:24].max()) and d.MinC.iloc[0] == pytest.approx(temp.iloc[:24].min())
+    assert d.Tmean.iloc[0] == pytest.approx((d.MaxC.iloc[0] + d.MinC.iloc[0]) / 2)
+    new = dynamic_model(temp["2000-08-01":].to_numpy())               # accumulation restarts on 1 August
+    assert d.Portions.iloc[2] == pytest.approx(new[:24].mean()) and d.Portions.iloc[3] == pytest.approx(new[24:48].mean())

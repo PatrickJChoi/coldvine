@@ -21,6 +21,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
+
+from coldvine.chill import dynamic_model
 
 
 @dataclass(frozen=True)
@@ -174,3 +177,19 @@ def waus2_season(tmean, p: WAUS2Params, theta_endo: float | None = None, theta_e
                 + ddh_eco[i] * p.kd_eco * (1 - frac ** tc))
         ch[i] = np.where(active[i], prev + step, prev)
     return ch
+
+
+def daily_inputs(hourly: pd.Series, first_month: int = 8) -> pd.DataFrame:
+    """Daily model inputs from hourly temperature (degC; DatetimeIndex in local time, whole days), as in the NYUS.1
+    authors' code: MaxC, MinC, the day's mean of the chill portions accumulated hourly from the start of each
+    season (1 August; Dynamic model), Tmean = (MaxC + MinC) / 2 (the WAUS.2 input), and the season label (year of
+    the spring)."""
+    t = pd.Series(hourly, dtype=float)
+    season = t.index.year + (t.index.month >= first_month)
+    portions = t.groupby(season).transform(lambda x: pd.Series(dynamic_model(x.to_numpy()), index=x.index))
+    d = pd.DataFrame({"T": t.to_numpy(), "P": portions.to_numpy(), "season": season}, index=t.index)
+    out = d.groupby(t.index.normalize()).agg(MaxC=("T", "max"), MinC=("T", "min"), Portions=("P", "mean"),
+                                             season=("season", "first"))
+    out["Tmean"] = (out.MaxC + out.MinC) / 2
+    out.index.name = "Date"
+    return out

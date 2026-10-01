@@ -18,9 +18,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from coldvine.chill import dynamic_model
-from coldvine.hardiness import NYUS1, WAUS2, nyus1_season, waus2_season
-from coldvine.lt50 import read_nyus1, season
+from coldvine.hardiness import NYUS1, WAUS2, daily_inputs, nyus1_season, waus2_season
+from coldvine.lt50 import read_nyus1
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "raw" / "external" / "NYUS.1_CHmodel"
@@ -37,14 +36,8 @@ PUBLISHED = {  # Table 2 (RMSE_cal) and Fig. 4
 def daily_weather() -> pd.DataFrame:
     """Daily MaxC, MinC, Tmean and mean cumulative chill portions (from 1 Aug, per season), as in NYUS.1_*.Rmd."""
     w = pd.read_csv(SRC / "DataWeather.csv", usecols=["DateTime", "TempC"])
-    w["DateTime"] = pd.to_datetime(w["DateTime"], format="%m/%d/%y %H:%M")
-    w["season"] = season(w["DateTime"])
-    w["Portions"] = w.groupby("season")["TempC"].transform(lambda s: pd.Series(dynamic_model(s.to_numpy()), index=s.index))
-    w["Date"] = w.DateTime.dt.normalize()
-    d = w.groupby("Date").agg(MaxC=("TempC", "max"), MinC=("TempC", "min"), Portions=("Portions", "mean"),
-                              season=("season", "first")).reset_index()
-    d["Tmean"] = (d.MaxC + d.MinC) / 2
-    return d
+    hourly = pd.Series(w.TempC.to_numpy(), index=pd.to_datetime(w["DateTime"], format="%m/%d/%y %H:%M"))
+    return daily_inputs(hourly).reset_index()
 
 
 def metrics(obs: pd.Series, pred: pd.Series) -> dict:
