@@ -1,6 +1,6 @@
 import pytest
-from coldvine.fetch import (cds_daily_request, files_overlapping, isimip_bbox, log_manifest, lon360,
-                            nex_ncss_params, pick_latest_versions, tz_string)
+from coldvine.fetch import (cds_daily_request, files_overlapping, grid_box, isimip_bbox, log_manifest, lon360,
+                            nex_ncss_params, pick_latest_versions, tiles, tz_string)
 
 BOX = [43.0, -77.5, 42.0, -76.0]
 
@@ -62,3 +62,10 @@ def test_tiles_cover_box_without_overlap():
     area = sum((n - s) * (e - w) for n, w, s, e in t)
     assert abs(area - 1.5 * 2.5) < 1e-9
     assert tiles([43.0, -77.5, 42.0, -76.0]) == [[43.0, -77.5, 42.0, -76.5], [43.0, -76.5, 42.0, -76.0]]
+
+
+def test_grid_box_pads_nearest_grid_points_by_half_cells():
+    assert grid_box([42.8767], [-77.0307]) == [43.05, -77.15, 42.75, -76.85]      # 3 x 3 points around 42.9, -77.0
+    b = grid_box([46.228, 45.079], [-73.016, -74.085])
+    assert b == [46.35, -74.25, 44.95, -72.85]
+    assert len(tiles(b)) == 4                                                       # 1.4 x 1.4 deg -> 2 x 2 tiles

@@ -204,6 +204,16 @@ def fetch_cds(dataset: str, request: dict, dest: Path, manifest: Path, poll_s: i
     return dest
 
 
+def grid_box(lats, lons, pad_cells: int = 1, res: float = 0.1) -> list[float]:
+    """[north, west, south, east] around the grid points nearest the given sites, plus pad_cells on each side.
+    Edges lie half a cell outside the outermost grid points, so the product's half-open boxes include exactly
+    those points (ERA5-Land grid points lie on multiples of 0.1 degree)."""
+    la = [round(x / res) * res for x in lats]
+    lo = [round(x / res) * res for x in lons]
+    m = (pad_cells + 0.5) * res
+    return [round(max(la) + m, 4), round(min(lo) - m, 4), round(min(la) - m, 4), round(max(lo) + m, 4)]
+
+
 def tiles(box, max_deg: float = 1.0) -> list[list[float]]:
     """Split [north, west, south, east] into tiles of at most max_deg x max_deg.
     The time-series product fails (MultiAdaptorNoDataError) for boxes larger than 1 x 1 deg, although the
