@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from coldvine.falsespring import GREEN_CAP, WAUS2_BUDBREAK_HC, season_events
+from coldvine.falsespring import GREEN_CAP, HYBRID_LABEL, WAUS2_BUDBREAK_HC, season_events
 from coldvine.firewall import FirewallError, check
 
 
@@ -67,3 +67,4 @@ def test_no_budbreak_rule_counts_dormant_bud_frosts_to_season_end():
     r = season_events(tmin, hc, hc, 50, budbreak_ch=None)
     assert r["budbreak"] == -1 and r["events"] == 2 and r["event_days"] == 2
     assert season_events(tmin, hc, hc, 50, budbreak_ch=WAUS2_BUDBREAK_HC["Concord"])["budbreak"] == -1   # never reached
+    assert HYBRID_LABEL == "dormant-bud false springs (lower bound)"

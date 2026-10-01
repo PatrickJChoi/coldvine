@@ -14,6 +14,7 @@ Per season (days on axis 0; trailing axes such as grid cells are computed togeth
 
 Hybrid group (WAUS.2 refit): no budbreak rule can be applied (predictions never become less hardy than the
 least-hardy observed LT50, -9 to -11.4 degC), so budbreak_ch=None and only dormant-bud false springs are counted.
+They are a lower bound and carry HYBRID_LABEL wherever they appear (amendment 1, section 5).
 WAUS.2 sensitivity runs for Concord and Sunbelt use Ferguson et al. 2014's budbreak rule (WAUS2_BUDBREAK_HC).
 
 These functions only count; whether they may be run on study-region weather is governed by coldvine.firewall.
@@ -25,6 +26,7 @@ import numpy as np
 BUDBREAK_CH = {"Concord": 5.0, "Cabernet Sauvignon": 10.0, "Riesling": 10.0}
 GREEN_CAP = {10: -0.82, 50: -1.2, 90: -1.6}
 WAUS2_BUDBREAK_HC = {"Concord": -6.4, "Sunbelt": -6.4}     # Ferguson et al. 2014: H_c >= -6.4 degC (V. labruscana)
+HYBRID_LABEL = "dormant-bud false springs (lower bound)"
 
 
 def _runs(mask: np.ndarray) -> np.ndarray:

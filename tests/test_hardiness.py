@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 import pandas as pd
 from coldvine.chill import dynamic_model
-from coldvine.hardiness import (NYUS1, WAUS2, NYUS1Params, _TIME, daily_inputs, nyus1_kdeacc, nyus1_season,
-                                waus2_season)
+from coldvine.hardiness import (NYUS1, WAUS2, WAUS2_FIXED_THETA, NYUS1Params, _TIME, daily_inputs, nyus1_kdeacc,
+                                nyus1_season, waus2_season)
 
 P = NYUS1[("Concord", 50)]
 
@@ -76,3 +76,14 @@ def test_daily_inputs_restart_chill_on_1_august():
     assert d.Tmean.iloc[0] == pytest.approx((d.MaxC.iloc[0] + d.MinC.iloc[0]) / 2)
     new = dynamic_model(temp["2000-08-01":].to_numpy())               # accumulation restarts on 1 August
     assert d.Portions.iloc[2] == pytest.approx(new[:24].mean()) and d.Portions.iloc[3] == pytest.approx(new[24:48].mean())
+
+
+def test_waus2_fixed_theta_sensitivity_uses_7_in_ecodormancy():
+    assert WAUS2_FIXED_THETA == {"theta_endo": 1.0, "theta_eco": 7.0}
+    p = WAUS2["Concord"]                                                        # registered theta = 3, both phases
+    T = np.r_[np.full(5, 15.0), np.full(150, -5.0), np.full(60, 12.0)]         # EDB passes -600 by day 45
+    ch = waus2_season(T, p, **WAUS2_FIXED_THETA)
+    i = 160                                                                     # warm day in ecodormancy
+    frac = (ch[i - 1] - p.Hc_max) / (p.Hc_min - p.Hc_max)
+    assert ch[i] - ch[i - 1] == pytest.approx((12.0 - p.Tth_eco) * p.kd_eco * (1 - frac ** 7))
+    assert not np.allclose(ch, waus2_season(T, p))

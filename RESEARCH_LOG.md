@@ -590,3 +590,26 @@ Decisions and what was implemented:
 - Tests: 93 passed, 2 skipped.
 - **Firewall compliance:** no false-spring outcome or midwinter kill computed on study-region weather; no hardiness
   model run on the validation weather. Weather statistics only (covering cues).
+
+## 2026-09-30 (review): PI changes to amendment 1 before registration
+
+### Changes requested
+1. (none)
+2. Add a pre-registered sensitivity run: WAUS.2 with theta fixed at 1 (endodormancy) and 7 (ecodormancy), as in
+   the NYUS.1 authors' per-cultivar files. A. Kovaleski's answer is then reported, not acted on.
+3. Hybrid validation: reported without a flag (in-sample reference only).
+4. Section 9: "A flag is reported as a limitation for that cultivar and does not change any analysis."
+5. Section 5: hybrid dormant-bud false springs labelled as a lower bound wherever they appear.
+- Next: after the original registration is approved, the PI gives its OSF link; it goes into the amendment header,
+  then commit, file and SHA-256 to the PI. No validation run and no stage 2 until the PI sends the amendment's own
+  OSF link.
+
+### Done
+- Amendment sections 2, 5, 9 and 12 edited as above. The theta sensitivity covers every WAUS.2 run (hybrid group;
+  Concord and Sunbelt WAUS.2 runs). The validation also reports the fixed-theta runs, without a flag.
+- `coldvine.hardiness.WAUS2_FIXED_THETA` (1, 7), passed to `waus2_season`, with a test on an ecodormancy day;
+  `coldvine.falsespring.HYBRID_LABEL` = "dormant-bud false springs (lower bound)". PARAM_SOURCES row for the fixed
+  exponents (NYUS.1_Concord.Rmd lines 670-671, NYUS.1_Riesling.Rmd lines 660-661; extracted-by blank).
+- `scripts/validate_hardiness.py`: runs are (model, variant) pairs; only NYUS.1 is flagged; the hybrid refit shows
+  its in-sample RMSE for context, without a flag. Smoke-tested on synthetic weather and synthetic observations
+  only; the inputs-only check gives the same docs/phase4/validation_inputs.csv. Not run on real data.

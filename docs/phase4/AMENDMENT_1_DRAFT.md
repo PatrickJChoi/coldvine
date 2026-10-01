@@ -49,8 +49,11 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
   ecodormancy. Ferguson et al. 2014 add θ to "the logistic component" of the deacclimation equation and do not
   restrict it to one phase. The NYUS.1 authors' Figures.Rmd uses this form, and it reproduces their published
   WAUS.2 metrics (section 1). Two of their per-cultivar files (Concord, Riesling) instead fix the exponents at 1
-  (endodormancy) and 7 (ecodormancy). The authors have been asked which form they intended. Their answer will be
-  recorded, but it does not change the registered form, which follows the source paper.
+  (endodormancy) and 7 (ecodormancy).
+  - **Sensitivity (pre-registered):** every WAUS.2 run (the hybrid group and the WAUS.2 runs for Concord and
+    Sunbelt) is repeated with θ fixed at 1 in endodormancy and 7 in ecodormancy, as in those files.
+  - The authors have been asked which form they intended. Their answer will be reported, not acted on: the
+    registered form stays as above.
 
 ## 3. Season, chill and inputs
 
@@ -81,7 +84,7 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
   et al., who accumulated damage over the whole season.
 - **Midwinter kill:** before onset, daily Tmin below the predicted LT50 (registered).
 
-## 5. Hybrid group: dormant-bud false springs only (change to a registered rule)
+## 5. Hybrid group: dormant-bud false springs (lower bound) only; a change to a registered rule
 
 - **Registered rule:** the stand-in row of section 3 counts the hybrids' spring frosts "with the budbreak and
   green-tissue rule".
@@ -89,8 +92,10 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
   (−9 to −11.4 °C). Its predictions therefore never reach any sourced budbreak threshold (Ferguson et al. 2014:
   ≥ −6.4 °C for *V. labruscana*, ≥ −2.2 °C for *V. vinifera*). No budbreak rule exists for these cultivars.
 - **Amended rule:** for the hybrids, a false-spring event day is a day from deacclimation onset to the end of the
-  season with Tmin below the predicted LT50. The outcome is labelled **"dormant-bud false springs"**. Post-budbreak
-  frosts are not assessed, and the cap makes late-spring events too few.
+  season with Tmin below the predicted LT50. Post-budbreak frosts are not assessed, and the cap makes late-spring
+  events too few, so the counts are a **lower bound**.
+- **Label:** wherever hybrid outcomes appear (tables, figures, text), they are labelled **"dormant-bud false springs
+  (lower bound)"**.
 - **Not comparable with Concord:** hybrid outcomes come from a different model (WAUS.2 refitted on two seasons at one
   site, against NYUS.1). They omit post-budbreak frosts, and the cap removes late-spring events. So hybrid frequencies
   are not comparable with Concord's. They are reported as a separate secondary group, never pooled with Concord or
@@ -191,16 +196,16 @@ condition-based secondary).
 - **Weather:** ERA5-Land hourly 2 m temperature at the nearest land cell to each site, on local standard time
   (already downloaded; section 1). Inputs as in section 3.
 - **Runs:** NYUS.1 with the registered season (1 August) and with its authors' season (1 September to 31 May). The
-  WAUS.2 runs use the whole season.
-- **Reported per model, cultivar and set:** n, RMSE, bias (observed − predicted) and r, next to a published
-  reference RMSE. A validation RMSE above **1.5 times** the reference is flagged in the results. The model is not
-  refitted.
-  - NYUS.1 reference: its published validation RMSE (2.72, 2.27 and 2.12 °C).
-  - WAUS.2 refit reference: its published RMSE of 1.01 °C. North et al. 2021 fitted and evaluated it on the same
-    two seasons, so this is an in-sample error; out-of-sample errors are expected to be larger.
-  - The WAUS.2 sensitivity model is reported without a flag.
+  WAUS.2 runs use the whole season, with the registered θ and with θ fixed at 1 and 7 (section 2).
+- **Reported per model, cultivar and set:** n, RMSE, bias (observed − predicted) and r. No model is refitted.
+  - **NYUS.1:** a validation RMSE above **1.5 times** its published validation RMSE (2.72, 2.27 and 2.12 °C) is
+    flagged. A flag is reported as a limitation for that cultivar and does not change any analysis.
+  - **WAUS.2 refit (hybrids): reported without a flag.** Its only published error is in-sample (RMSE 1.01 °C; North
+    et al. 2021 fitted and evaluated it on the same two seasons), shown for context only.
+  - The WAUS.2 sensitivity model (Concord, Cabernet Sauvignon, Riesling) and the fixed-θ runs are reported without
+    a flag.
 - **Code and timing:** `scripts/validate_hardiness.py --run`, prepared before registration and not yet run. It runs in
-  Phase 5. The firewall allows validation error metrics at any time.
+  Phase 5, after this amendment is registered.
 
 ## 10. Hourly rebuild check, stage 2 (registered criterion unchanged)
 
@@ -223,7 +228,8 @@ After this amendment is registered and before any future data are examined:
 |---|---|
 | NYUS.1, WAUS.2, daily inputs and chill | `coldvine.hardiness` (`nyus1_season`, `waus2_season`, `daily_inputs`), `coldvine.chill.dynamic_model` |
 | Hourly rebuild and rescaling | `coldvine.hourly` (`make_hourly_temps`, `rescale_hourly`) |
-| Onset, budbreak, damage thresholds, events, midwinter kill | `coldvine.falsespring.season_events` (`BUDBREAK_CH`, `WAUS2_BUDBREAK_HC`, `GREEN_CAP`; `budbreak_ch=None` for the hybrids) |
+| WAUS.2 θ sensitivity | `coldvine.hardiness.WAUS2_FIXED_THETA` (passed to `waus2_season`) |
+| Onset, budbreak, damage thresholds, events, midwinter kill | `coldvine.falsespring.season_events` (`BUDBREAK_CH`, `WAUS2_BUDBREAK_HC`, `GREEN_CAP`; `budbreak_ch=None` and `HYBRID_LABEL` for the hybrids) |
 | Uncovering dates, covering dates, burial splice | `coldvine.burial` (`condition_uncovering`, `covered`, `splice`) |
 | Validation | `scripts/validate_hardiness.py` |
 | Firewall | `coldvine.firewall.check` |

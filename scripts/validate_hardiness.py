@@ -7,14 +7,18 @@ Observations: NYUS.2.3 LT50 table (Wang et al. 2024), rows not used to fit each 
 cultivar, site and date (some sites have 2-4 samples per date). Weather: ERA5-Land hourly 2 m temperature at the
 nearest land cell to each site (scripts/fetch_validation_weather.py), on local standard time. Model inputs as in
 coldvine.hardiness.daily_inputs (chill portions accumulated hourly from 1 August).
-Runs:
+Runs (model, variant):
   NYUS.1 (Concord, Cabernet Sauvignon, Riesling; LT50 parameters): registered season 1 August - 31 July with
     CH = -n on 1 August (amendment 1, section 3), and the authors' season 1 September - 31 May (sensitivity);
   WAUS.2 refit (North et al. 2021; five hybrids) and WAUS.2 (Ferguson et al. 2014; the three NYUS.1 cultivars,
-    sensitivity model): whole 1 August - 31 July season, daily mean temperature.
-Reported per model, cultivar and set: n (dates), RMSE, bias (observed - predicted), r, the published reference
-RMSE and a flag when RMSE > 1.5 x that reference. No model is refitted. Error metrics only: no hardiness series or
-frost counts are written (Geneva is inside the Finger Lakes study box; PREREGISTRATION section 3).
+    sensitivity model): whole 1 August - 31 July season, daily mean temperature; registered theta (each
+    cultivar's, both dormancy phases) and the sensitivity with theta fixed at 1 and 7 (WAUS2_FIXED_THETA).
+Reported per model, variant, cultivar and set: n (dates), RMSE, bias (observed - predicted) and r, next to a
+published reference RMSE where one exists. Only NYUS.1 is flagged, when RMSE > 1.5 x its published validation
+RMSE; a flag is reported as a limitation for that cultivar and changes no analysis. The hybrid refit has only an
+in-sample reference and is reported without a flag; so are the WAUS.2 sensitivity runs. No model is refitted.
+Error metrics only: no hardiness series or frost counts are written (Geneva is inside the Finger Lakes study box;
+PREREGISTRATION section 3).
 Outputs: docs/phase4/validation_inputs.csv (always); docs/phase5/validation_lt50.csv (with --run).
 """
 from __future__ import annotations
@@ -27,7 +31,7 @@ import pandas as pd
 
 from coldvine.era5land import open_variable
 from coldvine.firewall import check
-from coldvine.hardiness import NYUS1, WAUS2, daily_inputs, nyus1_season, waus2_season
+from coldvine.hardiness import NYUS1, WAUS2, WAUS2_FIXED_THETA, daily_inputs, nyus1_season, waus2_season
 from coldvine.lt50 import read_nyus23
 from coldvine.stations import nearest_land_cell
 
@@ -40,10 +44,14 @@ CANADA = ["Niagara ON", "Lake Erie North Shore ON", "Prince Edward County ON", "
 UTC_OFFSET = {"Geneva NY": -5, "Portland NY (Lake Erie)": -5, "Niagara ON": -5, "Lake Erie North Shore ON": -5,
               "Prince Edward County ON": -5, "Quebec": -5, "Michigan": -5, "Nova Scotia": -4, "Madison WI": -6,
               "Prosser WA": -8, "Okanagan BC": -8}
-# published reference RMSE (degC): NYUS.1 validation RMSE (Kovaleski et al. 2023, Fig. 4); the WAUS.2 refit has only
-# an in-sample RMSE (North et al. 2021, Results: 1.01 overall, fitted and evaluated on the same two years)
-REFERENCE = {("NYUS.1", "Concord"): 2.72, ("NYUS.1", "Cabernet Sauvignon"): 2.27, ("NYUS.1", "Riesling"): 2.12,
-             **{("WAUS.2 refit (North et al. 2021)", cv): 1.01 for cv in HYBRIDS}}
+# reference RMSE (degC) shown next to each error: NYUS.1 published validation RMSE (Kovaleski et al. 2023, Fig. 4);
+# WAUS.2 refit published in-sample RMSE (North et al. 2021, Results: 1.01 overall; fitted and evaluated on the same
+# two seasons), shown for context only
+REFERENCE = {("NYUS.1", "Concord"): (2.72, "published validation"),
+             ("NYUS.1", "Cabernet Sauvignon"): (2.27, "published validation"),
+             ("NYUS.1", "Riesling"): (2.12, "published validation"),
+             **{("WAUS.2 refit (North et al. 2021)", cv): (1.01, "published in-sample") for cv in HYBRIDS}}
+FLAGGED = {"NYUS.1"}               # flagged only against a published validation (out-of-sample) RMSE
 FLAG_FACTOR = 1.5
 
 
@@ -111,30 +119,50 @@ def window(w: pd.DataFrame, a: pd.Timestamp, b: pd.Timestamp) -> pd.DataFrame | 
     return x if ok else None
 
 
-def predict(daily: pd.DataFrame, cultivar: str) -> dict[str, pd.Series]:
-    """Predicted LT50 per day for each run, indexed by date."""
+NYUS1_VARIANTS = {"registered (from 1 Aug)": ((8, 1), (7, 31)), "authors' season (1 Sep - 31 May)": ((9, 1), (5, 31))}
+WAUS2_VARIANTS = {"registered (theta per cultivar)": {}, "theta fixed 1/7 (sensitivity)": WAUS2_FIXED_THETA}
+
+
+def predict(daily: pd.DataFrame, cultivar: str) -> dict[tuple[str, str], pd.Series]:
+    """Predicted LT50 per day for each (model, variant), indexed by date."""
     out = {}
     for s, w in daily.groupby("season"):
-        runs = {}
         if cultivar in NYUS1_CVS:
-            runs = {"NYUS.1": (pd.Timestamp(s - 1, 8, 1), pd.Timestamp(s, 7, 31)),
-                    "NYUS.1 (1 Sep - 31 May)": (pd.Timestamp(s - 1, 9, 1), pd.Timestamp(s, 5, 31))}
-            for run, (a, b) in runs.items():
-                x = window(w, a, b)
+            for variant, ((m0, d0), (m1, d1)) in NYUS1_VARIANTS.items():
+                x = window(w, pd.Timestamp(s - 1, m0, d0), pd.Timestamp(s, m1, d1))
                 if x is not None:
                     ch = nyus1_season(x.MaxC.to_numpy(), x.MinC.to_numpy(), x.Portions.to_numpy(), NYUS1[(cultivar, 50)])
-                    out.setdefault(run, []).append(pd.Series(ch, index=x.index))
-        name = "WAUS.2 (Ferguson et al. 2014)" if cultivar in NYUS1_CVS else "WAUS.2 refit (North et al. 2021)"
+                    out.setdefault(("NYUS.1", variant), []).append(pd.Series(ch, index=x.index))
+        model = "WAUS.2 (Ferguson et al. 2014)" if cultivar in NYUS1_CVS else "WAUS.2 refit (North et al. 2021)"
         x = window(w, pd.Timestamp(s - 1, 8, 1), pd.Timestamp(s, 7, 31))
         if x is not None:
-            out.setdefault(name, []).append(pd.Series(waus2_season(x.Tmean.to_numpy(), WAUS2[cultivar]), index=x.index))
+            for variant, theta in WAUS2_VARIANTS.items():
+                ch = waus2_season(x.Tmean.to_numpy(), WAUS2[cultivar], **theta)
+                out.setdefault((model, variant), []).append(pd.Series(ch, index=x.index))
     return {k: pd.concat(v) for k, v in out.items()}
 
 
 def metrics(e: pd.DataFrame) -> dict:
     err = e.LT50 - e.pred
+    varies = len(e) > 2 and e.LT50.std() > 0 and e.pred.std() > 0
     return {"n_dates": int(len(e)), "rmse": round(float(np.sqrt((err ** 2).mean())), 2), "bias_obs_minus_pred":
-            round(float(err.mean()), 2), "r": round(float(np.corrcoef(e.LT50, e.pred)[0, 1]), 2) if len(e) > 2 else np.nan}
+            round(float(err.mean()), 2), "r": round(float(np.corrcoef(e.LT50, e.pred)[0, 1]), 2) if varies else np.nan}
+
+
+def summarize(sets, p: pd.DataFrame) -> pd.DataFrame:
+    """Error metrics per model, variant, cultivar and set; flag (NYUS.1 only) when RMSE > FLAG_FACTOR x reference."""
+    rows = []
+    for model, cv, name, s in sets:
+        for variant in sorted(p[p.model == model].variant.unique()):
+            sel = p[(p.model == model) & (p.variant == variant) & (p.Cultivar == cv)]
+            e = s.merge(sel[["lat", "lon", "Date", "pred"]], on=["lat", "lon", "Date"])
+            if len(e):
+                m = metrics(e)
+                ref, kind = REFERENCE.get((model, cv), (None, None))
+                flag = bool(m["rmse"] > FLAG_FACTOR * ref) if model in FLAGGED else None
+                rows.append({"model": model, "variant": variant, "cultivar": cv, "set": name, **m,
+                             "reference_rmse": ref, "reference_kind": kind, "flag": flag})
+    return pd.DataFrame(rows)
 
 
 def main(argv=None):
@@ -157,29 +185,18 @@ def main(argv=None):
                        "validation_dates": int(len(obs)), "dates_with_weather": int(covered.sum())})
         if a.run:
             for cv, oc in obs.groupby("Cultivar"):
-                for run, pr in predict(daily, cv).items():
+                for (model, variant), pr in predict(daily, cv).items():
                     m = oc.merge(pr.rename("pred"), left_on="Date", right_index=True)
-                    preds.append(m.assign(run=run))
+                    preds.append(m.assign(model=model, variant=variant))
     pd.DataFrame(inputs).to_csv(ROOT / "docs/phase4/validation_inputs.csv", index=False)
     print(pd.DataFrame(inputs).to_string(index=False))
     if not a.run:
         return
-    p = pd.concat(preds)
-    rows = []
-    for model, cv, name, s in sets:
-        for run in sorted(p.run.unique()):
-            if not (run == model or run.startswith(model + " (")):
-                continue
-            e = s.merge(p[(p.run == run) & (p.Cultivar == cv)][["lat", "lon", "Date", "pred"]], on=["lat", "lon", "Date"])
-            if len(e):
-                ref = REFERENCE.get((model, cv))
-                m = metrics(e)
-                rows.append({"model": model, "run": run, "cultivar": cv, "set": name, **m, "reference_rmse": ref,
-                             "flag": bool(ref and m["rmse"] > FLAG_FACTOR * ref)})
+    res = summarize(sets, pd.concat(preds))
     out = ROOT / "docs" / "phase5"
     out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(out / "validation_lt50.csv", index=False)
-    print(pd.DataFrame(rows).to_string(index=False))
+    res.to_csv(out / "validation_lt50.csv", index=False)
+    print(res.to_string(index=False))
 
 
 if __name__ == "__main__":

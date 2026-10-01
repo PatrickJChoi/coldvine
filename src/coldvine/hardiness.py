@@ -142,6 +142,10 @@ WAUS2 = {
     "Petite Pearl": WAUS2Params(15, 0, 0.04, 0.10, 0.08, 0.18, -11.4, -28.9, -11.4, 1, -600),
 }
 
+# Exponents fixed in the NYUS.1 authors' per-cultivar files (NYUS.1_Concord.Rmd and NYUS.1_Riesling.Rmd): the
+# pre-registered WAUS.2 sensitivity run (amendment 1, section 2) uses them for every WAUS.2 run.
+WAUS2_FIXED_THETA = {"theta_endo": 1.0, "theta_eco": 7.0}
+
 
 def waus2_season(tmean, p: WAUS2Params, theta_endo: float | None = None, theta_eco: float | None = None) -> np.ndarray:
     """WAUS.2 cold hardiness (degC) for each day of one season (time on axis 0), from daily mean temperature.
@@ -149,8 +153,8 @@ def waus2_season(tmean, p: WAUS2Params, theta_endo: float | None = None, theta_e
     As implemented in NYUS.1_CHmodel/Figures.Rmd: the model starts on the first day with Tmean < Tth_endo (at the
     earliest the second day); before that CH = Hc_initial. Chilling degree-days below 10 degC accumulate from the
     start day (EDB); while EDB > the ecodormancy boundary the endodormant rates apply, afterwards the ecodormant
-    ones. theta_endo/theta_eco default to p.theta (Figures.Rmd); the per-cultivar analysis files of NYUS.1 used
-    1 and 7 instead, which is why they are exposed."""
+    ones. theta_endo/theta_eco default to p.theta (Figures.Rmd; the registered form); the per-cultivar analysis
+    files of NYUS.1 used 1 and 7 instead (WAUS2_FIXED_THETA, the sensitivity run)."""
     T = np.asarray(tmean, float)
     te = p.theta if theta_endo is None else theta_endo
     tc = p.theta if theta_eco is None else theta_eco
