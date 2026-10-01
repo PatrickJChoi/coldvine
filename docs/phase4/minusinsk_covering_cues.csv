@@ -1,0 +1,7 @@
+cue,station,autumns,p10,median,p90,share_1Oct_1Nov
+first persistent morning frosts (3 days Tmin < 0),ABAKAN,30,17 Sep,03 Oct,15 Oct,0.6
+first persistent morning frosts (3 days Tmin < 0),MINUSINSK,30,08 Sep,26 Sep,15 Oct,0.37
+onset of stable cold (3 days mean < 0),ABAKAN,30,14 Oct,24 Oct,02 Nov,0.87
+onset of stable cold (3 days mean < 0),MINUSINSK,30,18 Oct,25 Oct,06 Nov,0.77
+first persistent morning frosts (3 days Tmin < 0),all stations,60,10 Sep,28 Sep,15 Oct,0.48
+onset of stable cold (3 days mean < 0),all stations,60,14 Oct,25 Oct,05 Nov,0.82
