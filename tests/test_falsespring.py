@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from coldvine.falsespring import GREEN_CAP, season_events
+from coldvine.falsespring import GREEN_CAP, WAUS2_BUDBREAK_HC, season_events
 from coldvine.firewall import FirewallError, check
 
 
@@ -57,3 +57,13 @@ def test_firewall_blocks_study_region_until_registered(tmp_path):
     check("synthetic", cfg); check("validation_error_metrics", cfg)          # always allowed
     cfg.write_text("amendment_registered: true\namendment_reference: https://osf.io/xxxx\n")
     check("study_region_false_spring", cfg)
+
+
+def test_no_budbreak_rule_counts_dormant_bud_frosts_to_season_end():
+    d = np.arange(260)                                   # hybrid-like curve: capped at -10 (least-hardy observed)
+    hc = np.where(d <= 100, -10 - 18 * d / 100, np.minimum(-28 + 18 * (d - 100) / 60, -10.0))
+    tmin = np.full(260, 2.0)
+    tmin[[165, 240]] = -12.0                             # both below the capped hardiness (-10), one very late
+    r = season_events(tmin, hc, hc, 50, budbreak_ch=None)
+    assert r["budbreak"] == -1 and r["events"] == 2 and r["event_days"] == 2
+    assert season_events(tmin, hc, hc, 50, budbreak_ch=WAUS2_BUDBREAK_HC["Concord"])["budbreak"] == -1   # never reached
