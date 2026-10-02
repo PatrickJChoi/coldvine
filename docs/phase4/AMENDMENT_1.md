@@ -51,8 +51,8 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
   restrict it to one phase. The NYUS.1 authors' Figures.Rmd uses this form, and it reproduces their published
   WAUS.2 metrics (section 1). Two of their per-cultivar files (Concord, Riesling) instead fix the exponents at 1
   (endodormancy) and 7 (ecodormancy).
-  - **The authors confirmed the registered form** (A. Kovaleski, personal communication to the author,
-    2026-10-02): the fixed exponents in the Concord and Riesling files were a mistake.
+  - A. Kovaleski wrote that he **believes** the fixed exponents in the Concord and Riesling files are a mistake
+    (personal communication to the author, 2026-10-02). The registered form is unchanged.
   - **Sensitivity (pre-registered):** every WAUS.2 run (the hybrid group and the WAUS.2 runs for Concord and
     Sunbelt) is repeated with θ fixed at 1 in endodormancy and 7 in ecodormancy, as in those files. These fixed-θ
     runs remain the registered sensitivity analysis.
