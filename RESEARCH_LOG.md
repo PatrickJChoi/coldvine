@@ -683,3 +683,37 @@ Decisions and what was implemented:
   the PI to send).
 - New `coldvine.amurensis` (readers and cleaning rules), 5 tests on synthetic data. Tests: 99 passed, 2 skipped.
 - **Firewall:** no model run on these data; no false-spring outcome computed.
+
+## 2026-10-02 (review of Part B): theta wording, duplicates, Amendment 2 decisions
+
+- **Amendment 1, section 2 corrected.** A. Kovaleski's reply (now saved in docs/permissions/emails.txt) says of the
+  fixed exponents in the Concord and Riesling files: "I believe that's a mistake". Section 2 now says he believes it;
+  the "confirmed" wording recorded in the entry above is superseded.
+  - New version: commit 879c0e4, export outputs/AMENDMENT_1_879c0e4.md, SHA-256
+    4f7403895032144c8165691536c8f8b93be7f5a7ee1f58c0c983b7805987adb6.
+  - Only those two lines changed from 1d35818. The 1d35818 export was moved to outputs/superseded/.
+- **emails.txt** (saved by the PI) holds two emails, without headers or dates:
+  - J. Londo's NYUS.2 permission ("feel free to use all of it"; dated 28 Sep by the PI);
+  - A. Kovaleski's 2 Oct reply: the plan; Day 0 = field cold hardiness; attached the 2018 paper, its supplement and
+    the 2017 AJEV article; theta; the repository code no longer runs well under current R.
+  - A. Kovaleski's own permission for the VitisPhenology code (logged 2026-09-30) is not in the file.
+- **Duplicates:** the PI saved copies of the five attachments in docs/permissions/; all five match
+  data/RECEIVED_2026-10-02.sha256. At the PI's choice, the docs/permissions copies were moved out of the repository
+  (to a scratch folder, not deleted); the copies in data/raw/amurensis/ and literature/ remain. emails.txt is added
+  to the manifest.
+- **AJEV 2017 PDF:** still not saved, in the repository or the download folder, although A. Kovaleski's email says
+  it was attached.
+- **Amendment 2 decisions (PI):**
+  - pool both field accessions, one value per date;
+  - drop the 31 March 2013 bad run, citing the workbook's flag. That is PI 588634's 12 exotherms (freezer 1,
+    "NOT A GOOD RUN"); PI 588640's 7 exotherms that day (freezer 2) are kept;
+  - keep the April 2014 samples (14, 17, 30 April; 45 exotherms), with a sensitivity fit without them;
+  - widened grid with the edge rule, reporting whether the best fit lies inside the authors' original ranges;
+  - lab data as a check only, stating that the lab clones (PI 588632/588641/588635) are different accessions from
+    the field accessions (PI 588634/588640);
+  - four cold regions only.
+  - The final draft is docs/phase4/AMENDMENT_2_DRAFT.md. The draft's other sensitivity fits are kept: median,
+    original workbook means, per accession, bad run included.
+- The PI has asked A. Kovaleski about data sharing, so that question is out of the email draft. The remaining
+  questions go after his reply.
+- No fitting.
