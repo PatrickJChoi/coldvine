@@ -1,0 +1,22 @@
+check,result,detail
+DeaccAmur.csv line endings,CR only,"730 CR, 0 LF"
+DeaccAmur.csv rows,730,Table S2 gives N = 730 for V. amurensis
+species,Amurensis,
+rows per clone,PI 588632 588; PI 588641 100; PI 588635 42,
+LTE stored as positive magnitudes,True,range 3.8 to 35.2 (degC below zero)
+day-0 rows identical across temperatures within each collection,True,90 day-0 rows -> 37 field measurements; 677 rows after deduplication
+"plan Portions vs recomputed (NEWA Geneva, from 1 Aug), dated experiments",max |diff| 3.3 CP,Deacc 0 28.8 vs 29.5; Deacc 1 30.7 vs 31.7; Deacc 2 53.3 vs 55.2; Deacc 3 62.0 vs 63.9; Deacc 4 62.0 vs 63.9; Deacc 5 71.6 vs 74.0; Deacc Endo I 38.4 vs 35.9; Deacc Eco I 90.9 vs 87.6; Deacc Eco II 83.7 vs 81.9
+363.28 collection date (plan: species-label row),suspect,plan date 2016-12-25 with 9.2 CP; recomputed CP on that date 45.1; 9.2 CP first reached 2016-10-28
+Table S1 V. amurensis experiments,17,
+"every Table S1 experiment present in the data (clones pooled), lengths equal to the last sampling day",True,17 of 17 matched
+"plan Deacc 1 (2014-11-19) lists PI 588632 at 4,22 degC",not all in data,missing temperatures ['4']; data at this chill: [22]
+"plan Deacc 3 (2015-02-05) lists PI 588632 at 4,22 degC",not all in data,"missing temperatures ['4', '22']; data at this chill: none"
+field exotherms,564,PI 588634 308; PI 588640 256
+field LTE stored as degC (negative),True,range -36.59 to -3.81
+"by_date groups reproduced from exotherms (n, mean, median, original-method mean)",True,70 of 70 groups
+original-method means equal the original summary sheets,True,
+workbook validation sheet,PASS 374,
+"lab day-0 (PI 588632, 2014-11-19) minus field accessions' mean interpolated to that date",-2.6 degC,different genotypes; plausibility only
+"lab day-0 (PI 588632, 2014-12-30) minus field accessions' mean interpolated to that date",-2.0 degC,different genotypes; plausibility only
+"lab day-0 (PI 588635, 2015-02-17) minus field accessions' mean interpolated to that date",-0.2 degC,different genotypes; plausibility only
+"lab day-0 (PI 588632, 2015-03-10) minus field accessions' mean interpolated to that date",-1.2 degC,different genotypes; plausibility only
