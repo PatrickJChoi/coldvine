@@ -13,3 +13,6 @@ literature/*
 !literature/.gitkeep
 # Personal drafts (e.g. emails), not research outputs
 drafts/
+# Correspondence (personal contact details): kept locally, never committed
+docs/permissions/*
+!docs/permissions/README.md
