@@ -61,7 +61,7 @@ scripts/lt50_inventory.py, scripts/vivc_pedigrees.py   Phase 4 data inventory (d
 scripts/fetch_validation_weather.py ERA5-Land hourly temperature at the observed-LT50 sites
 scripts/validate_hardiness.py       hardiness models vs independent observed LT50 (inputs check; --run in Phase 5)
 scripts/minusinsk_covering_cues.py  dates of the local covering cues at the Minusinsk stations (docs/phase4/)
-docs/phase4/AMENDMENT_1_DRAFT.md    amendment 1 (final draft): hardiness-model details
+docs/phase4/AMENDMENT_1.md          amendment 1 (submitted for registration): hardiness-model details
 docs/permissions/                   permission letters for third-party data and code
 scripts/extract_soil_stations.py     observed soil temperatures near each region (data/processed/)
 scripts/station_eligibility.py       which stations can anchor a site (docs/phase3/)

@@ -1,16 +1,17 @@
-# Amendment 1 to the preregistration: hardiness-model details (final draft for registration)
+# Amendment 1 to the preregistration: hardiness-model details (version submitted for registration)
 
 **Registration amended:** "Winter temperature variability, false-spring risk and snow-insulated root-zone risk
-for cold-hardy grapevines across six regions, 1950–2100" (OSF, submitted 2026-09-30; registered commit `c4a12cf`,
-tag `prereg-osf`, PREREGISTRATION.md SHA-256 `7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106`;
-OSF link to be added).
+for cold-hardy grapevines across six regions, 1950–2100", OSF registration **doi:10.17605/OSF.IO/J2R4T**
+(registered 2026-09-30; project https://osf.io/k6ecj). Registered commit `c4a12cf`, tag `prereg-osf`,
+PREREGISTRATION.md SHA-256 `7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106`.
 **Purpose:** fix, before any future-scenario data are examined and before any false-spring outcome is computed on
 study-region weather, the details that the registration left to this amendment (sections 3 and 5b): model and
 parameters, season, chill, hourly inputs, budbreak, damage thresholds, post-budbreak window, and the Minusinsk
 hardiness state at uncovering. It also fixes the validation plan and states how *V. amurensis* and NYUS.2.3 enter.
-**Status:** every choice below was made by the author on 2026-09-30. No false-spring outcome or midwinter kill has
-been computed on study-region weather (firewall intact), and no hardiness model has been run on independent
-validation data. **One registered rule changes:** spring frosts for the hybrid group (section 5).
+**Status:** every choice below was made by the author on 2026-09-30, with the updates of 2026-10-02 in sections 2
+and 7. No false-spring outcome or midwinter kill has been computed on study-region weather (firewall intact), and no
+hardiness model has been run on independent validation data. **One registered rule changes:** spring frosts for the
+hybrid group (section 5).
 
 ---
 
@@ -50,10 +51,11 @@ Our value (published value; Kovaleski et al. 2023, Table 2 and Fig. 4). Bias = m
   restrict it to one phase. The NYUS.1 authors' Figures.Rmd uses this form, and it reproduces their published
   WAUS.2 metrics (section 1). Two of their per-cultivar files (Concord, Riesling) instead fix the exponents at 1
   (endodormancy) and 7 (ecodormancy).
+  - **The authors confirmed the registered form** (A. Kovaleski, personal communication to the author,
+    2026-10-02): the fixed exponents in the Concord and Riesling files were a mistake.
   - **Sensitivity (pre-registered):** every WAUS.2 run (the hybrid group and the WAUS.2 runs for Concord and
-    Sunbelt) is repeated with θ fixed at 1 in endodormancy and 7 in ecodormancy, as in those files.
-  - The authors have been asked which form they intended. Their answer will be reported, not acted on: the
-    registered form stays as above.
+    Sunbelt) is repeated with θ fixed at 1 in endodormancy and 7 in ecodormancy, as in those files. These fixed-θ
+    runs remain the registered sensitivity analysis.
 
 ## 3. Season, chill and inputs
 
@@ -138,24 +140,24 @@ condition-based secondary).
 - **Clarification of the condition-based uncovering date (registered wording unchanged):** the rule is applied on
   each day from 1 March to the 3 days ending that day, so a qualifying run may begin in late February.
 
-## 7. *V. amurensis*: exploratory secondary group, only if raw data are obtained
+## 7. *V. amurensis*: exploratory secondary group
 
-- The available data cannot parameterize *V. amurensis* in NYUS.1 or WAUS.2 as published:
+- **Status: received 2026-10-02; inventoried only; the fitting protocol will be registered in Amendment 2 before
+  any fit.**
+  - From A. Kovaleski: the lab deacclimation data of Kovaleski et al. 2018 and the AoB PLANTS supplement.
+  - From J. Londo: the field LTE data of Londo & Kovaleski 2017.
+  - Requested by the author on 2026-10-01.
+- Why raw data were needed: the published papers alone cannot parameterize *V. amurensis* in NYUS.1 or WAUS.2.
   - Kovaleski et al. 2018 gives lab deacclimation rates for three clones. These could constrain NYUS.1's
-    deacclimation terms (k_deacc, a, and possibly b). But the paper reports chill in a different metric, the fitted
-    parameters sit in supplementary tables not yet obtained, and the raw rates are not public.
-  - Acclimation and maximum hardiness need the field LTE series. Londo & Kovaleski 2017 has three winters of these
-    for the same accessions, but they are not public.
-- The author asked A. Kovaleski and J. Londo on 2026-09-30 for the raw data, the AoB PLANTS supplement and the AJEV
-  article.
-- **Plan, if the data arrive:**
+    deacclimation terms (k_deacc, a, and possibly b), but the paper reports chill in a different metric.
+  - Acclimation and maximum hardiness need the field LTE series of Londo & Kovaleski 2017 (three winters), which
+    is not public.
+- **Plan, to be fixed in Amendment 2:**
   1. Fit NYUS.1 for *V. amurensis* with the NYUS.1 authors' grid-search protocol (RMSE on the field series), with
      the lab rates as a check on the deacclimation terms.
   2. Validate by leaving one winter out.
   3. Report as an **exploratory** secondary group, outside the confirmatory hypotheses. With three clones, three
      winters and one site, it cannot carry confirmatory weight.
-- The fitting protocol will be registered in a further amendment before any fit is run. If the data do not arrive,
-  the group is dropped.
 - Fleurtai and Soreli, the only cultivars with Amur ancestry in the table, have too few rows (19 each) and too
   distant an ancestry to stand in for *V. amurensis*.
 

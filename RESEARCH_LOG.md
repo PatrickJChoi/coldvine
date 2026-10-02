@@ -613,3 +613,18 @@ Decisions and what was implemented:
 - `scripts/validate_hardiness.py`: runs are (model, variant) pairs; only NYUS.1 is flagged; the hybrid refit shows
   its in-sample RMSE for context, without a flag. Smoke-tested on synthetic weather and synthetic observations
   only; the inputs-only check gives the same docs/phase4/validation_inputs.csv. Not run on real data.
+
+## 2026-10-02: original registration approved; Amendment 1 finalized
+
+- **OSF registration approved:** doi:10.17605/OSF.IO/J2R4T. The DOI resolves to https://osf.io/j2r4t/; DataCite
+  title matches; the OSF API shows it public, not embargoed, registered 2026-09-30 23:47 UTC, made from the project
+  https://osf.io/k6ecj.
+- **PI decisions:** the theta sensitivity applies to all WAUS.2 runs (hybrids, Concord, Sunbelt), as drafted.
+  A. Kovaleski replied on 2026-10-02 that the fixed exponents in the Concord and Riesling files were a mistake;
+  section 2 records that the authors confirmed the registered form, and the fixed-theta runs stay as the registered
+  sensitivity analysis. (That reply is as reported by the PI; docs/permissions/ holds only the J. Londo thread of
+  2026-10-01/02 so far.) Section 7: V. amurensis data "received 2026-10-02; inventoried only; the fitting protocol
+  will be registered in Amendment 2 before any fit". The file is renamed to docs/phase4/AMENDMENT_1.md and titled
+  "(version submitted for registration)".
+- Section 7's date of the data request is now 2026-10-01, the date of the request email in the saved thread (the
+  draft had 2026-09-30).
