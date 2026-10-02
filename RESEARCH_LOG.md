@@ -628,3 +628,58 @@ Decisions and what was implemented:
   "(version submitted for registration)".
 - Section 7's date of the data request is now 2026-10-01, the date of the request email in the saved thread (the
   draft had 2026-09-30).
+- **Export for OSF:** commit 1d35818 (pushed); `outputs/AMENDMENT_1_1d35818.md` written with `git show` (18,811 bytes,
+  LF, UTF-8), SHA-256 433910d8034e6558cf5be1e31a318e77aacf025fb5e0eae5d834e284178c21d4. The file is identical to the
+  committed blob.
+
+## 2026-10-02 (Part B): V. amurensis data received; inventory; Amendment 2 drafted (no fitting)
+
+### Files
+- The received files were in the PI's download folder, not in the repository. They were copied byte for byte to the
+  paths the PI named, and the checksums match the originals. `Experimental Plan_Patrick.xlsx` keeps its name as
+  received (with a space). Provenance: data/RECEIVED_2026-10-02.md; checksums: data/RECEIVED_2026-10-02.sha256.
+- **The AJEV 2017 article is not in literature/, nor anywhere else searched.** docs/permissions/ holds one PDF, the
+  J. Londo thread of 2026-10-01/02. A. Kovaleski's reply is not among the saved files.
+- **Committable?** literature/* and data/raw/* were already ignored. docs/permissions/ was not: the email PDF, which
+  holds personal contact details, would have been picked up by `git add -A`. Added `docs/permissions/*` (README
+  excepted) to .gitignore. Now every received file is ignored, and only a deliberate `git add -f` could commit one.
+- openpyxl 3.1.5 (+ et-xmlfile 2.0.0) installed and pinned to read the spreadsheets.
+
+### Inventory (scripts/amurensis_inventory.py; docs/phase4/amurensis_*.csv; counts and checks only)
+- **Lab (DeaccAmur.csv):** the PI's notes are all confirmed.
+  - CR-only line endings; 730 rows; clones PI 588632 588, PI 588641 100, PI 588635 42.
+  - LTE positive magnitudes, 3.8-35.2.
+  - Day-0 rows are identical across the temperature treatments of every collection (paper, Methods: "the same data
+    for Day 0"); 90 day-0 rows are 37 field measurements, 677 rows after deduplication.
+  - 8 collections (clone x chill), 21 clone x chill x temperature cells. All 17 Table S1 experiments are present
+    (clones pooled at 860 units), with lengths equal to the last sampling day.
+- **Plan:** 9 experiments 2014-11-14 to 2017-02-28, plus the species-label row (2016-12-25, 363.28 units,
+  9.2 portions).
+  - Chill portions recomputed from NEWA Geneva (NYUS.1 repository weather, from 1 Aug) agree within 3.3 portions.
+  - The 363.28 row's 9.2 portions are reached on 2016-10-28 (45.1 portions on 2016-12-25), so its date is very likely
+    wrong.
+  - The 13 °C treatment at 1,034.68 units: the plan lists "4,22,4/22"; the paper's chamber list (2, 4, 7, 8, 10, 11,
+    22, 30 °C) has no 13 °C; Table S1 uses it in no estimate (the Cabernet Sauvignon 13 °C experiment likewise).
+  - Plan entries missing from the data: PI 588632 at 4 °C in Deacc 1, and Deacc 3 (2015-02-05, both temperatures).
+  - Table S2 V. amurensis parameters recorded in PARAM_SOURCES (published, unverified). N = 730 is the count before
+    outlier removal (81% kept; the paper removed 19.5% with studentized residual >= 2.5).
+- **Field (J. Londo):**
+  - Two accessions, PI 588634 and PI 588640, not the lab clones.
+  - Winters 2012-13, 2013-14, 2014-15 (10, 14, 11 dates; both accessions every date); 564 exotherms, 3-12 per
+    accession and date, LTE -36.6 to -3.8 °C.
+  - The compilation was built 2026-10-01 with AI help (J. Londo's email). Recomputing from the 564 exotherms
+    reproduces all 70 by-date summaries exactly; the original-method means equal the original summary sheets; its
+    374 validation checks pass. 16 source flags (bad run 2013-03-31, "pre freeze" April 2014, range errors in
+    original means, date ambiguities).
+- **Task b, check against AJEV 2017:** not possible without the article. The abstract has no values to check.
+- **Plausibility across data sets** (different genotypes; same species, site, winter 2014-15): lab day-0 minus the
+  field accessions' mean on the same date, -2.6, -2.0, -0.2, -1.2 °C.
+
+### Drafted
+- docs/phase4/AMENDMENT_2_DRAFT.md: cleaning rules, NYUS.1 grid search (the authors' grid with k_deacc widened to
+  1.3-3.0 and a one-step edge rule; 10,160,640 combinations), leave-one-winter-out validation, Concord benchmark, lab
+  check, use in the study (events as registered; no budbreak date), six [decide] items.
+- Questions for A. Kovaleski (8) and J. Londo (3): drafts/email_kovaleski_amurensis_questions.md (git-ignored, for
+  the PI to send).
+- New `coldvine.amurensis` (readers and cleaning rules), 5 tests on synthetic data. Tests: 99 passed, 2 skipped.
+- **Firewall:** no model run on these data; no false-spring outcome computed.
