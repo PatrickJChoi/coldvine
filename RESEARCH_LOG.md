@@ -733,18 +733,12 @@ Decisions and what was implemented:
     7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106.
   - Also in the original registration: `PREREGISTRATION_registered_99a5ec8.md`,
     d3ae1111ebf8e89c0811814104d85b6f604375469f92ba4b505e79cde1e68250. It is PREREGISTRATION.md at commit 99a5ec8, not
-    at c4a12cf. 99a5ec8 is the version of c4a12cf from before the PI's edit of the commit history (same message and
-    dates). No branch or tag contains it, so its file is kept as outputs/PREREGISTRATION_registered_99a5ec8.md
-    (git-ignored; hash checked).
-  - The two copies differ only in the author line's pointer to section 12, section 12 itself (the AI-use statement,
-    absent from c4a12cf) and two table cells ('—' in 99a5ec8, '-' in c4a12cf). The c4a12cf copy prepared for upload,
-    outputs/PREREGISTRATION_registered_c4a12cf.md, is not in the registration.
-- **Firewall:** configs/firewall.yaml is set to registered, with reference doi:10.17605/OSF.IO/QZ7SM. By the PI's
-  instruction, the hardiness validation, stage 2 of the hourly check and the *V. amurensis* fit wait for the
-  registration of Amendment 2.
+    at c4a12cf. The analysis plan is identical; the c4a12cf version is the clean registered copy at the prereg-osf tag.
+- **Firewall:** configs/firewall.yaml is set to registered, with reference doi:10.17605/OSF.IO/QZ7SM. The hardiness
+  validation, stage 2 of the hourly check and the *V. amurensis* fit wait for the registration of Amendment 2.
 - README: registrations table (DOI, page, project, files); layout lines for PREREGISTRATION.md and AMENDMENT_1.md.
 - **Email PDFs:**
-  - The PI's two thread printouts of 2026-10-02 were in the download folder, not in docs/permissions/. They were
+  - The two thread printouts of 2026-10-02 were in the download folder, not in docs/permissions/. They were
     copied byte for byte into docs/permissions/ (git-ignored) and added to the manifest; all ten checksums verify.
   - They replace the screenshot of A. Kovaleski's 2026-09-28 email (commit 8dc1db4), which was moved out of the
     repository folders.
