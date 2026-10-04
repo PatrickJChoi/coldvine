@@ -5,7 +5,8 @@
 Inputs (git-ignored, not committed): data/raw/amurensis/kovaleski_2026-10-02/ (DeaccAmur.csv, Experimental
 Plan_Patrick.xlsx), data/raw/amurensis/londo_2026-10-02/amurensis_LTE_2012-2015.xlsx, the AoB PLANTS supplement in
 literature/, and NEWA Geneva hourly weather from the NYUS.1 repository (chill portions recomputed with
-coldvine.chill, accumulated from 1 August). Outputs hold counts, dates, units, ranges and check results, no per-date or per-bud LTE values:
+coldvine.chill, accumulated from 1 August). Outputs hold counts, dates, units, ranges and check results, no per-bud
+LTE values and per-date values only where they are compared with values stated in Londo & Kovaleski 2017:
   docs/phase4/amurensis_lab_inventory.csv    per clone x chill x temperature
   docs/phase4/amurensis_field_inventory.csv  per winter x accession x sampling date
   docs/phase4/amurensis_checks.csv           every check and its result
@@ -21,7 +22,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from coldvine.amurensis import field_means, read_deacc, read_field, read_plan, split_day0
+from coldvine.amurensis import (PUBLISHED_PERIODS, field_means, in_published_period, read_deacc, read_field, read_plan,
+                                species_means, split_day0)
 from coldvine.chill import dynamic_model
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +33,12 @@ SUPPL = ROOT / "literature/ply066_suppl_supplementary_information.docx"
 NEWA = ROOT / "data/raw/external/NYUS.1_CHmodel/DataWeather.csv"
 OUT = ROOT / "docs" / "phase4"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+# Londo & Kovaleski 2017 (literature/203.full.pdf): greatest hardiness of V. amurensis per winter (p. 208) and the
+# all-species range at the start of each winter (pp. 207-208); sampling periods (p. 205) in coldvine.amurensis
+AJEV_MAX = {"2012-13": (-26.5, "early January"), "2013-14": (-31.0, "early January"), "2014-15": (-32.6, "20 Feb 2015")}
+AJEV_START = {"2012-13": (-20.4, -17.3), "2013-14": (-24.6, -19.2), "2014-15": (-21.4, -15.0)}
+BAD_RUN = [("PI 588634", "2013-03-31")]                          # block header "freezer 1  NOT A GOOD RUN"
+APRIL_2014 = ["2014-04-14", "2014-04-17", "2014-04-30"]          # possible spring-freeze sampling ("pre freeze")
 VALUE = re.compile(r"(?<![\d/])-\d+(?:\.\d+)?(?:\s*°C)?")          # negative temperatures quoted in the source flags
 
 
@@ -154,6 +162,54 @@ def main():
         return " | ".join(VALUE.sub("[value]", t) for t in m.issue)       # no data values in committed files
     fi["source_flags"] = [issues(s_, p, t) for s_, p, t in zip(fi.season, fi.PI, fi.sampling_date)]
     fi.to_csv(OUT / "amurensis_field_inventory.csv", index=False)
+
+    # ---- against Londo & Kovaleski 2017 (AJEV 68:203-212; literature/203.full.pdf): values stated in the text
+    species = species_means(e).set_index(["season", "sampling_date"]).LTE_C        # mean of the two accession means
+    add("species means (mean of the accession means) equal the by_date sheet's original means averaged",
+        str(bool(np.allclose(species, b.groupby(["season", "sampling_date"]).mean_LTE_as_original.mean().reindex(species.index)))))
+    pooled = field_means(e).set_index(["season", "sampling_date"]).LTE_C              # all exotherms pooled
+    for season, (pub, when) in AJEV_MAX.items():
+        g, q = species.loc[season], pooled.loc[season]
+        add(f"AJEV 2017 p. 208: greatest V. amurensis hardiness {season}, {pub} degC ({when})",
+            f"{g.min() - pub:+.2f} degC", f"compiled {g.min():.2f} on {g.idxmin().date()} (mean of accession means); "
+            f"all exotherms pooled {q.min():.2f}")
+    g = species.loc["2012-13"]
+    loss = g[pd.Timestamp("2013-01-17")] - g[pd.Timestamp("2013-01-01")]
+    add("AJEV 2017 p. 208: mid-January 2013 loss of hardiness of V. amurensis, 5.4 degC", f"{loss - 5.4:+.2f} degC",
+        f"compiled {loss:.2f} (1 to 17 Jan 2013)")
+    for season, (lo, hi) in AJEV_START.items():
+        first = species.loc[season].iloc[0]
+        add(f"AJEV 2017 pp. 207-208: first value of {season} within the all-species start range {lo} to {hi} degC",
+            str(bool(lo <= first <= hi)), f"compiled {first:.2f}")
+    for season, (a, z) in PUBLISHED_PERIODS.items():
+        dates = species.loc[season].index
+        ends = [("start", dates.min(), a), ("end", dates.max(), z)]
+        add(f"AJEV 2017 p. 205: sampling period {season}, {a} to {z}",
+            "; ".join(f"{k} {'matches' if v == pd.Timestamp(x) else 'differs'}" for k, v, x in ends),
+            f"compiled {dates.min().date()} to {dates.max().date()}")
+    add("AJEV 2017 Table 1: V. amurensis accessions 588634 and 588640", str(sorted(e.PI.unique()) == ["PI 588634", "PI 588640"]))
+
+    # ---- Amendment 2 fitting data (counts only): the published version (primary) and the sensitivity versions
+    sm = species_means(e)
+    out = sm[~in_published_period(sm)]
+    add("dates outside the published sampling periods (AJEV 2017 p. 205)", "; ".join(str(t.date()) for t in out.sampling_date),
+        f"{int(out.n.sum())} exotherms")
+    left = e[~e.in_original_mean.astype(bool)]
+    add("exotherms outside the original AVERAGE ranges (not in the published means)", str(len(left)),
+        "; ".join(f"{p} {t.date()} ({len(g)})" for (p, t), g in left.groupby(["PI", "sampling_date"])))
+    published = lambda x: x[in_published_period(x)].reset_index(drop=True)
+    no_april = lambda x: x[~x.sampling_date.isin(pd.to_datetime(APRIL_2014))]
+    versions = {"primary (mean of the two accession means, original ranges, published periods)": published(sm),
+                "sensitivity: without the April 2014 samples (14, 17 and 30 April)": no_april(published(sm)),
+                "sensitivity: with 2014-04-30": sm,
+                "sensitivity: all exotherms pooled": published(field_means(e)),
+                "sensitivity: accession medians": published(species_means(e, how="median")),
+                "sensitivity: one value per accession and date": published(field_means(e, how="original", by_accession=True)),
+                "sensitivity: without PI 588634's 2013-03-31 run": published(species_means(e, exclude=BAD_RUN))}
+    for name, x in versions.items():
+        per = x.groupby("season").sampling_date.nunique()
+        add(f"Amendment 2 fitting data, {name}", f"{len(x)} values",
+            f"{x.sampling_date.nunique()} dates ({', '.join(f'{s} {n}' for s, n in per.items())}); {int(x.n.sum())} exotherms")
 
     # ---- plausibility across data sets (different accessions; same species, site and winter): differences only
     pooled_f = field_means(e, how="original").set_index("sampling_date").LTE_C

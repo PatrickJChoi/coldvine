@@ -16,6 +16,27 @@ field LTE stored as degC (negative),True,range -36.59 to -3.81
 "by_date groups reproduced from exotherms (n, mean, median, original-method mean)",True,70 of 70 groups
 original-method means equal the original summary sheets,True,
 workbook validation sheet,PASS 374,
+species means (mean of the accession means) equal the by_date sheet's original means averaged,True,
+"AJEV 2017 p. 208: greatest V. amurensis hardiness 2012-13, -26.5 degC (early January)",+0.01 degC,compiled -26.49 on 2013-01-01 (mean of accession means); all exotherms pooled -26.52
+"AJEV 2017 p. 208: greatest V. amurensis hardiness 2013-14, -31.0 degC (early January)",-0.03 degC,compiled -31.03 on 2014-01-05 (mean of accession means); all exotherms pooled -31.04
+"AJEV 2017 p. 208: greatest V. amurensis hardiness 2014-15, -32.6 degC (20 Feb 2015)",+0.05 degC,compiled -32.55 on 2015-02-20 (mean of accession means); all exotherms pooled -32.50
+"AJEV 2017 p. 208: mid-January 2013 loss of hardiness of V. amurensis, 5.4 degC",+0.03 degC,compiled 5.43 (1 to 17 Jan 2013)
+AJEV 2017 pp. 207-208: first value of 2012-13 within the all-species start range -20.4 to -17.3 degC,True,compiled -18.23
+AJEV 2017 pp. 207-208: first value of 2013-14 within the all-species start range -24.6 to -19.2 degC,True,compiled -21.49
+AJEV 2017 pp. 207-208: first value of 2014-15 within the all-species start range -21.4 to -15.0 degC,True,compiled -15.26
+"AJEV 2017 p. 205: sampling period 2012-13, 2012-11-06 to 2013-03-31",start differs; end matches,compiled 2012-11-10 to 2013-03-31
+"AJEV 2017 p. 205: sampling period 2013-14, 2013-11-14 to 2014-04-17",start matches; end differs,compiled 2013-11-14 to 2014-04-30
+"AJEV 2017 p. 205: sampling period 2014-15, 2014-11-14 to 2015-04-01",start matches; end matches,compiled 2014-11-14 to 2015-04-01
+AJEV 2017 Table 1: V. amurensis accessions 588634 and 588640,True,
+dates outside the published sampling periods (AJEV 2017 p. 205),2014-04-30,9 exotherms
+exotherms outside the original AVERAGE ranges (not in the published means),6,PI 588634 2014-02-19 (1); PI 588634 2014-03-18 (1); PI 588634 2014-04-02 (2); PI 588634 2015-02-07 (1); PI 588640 2014-02-04 (1)
+"Amendment 2 fitting data, primary (mean of the two accession means, original ranges, published periods)",34 values,"34 dates (2012-13 10, 2013-14 13, 2014-15 11); 549 exotherms"
+"Amendment 2 fitting data, sensitivity: without the April 2014 samples (14, 17 and 30 April)",32 values,"32 dates (2012-13 10, 2013-14 11, 2014-15 11); 513 exotherms"
+"Amendment 2 fitting data, sensitivity: with 2014-04-30",35 values,"35 dates (2012-13 10, 2013-14 14, 2014-15 11); 558 exotherms"
+"Amendment 2 fitting data, sensitivity: all exotherms pooled",34 values,"34 dates (2012-13 10, 2013-14 13, 2014-15 11); 555 exotherms"
+"Amendment 2 fitting data, sensitivity: accession medians",34 values,"34 dates (2012-13 10, 2013-14 13, 2014-15 11); 555 exotherms"
+"Amendment 2 fitting data, sensitivity: one value per accession and date",68 values,"34 dates (2012-13 10, 2013-14 13, 2014-15 11); 549 exotherms"
+"Amendment 2 fitting data, sensitivity: without PI 588634's 2013-03-31 run",34 values,"34 dates (2012-13 10, 2013-14 13, 2014-15 11); 537 exotherms"
 "lab day-0 (PI 588632, 2014-11-19) minus field accessions' mean interpolated to that date",-2.6 degC,different genotypes; plausibility only
 "lab day-0 (PI 588632, 2014-12-30) minus field accessions' mean interpolated to that date",-2.0 degC,different genotypes; plausibility only
 "lab day-0 (PI 588635, 2015-02-17) minus field accessions' mean interpolated to that date",-0.2 degC,different genotypes; plausibility only

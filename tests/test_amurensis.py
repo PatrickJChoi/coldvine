@@ -1,7 +1,8 @@
 import openpyxl
 import pandas as pd
 import pytest
-from coldvine.amurensis import field_means, read_deacc, read_field, read_plan, split_day0
+from coldvine.amurensis import (field_means, in_published_period, read_deacc, read_field, read_plan, species_means,
+                                split_day0)
 
 ROWS = ["Chill,Species,Cultivar,Temperature,Day,LTE",
         "860.77,Amurensis,1,4,0,24.0", "860.77,Amurensis,1,4,0,25.0", "860.77,Amurensis,1,4,3,23.0",
@@ -51,6 +52,28 @@ def test_field_means_pooled_by_accession_original_and_exclusions():
     assert field_means(e, how="original").LTE_C.item() == -20.0
     assert field_means(e, by_accession=True).LTE_C.tolist() == [-21.0, -24.0]
     assert field_means(e, exclude=[("PI 2", "2012-11-10")]).LTE_C.item() == -21.0
+
+
+def test_species_means_average_the_accession_means():
+    e = pd.DataFrame({"season": "2013-14", "PI": ["PI 1", "PI 1", "PI 1", "PI 2", "PI 2", "PI 1"],
+                      "sampling_date": pd.to_datetime(["2014-04-17"] * 5 + ["2014-04-30"]),
+                      "LTE_C": [-20.0, -22.0, -24.0, -10.0, -30.0, -5.0],
+                      "in_original_mean": [True, True, True, True, False, True]})
+    s = species_means(e)                                  # original: PI 1 -22, PI 2 -10 (pooled would be -19)
+    assert s.LTE_C.tolist() == [-16.0, -5.0] and s.n_accessions.tolist() == [2, 1] and s.n.tolist() == [4, 1]
+    assert species_means(e, how="mean").LTE_C.iloc[0] == -21.0
+    one = species_means(e, exclude=[("PI 2", "2014-04-17")])
+    assert one.LTE_C.iloc[0] == -22.0 and one.n_accessions.iloc[0] == 1
+
+
+def test_in_published_period_includes_both_ends():
+    x = pd.DataFrame({"season": "2012-13",
+                      "sampling_date": pd.to_datetime(["2012-11-05", "2012-11-06", "2013-03-31", "2013-04-01"])})
+    assert in_published_period(x).tolist() == [False, True, True, False]
+    late = pd.DataFrame({"season": ["2013-14"], "sampling_date": pd.to_datetime(["2014-04-30"])})
+    assert not in_published_period(late).item()
+    with pytest.raises(KeyError):
+        in_published_period(pd.DataFrame({"season": ["2015-16"], "sampling_date": pd.to_datetime(["2015-12-01"])}))
 
 
 def test_read_field_converts_dates_and_pi(tmp_path):

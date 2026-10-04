@@ -16,6 +16,10 @@ import numpy as np
 import openpyxl
 import pandas as pd
 
+# Londo & Kovaleski 2017, p. 205: first and last sampling dates of each winter (all genotypes)
+PUBLISHED_PERIODS = {"2012-13": ("2012-11-06", "2013-03-31"), "2013-14": ("2013-11-14", "2014-04-17"),
+                     "2014-15": ("2014-11-14", "2015-04-01")}
+
 
 def read_deacc(path) -> pd.DataFrame:
     """Lab data with `clone` ('PI 588632') and `LTE_C` (negative degC) added."""
@@ -80,3 +84,19 @@ def field_means(e: pd.DataFrame, how: str = "mean", by_accession: bool = False,
     keys = ["season", "PI", "sampling_date"] if by_accession else ["season", "sampling_date"]
     g = x.groupby(keys).LTE_C
     return pd.DataFrame({"LTE_C": getattr(g, how)(), "n": g.size()}).reset_index()
+
+
+def species_means(e: pd.DataFrame, how: str = "original", exclude: list[tuple[str, str]] = ()) -> pd.DataFrame:
+    """LTE per sampling date as the mean of the accession values (`field_means` by accession), as in Londo &
+    Kovaleski 2017. `n_accessions` counts the accessions averaged; `n` sums their exotherms."""
+    a = field_means(e, how=how, by_accession=True, exclude=exclude)
+    g = a.groupby(["season", "sampling_date"])
+    return pd.DataFrame({"LTE_C": g.LTE_C.mean(), "n_accessions": g.size(), "n": g.n.sum()}).reset_index()
+
+
+def in_published_period(x: pd.DataFrame, periods: dict = PUBLISHED_PERIODS) -> pd.Series:
+    """True where `sampling_date` lies inside its season's published sampling period, both ends included. Raises
+    KeyError for a season without a period."""
+    lo = pd.to_datetime(x.season.map(lambda s: periods[s][0]))
+    hi = pd.to_datetime(x.season.map(lambda s: periods[s][1]))
+    return (x.sampling_date >= lo) & (x.sampling_date <= hi)
