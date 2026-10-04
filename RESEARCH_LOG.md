@@ -717,3 +717,45 @@ Decisions and what was implemented:
 - The PI has asked A. Kovaleski about data sharing, so that question is out of the email draft. The remaining
   questions go after his reply.
 - No fitting.
+
+## 2026-10-03: Amendment 1 registered; OSF files checked; email PDFs; checks against AJEV 2017
+
+- **Amendment 1 registered:** doi:10.17605/OSF.IO/QZ7SM. The DOI resolves to https://osf.io/qz7sm/, the registration
+  page (OSF API: public, not embargoed, registered 2026-10-03 20:57 UTC, title "Amendment 1 to: …"). The other link
+  the PI sent, https://osf.io/f52k7, is the project the registration was made from (private; the API returns 401),
+  as https://osf.io/k6ecj is for the original registration.
+- **Registered files, checked through the OSF API (SHA-256):**
+  - Amendment 1: `AMENDMENT_1_879c0e4.md`, 4f7403895032144c8165691536c8f8b93be7f5a7ee1f58c0c983b7805987adb6, the
+    export of commit 879c0e4.
+  - Original registration: `coldvine_repo_c4a12cf.zip`,
+    167f8c9fff7e77701638a0a93b0e51d6d29bba8ed0bb7b9d9a0a134ce511dcc2, identical to outputs/coldvine_repo_c4a12cf.zip.
+    It holds commit c4a12cf (tag prereg-osf), with PREREGISTRATION.md
+    7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106.
+  - Also in the original registration: `PREREGISTRATION_registered_99a5ec8.md`,
+    d3ae1111ebf8e89c0811814104d85b6f604375469f92ba4b505e79cde1e68250. It is PREREGISTRATION.md at commit 99a5ec8, not
+    at c4a12cf. 99a5ec8 is the version of c4a12cf from before the PI's edit of the commit history (same message and
+    dates). No branch or tag contains it, so its file is kept as outputs/PREREGISTRATION_registered_99a5ec8.md
+    (git-ignored; hash checked).
+  - The two copies differ only in the author line's pointer to section 12, section 12 itself (the AI-use statement,
+    absent from c4a12cf) and two table cells ('—' in 99a5ec8, '-' in c4a12cf). The c4a12cf copy prepared for upload,
+    outputs/PREREGISTRATION_registered_c4a12cf.md, is not in the registration.
+- **Firewall:** configs/firewall.yaml is set to registered, with reference doi:10.17605/OSF.IO/QZ7SM. By the PI's
+  instruction, the hardiness validation, stage 2 of the hourly check and the *V. amurensis* fit wait for the
+  registration of Amendment 2.
+- README: registrations table (DOI, page, project, files); layout lines for PREREGISTRATION.md and AMENDMENT_1.md.
+- **Email PDFs:**
+  - The PI's two thread printouts of 2026-10-02 were in the download folder, not in docs/permissions/. They were
+    copied byte for byte into docs/permissions/ (git-ignored) and added to the manifest; all ten checksums verify.
+  - They replace the screenshot of A. Kovaleski's 2026-09-28 email (commit 8dc1db4), which was moved out of the
+    repository folders.
+  - The thread dates J. Londo's NYUS.2 permission 2026-09-29, not 28 Sep as recorded in the entry above.
+- **AJEV 2017 article** (literature/203.full.pdf, saved by the PI 2026-10-02 20:49; commit 0082969). Checks against
+  values in its text (scripts/amurensis_inventory.py; docs/phase4/amurensis_checks.csv):
+  - greatest hardiness of *V. amurensis* per winter, as the mean of the two accession means: −26.49, −31.03 and
+    −32.55 °C against −26.5, −31.0 and −32.6 °C (all exotherms pooled: −26.52, −31.04, −32.50);
+  - loss of hardiness in mid-January 2013: 5.43 against 5.4 °C;
+  - the first value of each winter lies in the paper's all-species range; the accessions match Table 1;
+  - sampling periods (p. 205): the compiled 2012-13 dates start on 10 Nov 2012 (freezer runs 8 and 9 Nov), the
+    published period on 6 Nov; the compiled 2013-14 dates end on 30 April 2014, the published period on 17 April. The
+    other ends match.
+- Not run: validation, stage 2, any fit.
