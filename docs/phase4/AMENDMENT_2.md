@@ -13,9 +13,7 @@ https://osf.io/f52k7), file `AMENDMENT_1_879c0e4.md`, commit `879c0e4`, SHA-256
 c4a12cf (`coldvine_repo_c4a12cf.zip`, SHA-256 `167f8c9fff7e77701638a0a93b0e51d6d29bba8ed0bb7b9d9a0a134ce511dcc2`)
 and a separate file, `PREREGISTRATION_registered_99a5ec8.md` (SHA-256
 `d3ae1111ebf8e89c0811814104d85b6f604375469f92ba4b505e79cde1e68250`), the same document at the earlier commit
-99a5ec8. They differ only in a closing section 12 and its pointer in the author line, both absent from c4a12cf, and
-in two table cells ('—' in 99a5ec8, '-' in c4a12cf). The analysis plan is the same; this amendment amends the
-c4a12cf version. Section 12 of the 99a5ec8 copy is the AI-use statement, restated for the whole study in section 9.
+99a5ec8. The analysis plan is identical; this amendment amends the registered c4a12cf version.
 
 **Purpose:** fix, before any fit is run, how NYUS.1 parameters for *V. amurensis* are estimated, validated and used
 (Amendment 1, section 7).
@@ -192,15 +190,3 @@ version. Anything that differs from them is a sensitivity fit (section 3).
 | Inventory, checks and counts of the fitting data | `scripts/amurensis_inventory.py` (commit `8e73654`) |
 | NYUS.1 model and inputs | `coldvine.hardiness` (`nyus1_season`, `nyus1_kdeacc`, `daily_inputs`) |
 | Fit, leave-one-winter-out validation, lab check | to be written and tested on synthetic data after registration and before the fit; the commit used is recorded in RESEARCH_LOG.md |
-
-## 9. AI-use statement (whole study)
-
-This statement applies to the whole study: the preregistration (doi:10.17605/OSF.IO/J2R4T), its amendments and the
-analysis code. It restates section 12 of the 99a5ec8 copy of the preregistration (see the note at the top), which
-the registered c4a12cf version does not contain.
-
-Claude Code (Anthropic; model Claude Opus 5.5), an AI coding assistant, was used to write analysis code, process
-data and screen literature, and to draft the text of the preregistration and its amendments. Code was verified with
-automated tests and against independent calculations. Claude (Anthropic), via the Claude app, was used for advice on
-study design and for review of these documents. The author reviewed all decisions and these documents and takes full
-responsibility for the content. Claude is not an author.

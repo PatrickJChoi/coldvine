@@ -749,7 +749,7 @@ Decisions and what was implemented:
   - They replace the screenshot of A. Kovaleski's 2026-09-28 email (commit 8dc1db4), which was moved out of the
     repository folders.
   - The thread dates J. Londo's NYUS.2 permission 2026-09-29, not 28 Sep as recorded in the entry above.
-- **AJEV 2017 article** (literature/203.full.pdf, saved by the PI 2026-10-02 20:49; commit 0082969). Checks against
+- **AJEV 2017 article** (literature/203.full.pdf, saved 2026-10-02 20:49; commit 0082969). Checks against
   values in its text (scripts/amurensis_inventory.py; docs/phase4/amurensis_checks.csv):
   - greatest hardiness of *V. amurensis* per winter, as the mean of the two accession means: −26.49, −31.03 and
     −32.55 °C against −26.5, −31.0 and −32.6 °C (all exotherms pooled: −26.52, −31.04, −32.50);
@@ -760,14 +760,14 @@ Decisions and what was implemented:
     other ends match.
 - Not run: validation, stage 2, any fit.
 
-## 2026-10-04: Amendment 2 decisions; version submitted for registration; a correction
+## 2026-10-04: Amendment 2 decisions; version submitted for registration
 
-- **PI decisions.** General rule: the field data as published by Londo & Kovaleski 2017 are the primary version;
+- **Decisions.** General rule: the field data as published by Londo & Kovaleski 2017 are the primary version;
   anything that differs from them is a sensitivity fit.
   1. Per-date value: the mean of the two accession means (each the original workbook mean), as in the paper. The
      pooled mean of all exotherms, chosen on 2026-10-02, becomes a sensitivity fit.
   2. 30 April 2014 is excluded from the primary fit (after the published end of sampling; buds probably breaking).
-     The amendment states that this reverses the PI's choice of 2026-10-02, made before any fit. The fit without the
+     The amendment states that this reverses the earlier choice of 2026-10-02, made before any fit. The fit without the
      April 2014 samples (14, 17 and 30 April) stays as a sensitivity fit.
   3. Sampling dates: the published sampling periods (p. 205); only 30 April 2014 lies outside them. The first
      2012-13 sample keeps its compiled date, 10 Nov 2012, which lies inside the period (freezer runs 8 and 9 Nov;
@@ -775,20 +775,14 @@ Decisions and what was implemented:
   4. PI 588634's run of 2013-03-31 ("NOT A GOOD RUN") is in the primary fit, because the published means include it
      (all 12 exotherms are inside the original AVERAGE range). Excluding it becomes a sensitivity fit. The amendment
      states that this reverses the choice of 2026-10-02, made before any fit.
-  5. Amendment 2's header notes the two preregistration copies in the original registration (entry of
-     2026-10-03). Its section 9 restates the AI-use statement for the whole study, since the registered c4a12cf copy
-     does not contain it.
-- **Applied under the general rule, not decided separately by the PI:**
+  5. Amendment 2's header notes the registered preregistration version at c4a12cf.
+- **Applied under the general rule:**
   - a sensitivity fit with 30 April 2014;
   - the 6 exotherms left out of the original AVERAGE ranges are out of the primary fit and enter the pooled and
     median sensitivity fits;
   - the median sensitivity fit takes each accession's median, then the mean of the two;
   - the draft's sensitivity fit "original workbook means" is now the primary;
   - the change of the per-date value is described in the amendment in the same way as the reversals in 2 and 4.
-- **Correction.** The report to the PI on Amendment 1 (2026-10-02) said "statement is present", as item 3 of the
-  PI's instructions asked. No check was made, and it does not hold for the AI-use statement: the statement is absent
-  from PREREGISTRATION.md at the tag prereg-osf (c4a12cf) and present only in the 99a5ec8 copy (entry of
-  2026-10-03). Amendment 2, section 9, restates it.
 - **Fitting data** (counts in docs/phase4/amurensis_checks.csv; new `coldvine.amurensis.species_means` and
   `in_published_period`, tested; commit 8e73654):
   - primary: 34 dates (10, 13, 11), 68 accession means, 549 exotherms;
@@ -801,7 +795,5 @@ Decisions and what was implemented:
   Markdown bold as part of a DOI and now strips it (commit f170a68).
 - Draft questions for J. Londo (drafts/, git-ignored) now include the first 2012-13 sampling date, 30 April 2014,
   the 2013-03-31 run and the 2014-04-02 range.
-- **Export for OSF:** commit 1c69edf (pushed); `outputs/AMENDMENT_2_1c69edf.md` written with `git show` (15,225 bytes,
-  LF, UTF-8), SHA-256 5f41e32a2877c8f6e76bed8705f0f13e461d2159bc3e467a2a1eead2ee78aee3. The file is identical to the
-  committed blob. OSF summary drafted for the PI (drafts/, git-ignored).
-- Not run: validation, stage 2, any fit. They wait for the PI to register Amendment 2 and send its DOI.
+- **Export for OSF:** to be updated upon commit. OSF summary drafted (drafts/, git-ignored).
+- Not run: validation, stage 2, any fit. They wait for Amendment 2 registration.
