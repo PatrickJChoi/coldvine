@@ -759,3 +759,46 @@ Decisions and what was implemented:
     published period on 6 Nov; the compiled 2013-14 dates end on 30 April 2014, the published period on 17 April. The
     other ends match.
 - Not run: validation, stage 2, any fit.
+
+## 2026-10-04: Amendment 2 decisions; version submitted for registration; a correction
+
+- **PI decisions.** General rule: the field data as published by Londo & Kovaleski 2017 are the primary version;
+  anything that differs from them is a sensitivity fit.
+  1. Per-date value: the mean of the two accession means (each the original workbook mean), as in the paper. The
+     pooled mean of all exotherms, chosen on 2026-10-02, becomes a sensitivity fit.
+  2. 30 April 2014 is excluded from the primary fit (after the published end of sampling; buds probably breaking).
+     The amendment states that this reverses the PI's choice of 2026-10-02, made before any fit. The fit without the
+     April 2014 samples (14, 17 and 30 April) stays as a sensitivity fit.
+  3. Sampling dates: the published sampling periods (p. 205); only 30 April 2014 lies outside them. The first
+     2012-13 sample keeps its compiled date, 10 Nov 2012, which lies inside the period (freezer runs 8 and 9 Nov;
+     the paper's 6 Nov is the start for all 33 genotypes). The date goes to J. Londo.
+  4. PI 588634's run of 2013-03-31 ("NOT A GOOD RUN") is in the primary fit, because the published means include it
+     (all 12 exotherms are inside the original AVERAGE range). Excluding it becomes a sensitivity fit. The amendment
+     states that this reverses the choice of 2026-10-02, made before any fit.
+  5. Amendment 2's header notes the two preregistration copies in the original registration (entry of
+     2026-10-03). Its section 9 restates the AI-use statement for the whole study, since the registered c4a12cf copy
+     does not contain it.
+- **Applied under the general rule, not decided separately by the PI:**
+  - a sensitivity fit with 30 April 2014;
+  - the 6 exotherms left out of the original AVERAGE ranges are out of the primary fit and enter the pooled and
+    median sensitivity fits;
+  - the median sensitivity fit takes each accession's median, then the mean of the two;
+  - the draft's sensitivity fit "original workbook means" is now the primary;
+  - the change of the per-date value is described in the amendment in the same way as the reversals in 2 and 4.
+- **Correction.** The report to the PI on Amendment 1 (2026-10-02) said "statement is present", as item 3 of the
+  PI's instructions asked. No check was made, and it does not hold for the AI-use statement: the statement is absent
+  from PREREGISTRATION.md at the tag prereg-osf (c4a12cf) and present only in the 99a5ec8 copy (entry of
+  2026-10-03). Amendment 2, section 9, restates it.
+- **Fitting data** (counts in docs/phase4/amurensis_checks.csv; new `coldvine.amurensis.species_means` and
+  `in_published_period`, tested; commit 8e73654):
+  - primary: 34 dates (10, 13, 11), 68 accession means, 549 exotherms;
+  - sensitivity fits: without the April 2014 samples, 32 dates; with 30 April 2014, 35 dates; all exotherms pooled,
+    34 dates (555 exotherms); accession medians, 34 dates (555); one value per accession, 68 values; without the
+    2013-03-31 run, 34 dates (537).
+- **Amendment 2:** docs/phase4/AMENDMENT_2_DRAFT.md is renamed docs/phase4/AMENDMENT_2.md and titled "(version
+  submitted for registration)", as for Amendment 1. Its header gives the registration and Amendment 1 (DOI, project,
+  file, commit, SHA-256) and the note on the registered files. All four DOIs in it resolve. The DOI checker had read
+  Markdown bold as part of a DOI and now strips it (commit f170a68).
+- Draft questions for J. Londo (drafts/, git-ignored) now include the first 2012-13 sampling date, 30 April 2014,
+  the 2013-03-31 run and the 2014-04-02 range.
+- Not run: validation, stage 2, any fit.

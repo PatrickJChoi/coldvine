@@ -70,7 +70,7 @@ scripts/fetch_validation_weather.py ERA5-Land hourly temperature at the observed
 scripts/validate_hardiness.py       hardiness models vs independent observed LT50 (inputs check; --run in Phase 5)
 scripts/minusinsk_covering_cues.py  dates of the local covering cues at the Minusinsk stations (docs/phase4/)
 docs/phase4/AMENDMENT_1.md          amendment 1 (registered, doi:10.17605/OSF.IO/QZ7SM): hardiness-model details
-docs/phase4/AMENDMENT_2_DRAFT.md    draft amendment 2: V. amurensis fitting protocol
+docs/phase4/AMENDMENT_2.md          amendment 2 (submitted for registration): V. amurensis fitting protocol
 scripts/amurensis_inventory.py      inventory and checks of the V. amurensis data (docs/phase4/)
 data/RECEIVED_2026-10-02.md, .sha256  provenance and checksums of the files received 2026-10-02
 docs/permissions/                   permission letters for third-party data and code
