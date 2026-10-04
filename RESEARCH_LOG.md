@@ -795,5 +795,7 @@ Decisions and what was implemented:
   Markdown bold as part of a DOI and now strips it (commit f170a68).
 - Draft questions for J. Londo (drafts/, git-ignored) now include the first 2012-13 sampling date, 30 April 2014,
   the 2013-03-31 run and the 2014-04-02 range.
-- **Export for OSF:** to be updated upon commit. OSF summary drafted (drafts/, git-ignored).
+- **Export for OSF:** commit 322587a; `outputs/AMENDMENT_2_322587a.md` written with `git show` (14,138 bytes,
+  LF, UTF-8), SHA-256 9578cf6491bdd5b4246868218cf859884a524f8188cccab7bcc90d16f2b9e3f5. The file is identical to the
+  committed blob. OSF summary drafted (drafts/, git-ignored).
 - Not run: validation, stage 2, any fit. They wait for Amendment 2 registration.

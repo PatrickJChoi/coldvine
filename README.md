@@ -30,7 +30,7 @@ $env:PYTHONPATH = "src"
 |---|---|---|---|---|
 | Preregistration, `PREREGISTRATION.md` | doi:10.17605/OSF.IO/J2R4T (https://osf.io/j2r4t) | 2026-09-30 | https://osf.io/k6ecj | `coldvine_repo_c4a12cf.zip` (167f8c9f…), holding commit `c4a12cf` (tag `prereg-osf`; PREREGISTRATION.md 7b6e8242…); `PREREGISTRATION_registered_99a5ec8.md` (d3ae1111…), see RESEARCH_LOG.md 2026-10-03 |
 | Amendment 1, `docs/phase4/AMENDMENT_1.md` | doi:10.17605/OSF.IO/QZ7SM (https://osf.io/qz7sm) | 2026-10-03 | https://osf.io/f52k7 | `AMENDMENT_1_879c0e4.md` (4f740389…), commit `879c0e4` |
-| Amendment 2, `docs/phase4/AMENDMENT_2.md` | submitted for registration; DOI to come | | | to upload: `AMENDMENT_2_1c69edf.md` (5f41e32a…), commit `1c69edf` |
+| Amendment 2, `docs/phase4/AMENDMENT_2.md` | submitted for registration; DOI to come | | | to upload: `AMENDMENT_2_322587a.md` (9578cf64…), commit `322587a` |
 
 ## Repo layout
 
