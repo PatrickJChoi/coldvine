@@ -25,10 +25,10 @@ DOI_RE = re.compile(r"10\.\d{4,9}/[^\s|\]>\"'`,;]+", re.I)   # may contain "(...
 
 
 def normalize_doi(doi: str) -> str:
-    """Bare lower-case DOI without URL/'doi:' prefix or trailing punctuation."""
-    d = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", doi.strip(), flags=re.I).rstrip(".:")
+    """Bare lower-case DOI without URL/'doi:' prefix, trailing punctuation or Markdown emphasis (**bold**)."""
+    d = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", doi.strip(), flags=re.I).rstrip(".:*")
     while d.endswith(")") and d.count(")") > d.count("("):      # "(doi:10.x/y)" in prose
-        d = d[:-1].rstrip(".:")
+        d = d[:-1].rstrip(".:*")
     return d.lower()
 
 

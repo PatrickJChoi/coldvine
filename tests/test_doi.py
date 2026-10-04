@@ -28,6 +28,7 @@ def test_find_dois_in_markdown():
     md = "| a | https://doi.org/10.1093/aob/mcr242 |\n(doi:10.5344/ajev.2013.13098), again 10.1093/AOB/mcr242."
     assert find_dois(md) == ["10.1093/aob/mcr242", "10.5344/ajev.2013.13098"]
     assert find_dois("see (doi:10.1016/S0022-1694(97)00125-X).") == ["10.1016/s0022-1694(97)00125-x"]
+    assert find_dois("registration **doi:10.17605/OSF.IO/J2R4T** (registered)") == ["10.17605/osf.io/j2r4t"]
     assert find_dois("(Mastrandrea et al. 2011, doi:10.1007/s10584-011-0178-6):") == ["10.1007/s10584-011-0178-6"]
 
 
