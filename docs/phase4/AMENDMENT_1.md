@@ -1,8 +1,8 @@
 # Amendment 1 to the preregistration: hardiness-model details (version submitted for registration)
 
 **Registration amended:** "Winter temperature variability, false-spring risk and snow-insulated root-zone risk
-for cold-hardy grapevines across six regions, 1950–2100", OSF registration **doi:10.17605/OSF.IO/J2R4T**
-(registered 2026-09-30; project https://osf.io/k6ecj). Registered commit `c4a12cf`, tag `prereg-osf`,
+for cold-hardy grapevines across six regions, 1950-2100", OSF registration **https://osf.io/xke4q**
+(doi:10.17605/OSF.IO/XKE4Q; registered 2026-10-04). Registered commit `c4a12cf`, tag `prereg-osf`,
 PREREGISTRATION.md SHA-256 `7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106`.
 **Purpose:** fix, before any future-scenario data are examined and before any false-spring outcome is computed on
 study-region weather, the details that the registration left to this amendment (sections 3 and 5b): model and
