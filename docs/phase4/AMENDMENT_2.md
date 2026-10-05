@@ -1,19 +1,19 @@
 # Amendment 2 to the preregistration: *V. amurensis* fitting protocol (version submitted for registration)
 
 **Registration amended:** "Winter temperature variability, false-spring risk and snow-insulated root-zone risk
-for cold-hardy grapevines across six regions, 1950–2100", OSF registration **doi:10.17605/OSF.IO/J2R4T**
-(registered 2026-09-30; project https://osf.io/k6ecj). Registered commit `c4a12cf`, tag `prereg-osf`,
+for cold-hardy grapevines across six regions, 1950-2100", OSF registration **https://osf.io/xke4q**
+(doi:10.17605/OSF.IO/XKE4Q; registered 2026-10-04). Registered commit `c4a12cf`, tag `prereg-osf`,
 PREREGISTRATION.md SHA-256 `7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106`.
 
-**As amended by:** Amendment 1, OSF registration **doi:10.17605/OSF.IO/QZ7SM** (registered 2026-10-03; project
-https://osf.io/f52k7), file `AMENDMENT_1_879c0e4.md`, commit `879c0e4`, SHA-256
-`4f7403895032144c8165691536c8f8b93be7f5a7ee1f58c0c983b7805987adb6`.
+**As amended by:** Amendment 1, OSF registration **doi:10.17605/OSF.IO/AUWF7** (registered 2026-10-05; project
+https://osf.io/gqd4r), file `AMENDMENT_1_e3736b5.md`, commit `e3736b5`, SHA-256
+`6b71b7f76031f2bd184bd706205663db9ad83f89d164a3b73965bdb4a3f5dac8`.
 
-**Note on the registered files:** the registration doi:10.17605/OSF.IO/J2R4T holds the repository at commit
+**Note on the registered files:** the base registration https://osf.io/xke4q holds the repository at commit
 c4a12cf (`coldvine_repo_c4a12cf.zip`, SHA-256 `167f8c9fff7e77701638a0a93b0e51d6d29bba8ed0bb7b9d9a0a134ce511dcc2`)
-and a separate file, `PREREGISTRATION_registered_99a5ec8.md` (SHA-256
-`d3ae1111ebf8e89c0811814104d85b6f604375469f92ba4b505e79cde1e68250`), the same document at the earlier commit
-99a5ec8. The analysis plan is identical; this amendment amends the registered c4a12cf version.
+and the standalone preregistration document `PREREGISTRATION_registered_c4a12cf.md` (SHA-256
+`7b6e82424f2cab433861ab62a06cc6221a658cfdf60850449e5dadb40c338106`), replacing the withdrawn initial
+registration record (doi:10.17605/OSF.IO/J2R4T). This amendment amends the registered c4a12cf version.
 
 **Purpose:** fix, before any fit is run, how NYUS.1 parameters for *V. amurensis* are estimated, validated and used
 (Amendment 1, section 7).
