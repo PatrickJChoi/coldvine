@@ -815,3 +815,30 @@ Decisions and what was implemented:
   this entry and the README record the correct identifier. Everything else in the headers (Amendment 1 DOI, file,
   commit and SHA-256 in Amendment 2) is correct.
 - configs/firewall.yaml: reference now doi:10.17605/OSF.IO/AUWF7; README registrations table and layout updated.
+
+### 2026-10-06 (later): comparison of the re-registered files with the originals (PI's Part A)
+
+Reason (author): upload error in the first base registration; all three were withdrawn and registered again.
+Original registration dates (UTC): J2R4T 2026-09-30 23:47; QZ7SM 2026-10-03 20:57; first Amendment 2 not found in
+the OSF API (date and DOI to be supplied by the author). New: T39A5 2026-10-04 22:46; AUWF7 2026-10-05 04:43;
+CWUZH 2026-10-05 05:20.
+
+1. **Base.** `coldvine_repo_c4a12cf.zip` is byte-identical in both (167f8c9f…dcc2). The standalone files differ:
+   J2R4T held `PREREGISTRATION_registered_99a5ec8.md` (d3ae1111…), T39A5 holds `PREREGISTRATION_registered_c4a12cf.md`
+   (7b6e8242…). Differences (git diff 99a5ec8 c4a12cf): the author line's "AI use: see section 12.", section 12
+   (AI-use statement, 8 lines) and two table cells ('—' -> '-'). **Not identifiers.** No hypothesis or method differs.
+2. **Amendment 1** (879c0e4 -> e3736b5): only lines 4–5 of the header. Identifiers changed (base DOI, date, project),
+   plus two non-identifier changes: the quoted title's en dash "1950–2100" became "1950-2100", and the base is cited as
+   https://osf.io/xke4q / doi:10.17605/OSF.IO/XKE4Q (the project; that DOI does not resolve). Body identical.
+3. **Amendment 2** (322587a, the export prepared for the first upload -> 3d9f535): header only. Identifiers changed;
+   non-identifier changes: the same en dash and xke4q citation, and the "Note on the registered files" rewritten to
+   describe the new base files and the withdrawn J2R4T record (the sentence "The analysis plan is identical" dropped).
+   Body identical. (322587a itself differs from the version finalized at 1c69edf by the removal of section 9, the
+   AI-use statement, and the description of how the two base copies differ; the author's edit of 2026-10-05.)
+4. **Before the new registration dates nothing outcome-related was computed or examined** (repository, data folders
+   and log checked): no false-spring outcome or midwinter kill on any weather (no script calls coldvine.falsespring;
+   only unit tests on synthetic data); no V. amurensis fit (no fit code exists); no validation run (no
+   docs/phase5 output; `validate_hardiness.py` run only for its inputs check); no future-scenario data (no SSP files
+   on disk; GCM data are historical runs 1981–2014 only, as disclosed in PREREGISTRATION section 0). This covers work
+   recorded in the repository; it cannot cover anything done outside it.
+- Part B not started: the differences in 1–3 are reported to the author first, as instructed.

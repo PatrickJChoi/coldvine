@@ -26,15 +26,16 @@ $env:PYTHONPATH = "src"
 
 ## Registrations (OSF)
 
-| Document | Registration: DOI (page) | Registered | Made from project | Registered files (SHA-256) |
-|---|---|---|---|---|
-| Preregistration, `PREREGISTRATION.md` | doi:10.17605/OSF.IO/T39A5 (https://osf.io/t39a5) | 2026-10-04 | https://osf.io/xke4q | `coldvine_repo_c4a12cf.zip` (167f8c9f…), holding commit `c4a12cf` (tag `prereg-osf`); `PREREGISTRATION_registered_c4a12cf.md` (7b6e8242…) |
-| Amendment 1, `docs/phase4/AMENDMENT_1.md` | doi:10.17605/OSF.IO/AUWF7 (https://osf.io/auwf7) | 2026-10-05 | https://osf.io/gqd4r | `AMENDMENT_1_e3736b5.md` (6b71b7f7…), commit `e3736b5` |
-| Amendment 2, `docs/phase4/AMENDMENT_2.md` | doi:10.17605/OSF.IO/CWUZH (https://osf.io/cwuzh) | 2026-10-05 | https://osf.io/gmnke | `AMENDMENT_2_3d9f535.md` (b7df7963…), commit `3d9f535` |
+| Document | Current registration: DOI (page) | Registered (UTC) | Made from project | Registered files (SHA-256) | Replaces (withdrawn) |
+|---|---|---|---|---|---|
+| Preregistration, `PREREGISTRATION.md` | doi:10.17605/OSF.IO/T39A5 (https://osf.io/t39a5) | 2026-10-04 22:46 | https://osf.io/xke4q | `coldvine_repo_c4a12cf.zip` (167f8c9f…), holding commit `c4a12cf` (tag `prereg-osf`); `PREREGISTRATION_registered_c4a12cf.md` (7b6e8242…) | doi:10.17605/OSF.IO/J2R4T, registered 2026-09-30 23:47 (project https://osf.io/k6ecj): the same zip plus `PREREGISTRATION_registered_99a5ec8.md` (d3ae1111…) |
+| Amendment 1, `docs/phase4/AMENDMENT_1.md` | doi:10.17605/OSF.IO/AUWF7 (https://osf.io/auwf7) | 2026-10-05 04:43 | https://osf.io/gqd4r | `AMENDMENT_1_e3736b5.md` (6b71b7f7…), commit `e3736b5` | doi:10.17605/OSF.IO/QZ7SM, registered 2026-10-03 20:57 (project https://osf.io/f52k7): `AMENDMENT_1_879c0e4.md` (4f740389…) |
+| Amendment 2, `docs/phase4/AMENDMENT_2.md` | doi:10.17605/OSF.IO/CWUZH (https://osf.io/cwuzh) | 2026-10-05 05:20 | https://osf.io/gmnke | `AMENDMENT_2_3d9f535.md` (b7df7963…), commit `3d9f535` | the first Amendment 2 (DOI and date not yet recorded; not listed by the OSF API) |
 
-Withdrawn and superseded by the rows above: doi:10.17605/OSF.IO/J2R4T (preregistration, 2026-09-30) and
-doi:10.17605/OSF.IO/QZ7SM (Amendment 1, 2026-10-03). Both registered amendments cite the base as https://osf.io/xke4q
-(doi:10.17605/OSF.IO/XKE4Q): that is the project; the registration is doi:10.17605/OSF.IO/T39A5 (RESEARCH_LOG.md, 2026-10-06).
+Reason for the replacement (author): an upload error in the first base registration, which held the 99a5ec8 copy of
+the preregistration besides the c4a12cf repository; the base and both amendments were withdrawn and registered again.
+Both registered amendments cite the base as https://osf.io/xke4q (doi:10.17605/OSF.IO/XKE4Q): that is the project;
+the registration is doi:10.17605/OSF.IO/T39A5. Comparison of the files: RESEARCH_LOG.md, 2026-10-06.
 
 ## Repo layout
 
