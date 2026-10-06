@@ -1,6 +1,7 @@
 # Preregistered firewall (PREREGISTRATION sections 3 and 11), read by coldvine.firewall.
 # Set both fields only after the Phase 4 amendment is registered on OSF.
 amendment_registered: true
-amendment_reference: "doi:10.17605/OSF.IO/QZ7SM"   # Amendment 1, registered 2026-10-03 (https://osf.io/qz7sm)
-# By the author's instruction of 2026-10-03, the hardiness validation, stage 2 of the hourly check and the
-# V. amurensis fit wait for the registration of Amendment 2.
+amendment_reference: "doi:10.17605/OSF.IO/AUWF7"   # Amendment 1, registered 2026-10-05 (https://osf.io/auwf7)
+# Re-registered set (2026-10-04/05): base doi:10.17605/OSF.IO/T39A5, Amendment 1 doi:10.17605/OSF.IO/AUWF7,
+# Amendment 2 doi:10.17605/OSF.IO/CWUZH. The withdrawn J2R4T and QZ7SM are superseded. With Amendment 2 registered,
+# the hardiness validation, stage 2 of the hourly check and the V. amurensis fit may run.

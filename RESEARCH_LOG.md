@@ -793,3 +793,25 @@ Decisions and what was implemented:
   LF, UTF-8), SHA-256 9578cf6491bdd5b4246868218cf859884a524f8188cccab7bcc90d16f2b9e3f5. The file is identical to the
   committed blob. OSF summary drafted (drafts/, git-ignored).
 - Not run: validation, stage 2, any fit. They wait for Amendment 2 registration.
+
+## 2026-10-06: re-registration (base, Amendments 1 and 2)
+
+- The PI withdrew the first registrations (an unintended file in the base) and registered all three again. Checked
+  through doi.org and the OSF API (all public, not embargoed):
+  - Base: doi:10.17605/OSF.IO/T39A5 -> https://osf.io/t39a5, registered 2026-10-04 22:46 UTC, made from project
+    https://osf.io/xke4q. Files: `coldvine_repo_c4a12cf.zip` (167f8c9f…dcc2) and `PREREGISTRATION_registered_c4a12cf.md`
+    (7b6e8242…8106), both equal to the local c4a12cf exports; the 99a5ec8 copy is no longer in the registration.
+    Tag prereg-osf stays on c4a12cf.
+  - Amendment 1: doi:10.17605/OSF.IO/AUWF7 -> https://osf.io/auwf7, registered 2026-10-05 04:43 UTC, from project
+    https://osf.io/gqd4r. File `AMENDMENT_1_e3736b5.md`, SHA-256
+    6b71b7f76031f2bd184bd706205663db9ad83f89d164a3b73965bdb4a3f5dac8 = commit e3736b5 (header changed only).
+  - Amendment 2: doi:10.17605/OSF.IO/CWUZH -> https://osf.io/cwuzh, registered 2026-10-05 05:20 UTC, from project
+    https://osf.io/gmnke. File `AMENDMENT_2_3d9f535.md`, SHA-256
+    b7df796334944eb329f84c69958e3f35d62d11e3c645fd41ca30b6d8a035bdf9 = commit 3d9f535.
+  - J2R4T and QZ7SM now show as withdrawn.
+- **Citation error in both registered amendments:** they name the base as "OSF registration https://osf.io/xke4q
+  (doi:10.17605/OSF.IO/XKE4Q)". xke4q is the project the base was registered from; doi:10.17605/OSF.IO/XKE4Q does
+  not resolve (404). The base registration is doi:10.17605/OSF.IO/T39A5. The registered files cannot be changed;
+  this entry and the README record the correct identifier. Everything else in the headers (Amendment 1 DOI, file,
+  commit and SHA-256 in Amendment 2) is correct.
+- configs/firewall.yaml: reference now doi:10.17605/OSF.IO/AUWF7; README registrations table and layout updated.

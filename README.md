@@ -28,9 +28,13 @@ $env:PYTHONPATH = "src"
 
 | Document | Registration: DOI (page) | Registered | Made from project | Registered files (SHA-256) |
 |---|---|---|---|---|
-| Preregistration, `PREREGISTRATION.md` | doi:10.17605/OSF.IO/J2R4T (https://osf.io/j2r4t) | 2026-09-30 | https://osf.io/k6ecj | `coldvine_repo_c4a12cf.zip` (167f8c9f…), holding commit `c4a12cf` (tag `prereg-osf`; PREREGISTRATION.md 7b6e8242…); `PREREGISTRATION_registered_99a5ec8.md` (d3ae1111…), see RESEARCH_LOG.md 2026-10-03 |
-| Amendment 1, `docs/phase4/AMENDMENT_1.md` | doi:10.17605/OSF.IO/QZ7SM (https://osf.io/qz7sm) | 2026-10-03 | https://osf.io/f52k7 | `AMENDMENT_1_879c0e4.md` (4f740389…), commit `879c0e4` |
-| Amendment 2, `docs/phase4/AMENDMENT_2.md` | submitted for registration; DOI to come | | | to upload: `AMENDMENT_2_322587a.md` (9578cf64…), commit `322587a` |
+| Preregistration, `PREREGISTRATION.md` | doi:10.17605/OSF.IO/T39A5 (https://osf.io/t39a5) | 2026-10-04 | https://osf.io/xke4q | `coldvine_repo_c4a12cf.zip` (167f8c9f…), holding commit `c4a12cf` (tag `prereg-osf`); `PREREGISTRATION_registered_c4a12cf.md` (7b6e8242…) |
+| Amendment 1, `docs/phase4/AMENDMENT_1.md` | doi:10.17605/OSF.IO/AUWF7 (https://osf.io/auwf7) | 2026-10-05 | https://osf.io/gqd4r | `AMENDMENT_1_e3736b5.md` (6b71b7f7…), commit `e3736b5` |
+| Amendment 2, `docs/phase4/AMENDMENT_2.md` | doi:10.17605/OSF.IO/CWUZH (https://osf.io/cwuzh) | 2026-10-05 | https://osf.io/gmnke | `AMENDMENT_2_3d9f535.md` (b7df7963…), commit `3d9f535` |
+
+Withdrawn and superseded by the rows above: doi:10.17605/OSF.IO/J2R4T (preregistration, 2026-09-30) and
+doi:10.17605/OSF.IO/QZ7SM (Amendment 1, 2026-10-03). Both registered amendments cite the base as https://osf.io/xke4q
+(doi:10.17605/OSF.IO/XKE4Q): that is the project; the registration is doi:10.17605/OSF.IO/T39A5 (RESEARCH_LOG.md, 2026-10-06).
 
 ## Repo layout
 
@@ -70,8 +74,8 @@ scripts/lt50_inventory.py, scripts/vivc_pedigrees.py   Phase 4 data inventory (d
 scripts/fetch_validation_weather.py ERA5-Land hourly temperature at the observed-LT50 sites
 scripts/validate_hardiness.py       hardiness models vs independent observed LT50 (inputs check; --run in Phase 5)
 scripts/minusinsk_covering_cues.py  dates of the local covering cues at the Minusinsk stations (docs/phase4/)
-docs/phase4/AMENDMENT_1.md          amendment 1 (registered, doi:10.17605/OSF.IO/QZ7SM): hardiness-model details
-docs/phase4/AMENDMENT_2.md          amendment 2 (submitted for registration): V. amurensis fitting protocol
+docs/phase4/AMENDMENT_1.md          amendment 1 (registered, doi:10.17605/OSF.IO/AUWF7): hardiness-model details
+docs/phase4/AMENDMENT_2.md          amendment 2 (registered, doi:10.17605/OSF.IO/CWUZH): V. amurensis fitting protocol
 scripts/amurensis_inventory.py      inventory and checks of the V. amurensis data (docs/phase4/)
 data/RECEIVED_2026-10-02.md, .sha256  provenance and checksums of the files received 2026-10-02
 docs/permissions/                   permission letters for third-party data and code
@@ -80,7 +84,7 @@ scripts/station_eligibility.py       which stations can anchor a site (docs/phas
 scripts/reference_day_definition.py  GMFD (NEX) and W5E5 (ISIMIP) day-definition tests (docs/phase3/)
 scripts/screening_preview.py         what each variant of screening Rule A does on the historical pilot
 scripts/station_compare.py, configs/stations.yaml   stations vs ERA5-Land / NEX / ISIMIP on matched day definitions
-PREREGISTRATION.md          registered preregistration (doi:10.17605/OSF.IO/J2R4T; tag prereg-osf): hypotheses, metrics, screening, decision rules
+PREREGISTRATION.md          registered preregistration (doi:10.17605/OSF.IO/T39A5; tag prereg-osf): hypotheses, metrics, screening, decision rules
 docs/prereg_PI_items.md     methodological evaluation and rationale for key preregistration decisions
 scripts/fetch_era5land_ts.py         ERA5-Land hourly time series per region, tile by tile
 scripts/fetch_pilot.py, configs/pilot_finger_lakes.yaml   NEX / ISIMIP pilot downloads
