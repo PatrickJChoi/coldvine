@@ -1,0 +1,37 @@
+model,variant,cultivar,set,n_dates,rmse,bias_obs_minus_pred,r,reference_rmse,reference_kind,flag
+NYUS.1,authors' season (1 Sep - 31 May),Concord,"Geneva, seasons 2022-2026",88,2.24,0.56,0.92,2.72,published validation,False
+NYUS.1,registered (from 1 Aug),Concord,"Geneva, seasons 2022-2026",88,2.24,0.56,0.92,2.72,published validation,False
+NYUS.1,authors' season (1 Sep - 31 May),Concord,other US sites,100,3.07,-0.36,0.82,2.72,published validation,False
+NYUS.1,registered (from 1 Aug),Concord,other US sites,100,3.07,-0.36,0.82,2.72,published validation,False
+WAUS.2 (Ferguson et al. 2014),registered (theta per cultivar),Concord,all sites except Prosser WA,414,4.24,2.93,0.81,,,
+WAUS.2 (Ferguson et al. 2014),theta fixed 1/7 (sensitivity),Concord,all sites except Prosser WA,414,4.27,2.99,0.81,,,
+NYUS.1,authors' season (1 Sep - 31 May),Cabernet Sauvignon,"Geneva, seasons 2022-2026",107,2.43,-1.81,0.93,2.27,published validation,False
+NYUS.1,registered (from 1 Aug),Cabernet Sauvignon,"Geneva, seasons 2022-2026",107,2.43,-1.81,0.93,2.27,published validation,False
+NYUS.1,authors' season (1 Sep - 31 May),Cabernet Sauvignon,Canadian monitoring,689,2.71,-0.96,0.8,2.27,published validation,False
+NYUS.1,registered (from 1 Aug),Cabernet Sauvignon,Canadian monitoring,689,2.71,-0.96,0.8,2.27,published validation,False
+NYUS.1,authors' season (1 Sep - 31 May),Cabernet Sauvignon,all sites except Geneva,912,3.03,-1.44,0.81,2.27,published validation,False
+NYUS.1,registered (from 1 Aug),Cabernet Sauvignon,all sites except Geneva,912,3.03,-1.44,0.81,2.27,published validation,False
+WAUS.2 (Ferguson et al. 2014),registered (theta per cultivar),Cabernet Sauvignon,all sites except Prosser WA,1037,3.94,2.88,0.81,,,
+WAUS.2 (Ferguson et al. 2014),theta fixed 1/7 (sensitivity),Cabernet Sauvignon,all sites except Prosser WA,1037,3.93,3.15,0.83,,,
+NYUS.1,authors' season (1 Sep - 31 May),Riesling,"Geneva, seasons 2022-2026",107,1.78,-1.33,0.95,2.12,published validation,False
+NYUS.1,registered (from 1 Aug),Riesling,"Geneva, seasons 2022-2026",107,1.78,-1.33,0.95,2.12,published validation,False
+NYUS.1,authors' season (1 Sep - 31 May),Riesling,Canadian monitoring,1099,2.46,-0.62,0.86,2.12,published validation,False
+NYUS.1,registered (from 1 Aug),Riesling,Canadian monitoring,1099,2.46,-0.62,0.86,2.12,published validation,False
+NYUS.1,authors' season (1 Sep - 31 May),Riesling,all sites except Geneva,1328,2.75,-0.94,0.84,2.12,published validation,False
+NYUS.1,registered (from 1 Aug),Riesling,all sites except Geneva,1328,2.75,-0.94,0.84,2.12,published validation,False
+WAUS.2 (Ferguson et al. 2014),registered (theta per cultivar),Riesling,all sites except Prosser WA,1606,3.82,2.92,0.83,,,
+WAUS.2 (Ferguson et al. 2014),theta fixed 1/7 (sensitivity),Riesling,all sites except Prosser WA,1606,3.83,2.99,0.83,,,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),Frontenac,all sites except Madison WI,491,3.2,-1.67,0.86,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),Frontenac,all sites except Madison WI,491,3.47,-1.99,0.87,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),Frontenac,Quebec,465,3.16,-1.63,0.87,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),Frontenac,Quebec,465,3.42,-1.95,0.87,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),La Crescent,all sites except Madison WI,85,2.97,0.98,0.92,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),La Crescent,all sites except Madison WI,85,2.97,0.91,0.92,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),Marquette,all sites except Madison WI,934,3.82,-0.58,0.79,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),Marquette,all sites except Madison WI,934,3.76,-0.45,0.8,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),Marquette,Quebec,492,4.51,-0.8,0.72,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),Marquette,Quebec,492,4.42,-0.67,0.73,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),Petite Pearl,all sites except Madison WI,243,2.63,-1.48,0.9,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),Petite Pearl,all sites except Madison WI,243,3.18,-1.97,0.89,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),registered (theta per cultivar),Petite Pearl,Quebec,243,2.63,-1.48,0.9,1.01,published in-sample,
+WAUS.2 refit (North et al. 2021),theta fixed 1/7 (sensitivity),Petite Pearl,Quebec,243,3.18,-1.97,0.89,1.01,published in-sample,
