@@ -842,3 +842,15 @@ CWUZH 2026-10-05 05:20.
    on disk; GCM data are historical runs 1981–2014 only, as disclosed in PREREGISTRATION section 0). This covers work
    recorded in the repository; it cannot cover anything done outside it.
 - Part B not started: the differences in 1–3 are reported to the author first, as instructed.
+
+### 2026-10-06 (later): author's decisions on the comparison
+
+- No hypothesis or method changed, so the replacements stand; no further withdrawal. The comparison above is kept as
+  written.
+- The first Amendment 2 was never registered (only a draft existed).
+- **Base registration: doi:10.17605/OSF.IO/T39A5 everywhere.** Both registered amendment files (AUWF7, CWUZH) cite the
+  associated project, https://osf.io/xke4q (doi:10.17605/OSF.IO/XKE4Q, which does not resolve), as the base; the
+  author is adding OSF updates to AUWF7 and CWUZH saying so.
+- No AI-use statement is added (author).
+- configs/firewall.yaml: reference doi:10.17605/OSF.IO/CWUZH (Amendment 2). Phase 5 starts: validation, stage 2 of
+  the hourly check, V. amurensis fit. No future-scenario data.
