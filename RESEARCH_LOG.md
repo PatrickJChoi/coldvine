@@ -900,3 +900,23 @@ in the recomputed-portions sensitivity.
   slope 1.17; T ≥ T_th (13): RMSE 0.61, bias +0.47; T < T_th (3): RMSE 0.18. Sensitivities similar (RMSE 0.53,
   0.58). Per-experiment rates are kept in outputs/ (not committed).
 - Final parameters entered in PARAM_SOURCES.md (fitted; exploratory).
+
+### 2026-10-07: PI decisions on Phase 5
+
+- **Stage 2 pass rule (interpretation of Amendment 1, section 10):** a region and cultivar pass only if every
+  anchor-station cell and the region-mean series pass. Kept. Direct-route results in the Santa Cruz Mountains and
+  Mountain Grove are flagged as affected by the rebuild, with the stage-2 errors reported alongside (as registered).
+- **V. amurensis:** the registered fit is the primary result. Wording for all text: the fitted model predicts
+  V. amurensis hardiness better than Concord's parameters (leave-one-winter-out RMSE 3.24 vs 4.43 °C), but the
+  individual parameters are poorly identified (values on the grid edges; spread across the sensitivity fits) and
+  must not be interpreted. The grid is not extended further.
+- **Interpretations of Amendment 2** (choices the amendment does not spell out; logged as interpretations):
+  1. Edge rule: every parameter at an edge is extended by one step on its side, all in a single repeated search.
+  2. Leave one winter out: each fit uses the full registered procedure (grid, tie rule, edge rule), with m from the
+     two fitting winters.
+  3. Lab outlier sensitivity: externally studentized residuals (R `rstudent`), |t| >= 2.5 removed, slope refitted
+     once.
+  4. The 363.28-unit collection keeps the plan's 9.2 portions in the recomputed-portions sensitivity, because its
+     plan date is queried and not used.
+- Amendment 2 as registered (CWUZH, file AMENDMENT_2_3d9f535.md) contains no AI-use statement (checked: sections
+  1-8 only).
