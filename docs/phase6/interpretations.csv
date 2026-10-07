@@ -6,3 +6,4 @@ Area level: every ERA5-Land land cell in the box; Minusinsk cells above 500 m ex
 "H-A2a primary series: the mean, per winter, of the station-corrected DJF WVI of Mountain Grove's two anchors (one test, as in section 8); each anchor is reported alongside."
 H-A2a total change = Sen's slope x 74 years (winters 1951-2025); its 95% CI from the slope's rank-based CI with the Hamed-Rao variance. Refuted if slope <= 0 and the CI's upper end < +SESOI.
 "ERA5-Land box mean (H-A2, alongside): WVI of the box-mean local-day series (land cells; Minusinsk masked)."
+"H-A1 verdict (PI, 2026-10-08): the site-level result is decisive, as the registered sentence says; H-A1 is supported. Always reported with: area level not supported; supported with LT10, Nov-Apr WVI and UTC days; inconclusive with LT90; CI below SESOI with raw ERA5-Land."

@@ -971,3 +971,17 @@ cells (Minusinsk 317 under the 500 m mask). Interpretations used are listed in d
 - **Checked: site vs area false-spring frequency** (Finger Lakes 0.41 vs 0.08). The correction lowers Tmin by 1-2.5
   °C in spring and autumn at the anchors, matching the stations, which are colder at night than ERA5-Land (the
   known limitation in section 4). Not a code error.
+
+### 2026-10-08: PI decisions on the historical analyses
+
+- **H-A1: supported.** Reading of section 8 (PI): the registered sentence "the site-level result is decisive" is
+  applied as written, so the site-level (station-corrected) result decides. **Wherever H-A1 is reported, it is stated
+  alongside:** area level not supported; supported with LT10, the Nov-Apr WVI window and UTC days; inconclusive with
+  LT90; CI below the SESOI with raw ERA5-Land at the anchor cells.
+- **H-A4a refuted; H-A2a refuted:** reported as they are.
+- **Day-definition stationarity:** the reading "fails if |z| >= 1.96" of "within its sampling uncertainty" is accepted
+  and logged as an interpretation of section 5.
+- **AI use:** the PI is adding the AI-use statement to the base registration (T39A5) through an OSF update.
+- **Approved:** the ~5 GB of historical (1985-2014) NEX and ISIMIP downloads for Rule A; building the Rule B snow
+  pipeline (ESGF daily snw for the five Project B models, QDM + SSR), run on historical data only, after checking the
+  ESGF download size (ask if > 5 GB). No future-scenario data.
