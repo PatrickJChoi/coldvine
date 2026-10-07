@@ -41,9 +41,11 @@ WIDEN = 1.96 * np.sqrt(2) / np.sqrt(30)
 
 
 def era5_swe(region: str) -> xr.DataArray:
-    files = sorted((ROOT / "data/raw/era5land_swe" / region).glob("swe_*.nc"))
+    """Daily ERA5-Land SWE (kg m-2) on UTC days: mean of the 00/06/12/18 UTC values (scripts/fetch_era5land_swe.py)."""
+    files = sorted((ROOT / "data/raw/era5land_swe" / region).glob("swe6h_*.nc"))
     da = xr.concat([xr.open_dataset(f)["sd"].load() for f in files], "valid_time") * 1000.0      # m w.e. -> kg m-2
-    return da.rename({"valid_time": "time"}).sortby("time")
+    da = da.sortby("valid_time")
+    return da.resample(valid_time="1D").mean().rename({"valid_time": "time"})
 
 
 def labels(t) -> pd.DataFrame:
