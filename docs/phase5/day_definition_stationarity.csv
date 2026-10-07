@@ -1,0 +1,36 @@
+region,metric,winters_1951_1987,winters_1988_2025,local_minus_utc_1951_1987,local_minus_utc_1988_2025,change,se_of_change,z,result
+tampa,sd_dtmin,37,38,-0.3595,-0.3234,0.0361,0.0317,1.1386,pass
+tampa,sd_tmin,37,38,-0.1069,-0.0749,0.0320,0.0209,1.5272,pass
+tampa,thaw_days,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+tampa,days_tmax_gt_warm,37,38,-0.0541,0.0000,0.0541,0.0377,1.4343,pass
+tampa,warm_spells,37,38,0.0270,0.0000,-0.0270,0.0270,-1.0000,pass
+tampa,coldest_night,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+tampa,mean_tmin,37,38,-0.3599,-0.3402,0.0197,0.0184,1.0693,pass
+santa_cruz_mtns,sd_dtmin,37,38,-0.2170,-0.2141,0.0030,0.0175,0.1701,pass
+santa_cruz_mtns,sd_tmin,37,38,-0.1021,-0.0972,0.0049,0.0115,0.4250,pass
+santa_cruz_mtns,thaw_days,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+santa_cruz_mtns,days_tmax_gt_warm,37,38,-0.0811,-0.0263,0.0548,0.0526,1.0420,pass
+santa_cruz_mtns,warm_spells,37,38,0.0541,0.0000,-0.0541,0.0377,-1.4343,pass
+santa_cruz_mtns,coldest_night,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+santa_cruz_mtns,mean_tmin,37,38,-0.1547,-0.1497,0.0051,0.0101,0.5027,pass
+primorsky,sd_dtmin,37,38,0.5001,0.3993,-0.1008,0.0749,-1.3460,pass
+primorsky,sd_tmin,37,38,0.1536,0.0721,-0.0815,0.0448,-1.8181,pass
+primorsky,thaw_days,37,38,0.1892,0.0263,-0.1629,0.1446,-1.1262,pass
+primorsky,days_tmax_gt_warm,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+primorsky,warm_spells,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+primorsky,coldest_night,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+primorsky,mean_tmin,37,38,0.4541,0.3102,-0.1439,0.0412,-3.4955,FAIL
+minusinsk,sd_dtmin,37,38,0.0528,0.1966,0.1438,0.0622,2.3130,FAIL
+minusinsk,sd_tmin,37,38,-0.0349,-0.0179,0.0169,0.0324,0.5219,pass
+minusinsk,thaw_days,37,38,0.0270,-0.0526,-0.0797,0.0702,-1.1353,pass
+minusinsk,days_tmax_gt_warm,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+minusinsk,warm_spells,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+minusinsk,coldest_night,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+minusinsk,mean_tmin,37,38,0.6926,0.6824,-0.0102,0.0330,-0.3097,pass
+mountain_grove,sd_dtmin,37,38,-0.4806,-0.4015,0.0791,0.0586,1.3502,pass
+mountain_grove,sd_tmin,37,38,-0.1193,-0.1465,-0.0272,0.0322,-0.8456,pass
+mountain_grove,thaw_days,37,38,-1.8108,-1.3947,0.4161,0.3070,1.3553,pass
+mountain_grove,days_tmax_gt_warm,37,38,-2.8108,-2.8947,-0.0839,0.3349,-0.2506,pass
+mountain_grove,warm_spells,37,38,0.1892,0.4211,0.2319,0.2445,0.9484,pass
+mountain_grove,coldest_night,37,38,0.0000,0.0000,0.0000,0.0000,,constant difference
+mountain_grove,mean_tmin,37,38,-0.5621,-0.5141,0.0480,0.0292,1.6423,pass
