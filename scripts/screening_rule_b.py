@@ -65,8 +65,8 @@ def per_season(series: np.ndarray, lab: pd.DataFrame) -> pd.DataFrame:
 
 
 def summary(ps: pd.DataFrame) -> dict:
-    return {"continuous_share": ps.continuous.mean(), "onset": ps.onset.mean(), "melt": ps.melt.mean(),
-            "duration": ps.duration.mean(), "peak": ps.peak.mean()}
+    return {"continuous_share": ps["continuous"].mean(), "onset": ps["onset"].mean(), "melt": ps["melt"].mean(),
+            "duration": ps["duration"].mean(), "peak": ps["peak"].mean()}
 
 
 def interannual_sd(ps: pd.DataFrame) -> dict:
