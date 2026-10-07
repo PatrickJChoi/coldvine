@@ -985,3 +985,25 @@ cells (Minusinsk 317 under the 500 m mask). Interpretations used are listed in d
 - **Approved:** the ~5 GB of historical (1985-2014) NEX and ISIMIP downloads for Rule A; building the Rule B snow
   pipeline (ESGF daily snw for the five Project B models, QDM + SSR), run on historical data only, after checking the
   ESGF download size (ask if > 5 GB). No future-scenario data.
+
+### 2026-10-08: screening inputs; Rule B snow-metric definitions fixed (PI) before any model snow was opened
+
+- **Model sets (from the providers' listings, metadata only):** NEX-GDDP-CMIP6, 35 models listed; 31 have tasmax and
+  tasmin for historical, SSP2-4.5 and SSP5-8.5 (CESM2, CESM2-WACCM and IITM-ESM lack tasmax/tasmin; HadGEM3-GC31-MM
+  lacks SSP2-4.5); minus GFDL-CM4_gr2 (duplicate) = the registered 30 (configs/screening.yaml). ISIMIP3b: 12 (5 primary,
+  7 secondary). Downloads (historical, 1984-2014) running: `scripts/fetch_screening.py`.
+- **ESGF snw** (`scripts/fetch_esgf_snw.py`): size checked first, 2.62 GB in 9 files (under the PI's 5 GB limit);
+  downloaded, historical only, not yet opened. **ERA5-Land SWE** reference (the hourly product has snow depth only):
+  CDS daily-statistics daily mean, UTC days, 1984-2014 (`scripts/fetch_era5land_swe.py`).
+- **Rule B definitions** (the registration does not define the snow metrics; chosen by the PI on 2026-10-08, before
+  any model snow data were opened):
+  - snow-covered day: SWE >= 3 kg m-2 (about 1 cm of snow);
+  - continuous winter snow cover in a season (1 Aug - 31 Jul): a run of >= 30 consecutive snow-covered days;
+  - onset and melt date: first and last day of the season's longest continuous snow-covered run; duration: its
+    length; peak SWE: the season's maximum;
+  - stations: GHCN SNWD (depth >= 1 cm = snow-covered) gives onset, melt and duration at the stations; the mean
+    station-minus-ERA5-Land difference forms the second reference for those three metrics, as in Rule A. Peak SWE
+    uses ERA5-Land alone.
+- **Rule A interpretation:** "the region's land cells" for model grids: a model cell counts as land if at least half
+  of the ERA5-Land 0.1-degree cells inside it are land (ERA5-Land is missing over sea); the Minusinsk elevation mask is
+  applied at the model's own resolution (as in the pilot).
