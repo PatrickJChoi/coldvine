@@ -854,3 +854,49 @@ CWUZH 2026-10-05 05:20.
 - No AI-use statement is added (author).
 - configs/firewall.yaml: reference doi:10.17605/OSF.IO/CWUZH (Amendment 2). Phase 5 starts: validation, stage 2 of
   the hourly check, V. amurensis fit. No future-scenario data.
+
+## 2026-10-06: Phase 5 as registered (validation, hourly check stage 2, V. amurensis fit)
+
+Firewall reference doi:10.17605/OSF.IO/CWUZH. No future-scenario data were opened. No method was changed in response
+to any result.
+
+**1. Hardiness validation** (Amendment 1, section 9; `scripts/validate_hardiness.py --run`, commit 8cd8a78;
+docs/phase5/validation_lt50.csv). Error metrics only, no refitting. Every set has the registered number of dates.
+- NYUS.1 (registered season; the authors' 1 Sep season gives the same metrics to 2 decimals, because at these sites
+  August Tmin stays above T_th and no chill accrues; largest daily difference 0.01 °C): Concord 2.24 (Geneva) and
+  3.07 °C (other US); Cabernet Sauvignon 2.43, 2.71, 3.03; Riesling 1.78, 2.46, 2.75. **No flag**: every RMSE is
+  below 1.5 × the published validation RMSE (4.08, 3.41, 3.18 °C).
+- WAUS.2 (Ferguson 2014) sensitivity: RMSE 3.8–4.3 °C, bias +2.9 to +3.2 °C (predicted hardier than observed).
+- WAUS.2 refit (hybrids; no flag, in-sample reference 1.01): RMSE 2.6–4.5 °C (θ fixed 1/7: 3.0–4.4).
+
+**2. Hourly-rebuild check, stage 2** (Amendment 1, section 10; `scripts/hourly_check_stage2.py`, commit bb490b8;
+docs/phase5/hourly_check_stage2*.csv). Rebuilt minus actual hourly values, NYUS.1 LT50, season from 1 August,
+1985–2014, 25 series. Only differences are written. A region and cultivar pass only if every series passes.
+- **Criterion not met.** Passes: Finger Lakes, Minusinsk, Primorsky, Tampa (all cultivars; RMSE ≤ 0.82 °C,
+  |ΔFSF| ≤ 0.033). Fails: **Santa Cruz Mountains** (all three cultivars; RMSE up to 2.15 °C) and **Mountain Grove**
+  (all three; RMSE up to 1.16 °C, and ΔFSF −0.10 for Cabernet Sauvignon at two series). Rebuilt hourly values make
+  the buds hardier (bias −0.2 to −1.3 °C).
+- Registered consequence: direct-route results in Santa Cruz Mountains and Mountain Grove are flagged as affected by
+  the rebuild, with these errors reported alongside. Nothing else changes.
+
+**3. V. amurensis fit** (Amendment 2; `scripts/fit_amurensis.py` with `coldvine.nyus1fit`, commit 92297a1;
+docs/phase5/amurensis_fit.csv, amurensis_validation.csv, amurensis_lab_check.csv). The vectorized grid search
+reproduces `nyus1_season` exactly (tests). Implementation choices, stated because the amendment does not spell them
+out: edge rule = every edge parameter extended by one step in a single repeated search; the leave-one-winter-out fits
+use the same procedure (m from the two fitting winters: 28, 26, 26); remaining ties go to grid order (none occurred);
+the lab outlier rule uses externally studentized residuals |t| ≥ 2.5; the 363.28-unit collection keeps 9.2 portions
+in the recomputed-portions sensitivity.
+- **Primary (34 dates, m 28):** tliml −8, tlimh 8, tlimb 8, b −2.4, c 12, k_deacc 2.5, a 3.0, slp 4, int 5;
+  in-sample RMSE 2.34 °C, bias −0.22, r 0.91. The edge rule was needed (b, tliml, tlimb, a, int on edges); after the
+  single repeat b, c, tliml and a are still on the low edge. Outside the authors' original ranges: b, tliml, k_deacc
+  (2.5 > 2.4), a.
+- Sensitivity fits: in-sample RMSE 2.23–2.58 °C; every one needed the edge rule and ends with parameters on an
+  edge; parameters vary (k_deacc 1.9–3.1, tlimb 7–12).
+- **Leave one winter out:** RMSE 2.26 (2012–13), 3.69 (2013–14, bias −2.85), 3.41 °C (2014–15); pooled 3.24 °C,
+  bias −0.80, r 0.85.
+- **Benchmark:** Concord's NYUS.1 parameters on the same data: pooled RMSE 4.43 °C (bias +2.65). **The V. amurensis
+  fit has the lower leave-one-winter-out RMSE.**
+- **Lab check** (16 experiments; 13 °C excluded): observed vs implied rates RMSE 0.56 °C/day, bias +0.40, r 0.89,
+  slope 1.17; T ≥ T_th (13): RMSE 0.61, bias +0.47; T < T_th (3): RMSE 0.18. Sensitivities similar (RMSE 0.53,
+  0.58). Per-experiment rates are kept in outputs/ (not committed).
+- Final parameters entered in PARAM_SOURCES.md (fitted; exploratory).

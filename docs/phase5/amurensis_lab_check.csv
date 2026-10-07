@@ -1,0 +1,10 @@
+variant,group,n,rmse,bias_obs_minus_pred,r,slope_obs_on_implied
+primary (plan portions; all points),all experiments,16,0.5585,0.3978,0.8857,1.1701
+primary (plan portions; all points),T >= fitted T_th,13,0.6138,0.4723,0.8715,1.0871
+primary (plan portions; all points),T < fitted T_th,3,0.1760,0.0749,0.7221,3.6812
+sensitivity: portions recomputed from NEWA Geneva,all experiments,16,0.5275,0.3807,0.9036,1.1738
+sensitivity: portions recomputed from NEWA Geneva,T >= fitted T_th,13,0.5795,0.4527,0.8928,1.0964
+sensitivity: portions recomputed from NEWA Geneva,T < fitted T_th,3,0.1695,0.0689,0.6928,2.7424
+sensitivity: studentized residual >= 2.5 removed,all experiments,16,0.5840,0.4109,0.8895,1.2318
+sensitivity: studentized residual >= 2.5 removed,T >= fitted T_th,13,0.6429,0.4903,0.8749,1.1519
+sensitivity: studentized residual >= 2.5 removed,T < fitted T_th,3,0.1672,0.0667,0.6750,3.2917

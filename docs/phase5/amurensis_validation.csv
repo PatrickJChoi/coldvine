@@ -1,0 +1,9 @@
+analysis,held_out,m,b,c,tliml,tlimh,tlimb,kdeacc,a,slp,int_,edge_rule,n,rmse,bias_obs_minus_pred,r
+leave one winter out (V. amurensis fit),2012-13,28.0000,-2.4000,10.0000,-8.0000,8.0000,12.0000,2.4000,3.0000,6.0000,6.0000,b low; c low; tliml low; tlimb high; a low; int_ high,10,2.2565,1.1359,0.8725
+leave one winter out (V. amurensis fit),2013-14,26.0000,-2.4000,10.0000,0.0000,8.0000,12.0000,3.1000,3.0000,8.0000,6.0000,b low; c low; tliml low; tlimb high; kdeacc high; a low; slp high; int_ high,13,3.6943,-2.8497,0.9511
+leave one winter out (V. amurensis fit),2014-15,26.0000,-2.4000,12.0000,-8.0000,10.0000,12.0000,2.1000,3.0000,7.0000,5.0000,b low; c low; tliml low; tlimb high; a low; int_ high,11,3.4094,-0.1332,0.8944
+leave one winter out (V. amurensis fit),pooled,,,,,,,,,,,,34,3.2368,-0.7986,0.8478
+benchmark: Concord NYUS.1 parameters,2012-13,,,,,,,,,,,,10,4.5384,3.2751,0.5126
+benchmark: Concord NYUS.1 parameters,2013-14,,,,,,,,,,,,13,4.6498,2.4415,0.8971
+benchmark: Concord NYUS.1 parameters,2014-15,,,,,,,,,,,,11,4.0359,2.3346,0.7600
+benchmark: Concord NYUS.1 parameters,pooled,,,,,,,,,,,,34,4.4266,2.6521,0.8169

@@ -80,6 +80,8 @@ scripts/minusinsk_covering_cues.py  dates of the local covering cues at the Minu
 docs/phase4/AMENDMENT_1.md          amendment 1 (registered, doi:10.17605/OSF.IO/AUWF7): hardiness-model details
 docs/phase4/AMENDMENT_2.md          amendment 2 (registered, doi:10.17605/OSF.IO/CWUZH): V. amurensis fitting protocol
 scripts/amurensis_inventory.py      inventory and checks of the V. amurensis data (docs/phase4/)
+scripts/hourly_check_stage2.py      pre-registered hourly-rebuild check, stage 2 (docs/phase5/)
+src/coldvine/nyus1fit.py, scripts/fit_amurensis.py   V. amurensis NYUS.1 grid search, as in Amendment 2 (docs/phase5/)
 data/RECEIVED_2026-10-02.md, .sha256  provenance and checksums of the files received 2026-10-02
 docs/permissions/                   permission letters for third-party data and code
 scripts/extract_soil_stations.py     observed soil temperatures near each region (data/processed/)
