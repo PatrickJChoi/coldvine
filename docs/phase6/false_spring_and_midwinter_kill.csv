@@ -1,0 +1,25 @@
+level,region,cultivar,units,seasons,false_spring_frequency,midwinter_kill_share
+site,finger_lakes,Concord,4,75,0.4133,0.0567
+site,finger_lakes,Cabernet Sauvignon,4,75,0.3900,0.5933
+site,finger_lakes,Riesling,4,75,0.4400,0.3767
+site,minusinsk,Concord,4,75,0.1400,0.9967
+site,minusinsk,Cabernet Sauvignon,4,75,0.1400,1.0000
+site,minusinsk,Riesling,4,75,0.1567,1.0000
+site,mountain_grove,Concord,2,75,0.4800,0.0067
+site,mountain_grove,Cabernet Sauvignon,2,75,0.4200,0.2133
+site,mountain_grove,Riesling,2,75,0.5000,0.0867
+site,primorsky,Concord,4,75,0.0000,0.3400
+site,primorsky,Cabernet Sauvignon,4,75,0.0000,0.9067
+site,primorsky,Riesling,4,75,0.0000,0.7767
+area,finger_lakes,Concord,150,75,0.0758,0.0497
+area,finger_lakes,Cabernet Sauvignon,150,75,0.1424,0.6112
+area,finger_lakes,Riesling,150,75,0.1150,0.3556
+area,minusinsk,Concord,317,75,0.0115,0.9133
+area,minusinsk,Cabernet Sauvignon,317,75,0.0075,0.9990
+area,minusinsk,Riesling,317,75,0.0132,0.9960
+area,mountain_grove,Concord,100,75,0.2463,0.0177
+area,mountain_grove,Cabernet Sauvignon,100,75,0.1927,0.2077
+area,mountain_grove,Riesling,100,75,0.2460,0.0835
+area,primorsky,Concord,296,75,0.0000,0.4859
+area,primorsky,Cabernet Sauvignon,296,75,0.0000,0.9251
+area,primorsky,Riesling,296,75,0.0000,0.8407

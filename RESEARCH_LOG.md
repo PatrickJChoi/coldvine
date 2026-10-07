@@ -920,3 +920,54 @@ in the recomputed-portions sensitivity.
      plan date is queried and not used.
 - Amendment 2 as registered (CWUZH, file AMENDMENT_2_3d9f535.md) contains no AI-use statement (checked: sections
   1-8 only).
+
+## 2026-10-07: Day-definition check; historical confirmatory analyses (H-A1, H-A2a, H-A4a)
+
+No future-scenario data were downloaded or opened. No method was changed in response to a result.
+
+**1. Day-definition stationarity** (section 5; `scripts/day_definition_stationarity.py`, commit a4cd5b8;
+docs/phase5/day_definition_stationarity.csv). Box-mean ERA5-Land, local-minus-UTC difference per DJF winter,
+1951-1987 vs 1988-2025, |z| >= 1.96 fails (interpretation of "within its sampling uncertainty"). Safeguard kept: only
+the differences were computed into the output. **Fails: Primorsky mean Tmin (z -3.5) and Minusinsk WVI (z 2.3)**:
+reported as limitations (the day definition does not fully cancel in changes there). All other metrics pass or are
+identical under both definitions. 35 tests at 5%, so about 2 failures are expected by chance (no correction is
+registered).
+
+**2. Model screening: not run.** Rule A needs the 1985-2014 runs of all 30 NEX and 12 ISIMIP models in six regions;
+only the 5-model pilot for three regions is on disk. Missing: about 10,800 NEX requests (about a day at the pilot's
+rate) and about 4 GB of ISIMIP cut-outs (above the 1 GB approval threshold). Rule B needs daily snw from ESGF for the
+five Project B models and the QDM + SSR snow adjustment, not yet built. Asked the PI.
+
+**3. Historical analyses** (`scripts/historical_outcomes.py`, `scripts/historical_analyses.py`, commits 6bc1bb5,
+a1e2852; new `coldvine.trend`, `coldvine.stationcorr`; docs/phase6/). Seasons 1951-2025, four cold regions.
+Station-corrected series at the 14 anchors (section 4; QM per month fitted 1985-2014; Elmira's windows cover
+1995-2014 only, so its QM is fitted on those years; Tmin capped at Tmax on 0-5 days per series). Area level: 921 land
+cells (Minusinsk 317 under the 500 m mask). Interpretations used are listed in docs/phase6/interpretations.csv.
+- **H-A1 (Concord, NYUS.1, LT50; SESOI 0.05 per SD):**
+  - site level: AME +0.068 per SD of WVI (95% CI 0.028 to 0.108): meets the support criteria;
+  - area level: AME -0.005 (-0.023 to 0.012): CI entirely below the SESOI.
+  - **Verdict depends on reading section 8** ("site level and area level: ...; the site-level result is
+    decisive"): with the site level deciding, **supported**; if both levels must meet the criteria, not supported.
+    Asked the PI; not decided here.
+  - Sensitivities (site): LT10 supported (0.057); LT90 inconclusive (0.037, CI -0.004 to 0.077); WVI Nov-Apr
+    supported (0.110); UTC days supported (0.055); **raw ERA5-Land at the anchor cells: -0.007 (CI below SESOI)**;
+    WAUS.2 Concord and Sunbelt: CI below SESOI (25 and 23 false-spring seasons only). Area: every sensitivity has its
+    CI below the SESOI.
+- **H-A4a: refuted.** Site level: Concord minus Cabernet Sauvignon -0.017 (CI -0.045 to 0.011), Concord minus
+  Riesling -0.015 (-0.034 to 0.004); both CIs lie entirely below the SESOI (0.05). Area level the same (contrasts
+  -0.025 and -0.012). Every sensitivity agrees; at several, Concord's WVI effect is significantly *smaller*.
+- **H-A2a (Mountain Grove; SESOI 5% of 1985-2014 mean WVI): refuted.** Station-corrected, mean of the two anchors,
+  DJF: Sen slope -0.0030 °C/yr, modified MK p = 0.025, total change -0.22 °C (CI -0.41 to -0.02) against SESOI
+  0.21. Each anchor and the Nov-Apr window: refuted by the same rule. Raw-station sensitivity (MTN GROVE 2 N, 74 of
+  75 winters qualify): refuted, total -1.32 °C; its recorded observation time changed from 1700 to 0700 in the
+  1980s (raw record not homogenized). ERA5-Land box mean (alongside, bias flagged): DJF inconclusive, Nov-Apr
+  refuted. Descriptive (box means): WVI decreases in every region; Finger Lakes (non-confirmatory) -0.95 °C.
+- **Midwinter kill alongside** (docs/phase6/false_spring_and_midwinter_kill.csv): site level, share of seasons with
+  predicted midwinter kill: Minusinsk 1.0 for all three cultivars; Primorsky 0.34 (Concord) to 0.91; Finger Lakes
+  0.06 / 0.59 / 0.38; Mountain Grove 0.01 / 0.21 / 0.09 (Concord / Cabernet Sauvignon / Riesling).
+- **Checked because it looked wrong:** Primorsky has no false spring in any season, cell or cultivar. Traced in one
+  cell: chill accrues slowly in the cold, dry winter (36 portions by mid-February; Psi inflection 66), so hardiness
+  stays near -31 °C until April and deacclimation comes after the frosts. Model behaviour, not a code error.
+- **Checked: site vs area false-spring frequency** (Finger Lakes 0.41 vs 0.08). The correction lowers Tmin by 1-2.5
+  °C in spring and autumn at the anchors, matching the stations, which are colder at night than ERA5-Land (the
+  known limitation in section 4). Not a code error.

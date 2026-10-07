@@ -1,0 +1,21 @@
+hypothesis,region,series,window,n,slope,s,var_s,n_over_nstar,z,p,slope_lo,slope_hi,total_change,total_lo,total_hi,sesoi,rule
+H-A2a,mountain_grove,"station-corrected, mean of the two anchors (primary)",DJF,75,-0.00301,-283.00000,15842.20449,0.33148,-2.24048,0.02506,-0.00557,-0.00023,-0.22237,-0.41218,-0.01728,0.21372,refuted
+H-A2a,mountain_grove,"station-corrected, anchor MTN GROVE 2 N",DJF,75,-0.00258,-229.00000,18428.71926,0.38561,-1.67953,0.09305,-0.00540,0.00055,-0.19091,-0.39925,0.04086,0.21467,refuted
+H-A2a,mountain_grove,"station-corrected, anchor WASOLA 5N",DJF,75,-0.00336,-315.00000,28802.93144,0.60268,-1.85017,0.06429,-0.00708,0.00013,-0.24860,-0.52408,0.00994,0.21276,refuted
+H-A2a,mountain_grove,"station-corrected, mean of the two anchors",1 Nov-30 Apr,75,-0.00207,-359.00000,47791.66667,1.00000,-1.63760,0.10151,-0.00500,0.00056,-0.15299,-0.37024,0.04176,0.20654,refuted
+H-A2a,mountain_grove,"station-corrected, anchor MTN GROVE 2 N",1 Nov-30 Apr,75,-0.00187,-297.00000,34470.13221,0.72126,-1.59430,0.11087,-0.00425,0.00044,-0.13835,-0.31460,0.03275,0.20791,refuted
+H-A2a,mountain_grove,"station-corrected, anchor WASOLA 5N",1 Nov-30 Apr,75,-0.00251,-375.00000,47791.66667,1.00000,-1.71079,0.08712,-0.00537,0.00025,-0.18537,-0.39772,0.01829,0.20517,refuted
+H-A2a sensitivity,mountain_grove,"raw GHCN-Daily TMIN, MTN GROVE 2 N (74 of 75 winters qualify)",DJF,74,-0.01787,-915.00000,45917.00000,1.00000,-4.26540,0.00002,-0.02507,-0.01059,-1.32237,-1.85544,-0.78374,0.22807,refuted
+H-A2a sensitivity,mountain_grove,"raw GHCN-Daily TMIN, MTN GROVE 2 N (73 of 75 winters qualify)",1 Nov-30 Apr,73,-0.01478,-1072.00000,67742.41946,1.53639,-4.11490,0.00004,-0.02099,-0.00860,-1.09352,-1.55327,-0.63611,0.22174,refuted
+H-A2 descriptive,tampa,ERA5-Land box mean,DJF,75,-0.00208,-259.00000,26730.00287,0.55930,-1.57805,0.11455,-0.00475,0.00065,-0.15418,-0.35170,0.04789,0.16571,refuted
+H-A2 descriptive,tampa,ERA5-Land box mean,1 Nov-30 Apr,75,-0.00299,-487.00000,7381.69088,0.15446,-5.65664,0.00000,-0.00408,-0.00209,-0.22117,-0.30229,-0.15461,0.14643,refuted
+"H-A2 Finger Lakes (disclosed, non-confirmatory)",finger_lakes,ERA5-Land box mean,DJF,75,-0.01287,-819.00000,71075.63486,1.48720,-3.06827,0.00215,-0.02277,-0.00438,-0.95210,-1.68467,-0.32448,0.22118,refuted
+"H-A2 Finger Lakes (disclosed, non-confirmatory)",finger_lakes,ERA5-Land box mean,1 Nov-30 Apr,75,-0.00790,-683.00000,72425.68422,1.51545,-2.53418,0.01127,-0.01425,-0.00216,-0.58487,-1.05456,-0.15994,0.20207,refuted
+H-A2 descriptive,santa_cruz_mtns,ERA5-Land box mean,DJF,75,-0.00135,-295.00000,39512.84673,0.82677,-1.47903,0.13913,-0.00300,0.00040,-0.09954,-0.22210,0.02952,0.07773,refuted
+H-A2 descriptive,santa_cruz_mtns,ERA5-Land box mean,1 Nov-30 Apr,75,-0.00040,-157.00000,47791.66667,1.00000,-0.71359,0.47548,-0.00161,0.00083,-0.02932,-0.11939,0.06157,0.07423,refuted
+H-A2 descriptive,primorsky,ERA5-Land box mean,DJF,75,-0.01324,-757.00000,31557.28682,0.66031,-4.25571,0.00002,-0.01881,-0.00766,-0.97975,-1.39177,-0.56658,0.19019,refuted
+H-A2 descriptive,primorsky,ERA5-Land box mean,1 Nov-30 Apr,75,-0.01184,-1043.00000,47791.66667,1.00000,-4.76641,0.00000,-0.01646,-0.00731,-0.87650,-1.21806,-0.54127,0.17198,refuted
+H-A2 descriptive,minusinsk,ERA5-Land box mean,DJF,75,-0.00827,-679.00000,47791.66667,1.00000,-3.10137,0.00193,-0.01322,-0.00307,-0.61221,-0.97805,-0.22749,0.22522,refuted
+H-A2 descriptive,minusinsk,ERA5-Land box mean,1 Nov-30 Apr,75,-0.00984,-1039.00000,64750.17269,1.35484,-4.07922,0.00005,-0.01459,-0.00576,-0.72844,-1.07997,-0.42603,0.19936,refuted
+H-A2a alongside (ERA5-Land box mean; bias flagged),mountain_grove,ERA5-Land box mean,DJF,75,-0.00171,-163.00000,47267.69192,0.98904,-0.74513,0.45619,-0.00707,0.00342,-0.12666,-0.52353,0.25322,0.19115,inconclusive
+H-A2a alongside (ERA5-Land box mean; bias flagged),mountain_grove,ERA5-Land box mean,1 Nov-30 Apr,75,-0.00167,-221.00000,33483.18265,0.70061,-1.20229,0.22925,-0.00399,0.00095,-0.12361,-0.29545,0.07059,0.18481,refuted

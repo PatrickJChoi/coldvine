@@ -1,0 +1,8 @@
+interpretation
+"H-A1/H-A4a: the site-level (station-corrected) result decides the verdict; the area-level result is reported beside it with its own criteria (PREREGISTRATION section 8: 'the site-level result is decisive'); applied to H-A4a as well, which uses 'the H-A1 model'."
+H-A1/H-A4a: WVI and MDST are standardized over the analysis sample (all units and seasons in the model).
+MDST: mean of daily (Tmax + Tmin) / 2 over 1 Nov - 30 Apr.
+Area level: every ERA5-Land land cell in the box; Minusinsk cells above 500 m excluded (primary mask).
+"H-A2a primary series: the mean, per winter, of the station-corrected DJF WVI of Mountain Grove's two anchors (one test, as in section 8); each anchor is reported alongside."
+H-A2a total change = Sen's slope x 74 years (winters 1951-2025); its 95% CI from the slope's rank-based CI with the Hamed-Rao variance. Refuted if slope <= 0 and the CI's upper end < +SESOI.
+"ERA5-Land box mean (H-A2, alongside): WVI of the box-mean local-day series (land cells; Minusinsk masked)."

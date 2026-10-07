@@ -1,0 +1,19 @@
+hypothesis,analysis,level,outcome,n,clusters,events,fsf,ame_per_sd_wvi,se,ci_lo,ci_hi,beta_wvi,p_beta_wvi,rule
+H-A1,primary,site,NYUS.1 Concord LT50,1050,300,238,0.2267,0.0682,0.0205,0.0280,0.1084,0.5143,0.0017,supported
+H-A1,frost threshold LT10,site,NYUS.1 Concord LT10,1050,300,320,0.3048,0.0567,0.0220,0.0136,0.0997,0.3786,0.0119,supported
+H-A1,frost threshold LT90,site,NYUS.1 Concord LT90,1050,300,136,0.1295,0.0365,0.0205,-0.0037,0.0767,0.3854,0.0785,inconclusive
+H-A1,WVI window 1 Nov-30 Apr,site,NYUS.1 Concord LT50,1050,300,238,0.2267,0.1100,0.0229,0.0650,0.1550,0.8472,0.0000,supported
+H-A1,UTC days,site,NYUS.1 Concord LT50,1050,300,250,0.2381,0.0545,0.0217,0.0121,0.0970,0.4147,0.0147,supported
+H-A1,model: WAUS.2 Concord,site,WAUS.2 Concord LT50,1050,300,25,0.0238,-0.0030,0.0102,-0.0230,0.0170,-0.1375,0.7680,refuted
+H-A1,cultivar: Sunbelt (WAUS.2),site,WAUS.2 Sunbelt LT50,1050,300,23,0.0219,0.0114,0.0089,-0.0060,0.0289,0.5625,0.1774,refuted
+H-A1,station correction: raw ERA5-Land at anchor cells,site,NYUS.1 Concord LT50,1050,300,66,0.0629,-0.0071,0.0132,-0.0330,0.0189,-0.1516,0.5983,refuted
+H-A1,primary,area,NYUS.1 Concord LT50,64725,300,2973,0.0459,-0.0054,0.0090,-0.0231,0.0123,-0.1516,0.5586,refuted
+H-A1,frost threshold LT10,area,NYUS.1 Concord LT10,64725,300,5599,0.0865,-0.0021,0.0101,-0.0220,0.0178,-0.0351,0.8358,refuted
+H-A1,frost threshold LT90,area,NYUS.1 Concord LT90,64725,300,1117,0.0173,-0.0074,0.0063,-0.0197,0.0048,-0.4927,0.2332,refuted
+H-A1,WVI window 1 Nov-30 Apr,area,NYUS.1 Concord LT50,64725,300,2973,0.0459,-0.0001,0.0111,-0.0218,0.0216,-0.0026,0.9934,refuted
+H-A1,UTC days,area,NYUS.1 Concord LT50,64725,300,3467,0.0536,-0.0027,0.0094,-0.0210,0.0157,-0.0666,0.7777,refuted
+H-A1,model: WAUS.2 Concord,area,WAUS.2 Concord LT50,64725,300,288,0.0044,0.0006,0.0018,-0.0029,0.0042,0.1488,0.7233,refuted
+H-A1,cultivar: Sunbelt (WAUS.2),area,WAUS.2 Sunbelt LT50,64725,300,298,0.0046,0.0019,0.0021,-0.0022,0.0061,0.4279,0.3134,refuted
+H-A1,Minusinsk mask off,area,NYUS.1 Concord LT50,69075,300,3037,0.0440,-0.0047,0.0084,-0.0211,0.0117,-0.1389,0.5786,refuted
+H-A1,Minusinsk mask 400 m,area,NYUS.1 Concord LT50,55800,300,2865,0.0513,-0.0074,0.0105,-0.0279,0.0131,-0.1881,0.4852,refuted
+H-A1,Minusinsk mask 600 m,area,NYUS.1 Concord LT50,66300,300,3000,0.0452,-0.0050,0.0088,-0.0222,0.0122,-0.1446,0.5706,refuted
