@@ -1,0 +1,44 @@
+# Model screening (PREREGISTRATION section 7), Rule A: historical runs only (1984-2014; Dec 1984 completes the
+# 1985 DJF winter). Model sets as registered (section 4): NEX-GDDP-CMIP6 v2.0, the 30 models with tasmax+tasmin
+# for historical, SSP2-4.5 and SSP5-8.5 (31 on the NCCS THREDDS listing of 2026-10-08, minus GFDL-CM4_gr2, a
+# duplicate grid of GFDL-CM4); ISIMIP3b, 12 models (5 primary, 7 secondary). Only the 'historical' scenario is
+# downloaded. Run:  $env:PYTHONPATH="src"; .venv\Scripts\python scripts\fetch_screening.py --source nex|isimip
+years: [1984, 2014]
+out_dir: data/raw/pilot          # the pilot's folders: files already downloaded are reused
+manifest: data/raw/pilot/manifest.csv
+regions: [tampa, finger_lakes, santa_cruz_mtns, primorsky, minusinsk, mountain_grove]
+variables: [tasmax, tasmin]
+nex:
+  ACCESS-CM2: r1i1p1f1
+  ACCESS-ESM1-5: r1i1p1f1
+  BCC-CSM2-MR: r1i1p1f1
+  CMCC-CM2-SR5: r1i1p1f1
+  CMCC-ESM2: r1i1p1f1
+  CNRM-CM6-1: r1i1p1f2
+  CNRM-ESM2-1: r1i1p1f2
+  CanESM5: r1i1p1f1
+  EC-Earth3: r1i1p1f1
+  EC-Earth3-Veg-LR: r1i1p1f1
+  FGOALS-g3: r3i1p1f1
+  GFDL-CM4: r1i1p1f1
+  GFDL-ESM4: r1i1p1f1
+  GISS-E2-1-G: r1i1p1f2
+  HadGEM3-GC31-LL: r1i1p1f3
+  INM-CM4-8: r1i1p1f1
+  INM-CM5-0: r1i1p1f1
+  IPSL-CM6A-LR: r1i1p1f1
+  KACE-1-0-G: r1i1p1f1
+  KIOST-ESM: r1i1p1f1
+  MIROC-ES2L: r1i1p1f2
+  MIROC6: r1i1p1f1
+  MPI-ESM1-2-HR: r1i1p1f1
+  MPI-ESM1-2-LR: r1i1p1f1
+  MRI-ESM2-0: r1i1p1f1
+  NESM3: r1i1p1f1
+  NorESM2-LM: r1i1p1f1
+  NorESM2-MM: r1i1p1f1
+  TaiESM1: r1i1p1f1
+  UKESM1-0-LL: r1i1p1f2
+isimip:
+  primary: [GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL]
+  secondary: [CanESM5, CNRM-CM6-1, CNRM-ESM2-1, EC-Earth3, KACE-1-0-G, MIROC6, TaiESM1]
