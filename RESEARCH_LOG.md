@@ -1007,3 +1007,22 @@ cells (Minusinsk 317 under the 500 m mask). Interpretations used are listed in d
 - **Rule A interpretation:** "the region's land cells" for model grids: a model cell counts as land if at least half
   of the ERA5-Land 0.1-degree cells inside it are land (ERA5-Land is missing over sea); the Minusinsk elevation mask is
   applied at the model's own resolution (as in the pilot).
+
+### 2026-10-08: screening Rule A (historical 1985-2014; `scripts/screening_rule_a.py`, commit 6d21291)
+
+docs/phase6/screening_rule_a*.csv. NEX: 29 of the registered 30 models screened. **CMCC-CM2-SR5 could not be
+downloaded:** the NCCS THREDDS catalog lists its historical tasmax/tasmin directories with no files (2026-10-08); the
+same years are on the AWS S3 bucket only as whole global files, 62 files = 15.2 GB, above the approved size. Not
+downloaded; asked the PI. ISIMIP3b: all 12.
+
+| Region | NEX passing (of 29) | NEX excluded | ISIMIP passing (of 12) | Shared product bias |
+|---|---|---|---|---|
+| Finger Lakes | 26 | EC-Earth3, NESM3, TaiESM1 | 12 | none |
+| Mountain Grove | 22 | EC-Earth3, EC-Earth3-Veg-LR, GFDL-CM4, INM-CM4-8, INM-CM5-0, NESM3, UKESM1-0-LL | 11 (KACE-1-0-G excluded) | none |
+| Minusinsk | 29 | none | 12 | **NEX: coldest night and WVI** (the known case; NEX direct-route false springs in Minusinsk flagged unreliable) |
+| Primorsky | 23 | CMCC-ESM2, EC-Earth3, HadGEM3-GC31-LL, KACE-1-0-G, NESM3, UKESM1-0-LL | 12 | mean Tmin in both products |
+| Tampa | 16 | 13 models (WVI too high in 20 of 29, coldest night too cold in 14) | 12 | none |
+| Santa Cruz Mtns | 29 | none | 12 | ISIMIP: mean Tmin |
+
+Every product keeps >= 5 models in every region, so all ensembles are used. Shared-bias metrics are limitations of
+the product there and did not count towards excluding models.
