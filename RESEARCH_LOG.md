@@ -1070,3 +1070,16 @@ Next (Phase 6b): future projections as registered; download sizes reported to th
   models significant (19.14 rounded up); 80% of 29 = 24 models agreeing on sign (23.2 rounded up). Where screening
   leaves fewer NEX models, the thresholds are recomputed on the screened count (logged with each result).
 - configs/firewall.yaml: future-scenario data opened by the PI's instruction of 2026-10-09.
+
+### 2026-10-09: method specifications fixed by the PI before any future output was computed
+
+The registration names these components but does not specify them (logged as interpretations, PI's choices):
+- **B3 (H-B1 soil model):** OLS per region and calendar month (Nov-Apr) on ERA5-Land cell-days 1985-2014; target the
+  daily minimum of soil layer 2 (7-28 cm); predictors 7-day and 30-day mean air temperature, log(1 + SWE) and their
+  interactions. Validated by holding out whole winters (trained on snowy winters, tested on low-snow ones).
+- **S2 (degree-day snow cross-check):** snowfall when daily mean temperature < 1 degC, melt = DDF x max(Tmean - 0 degC, 0);
+  DDF calibrated per region by driving S2 with ERA5-Land's own temperature and precipitation against ERA5-Land SWE,
+  1985-2014 (needs ERA5-Land daily precipitation, historical; small download).
+- **Weighted ensemble (sensitivity):** ClimWIP (Knutti et al. 2017; Brunner et al. 2020) on the four Rule A metrics,
+  each normalized by its spread across models; performance = distance to ERA5-Land; independence = the same distance
+  between models; sigma_D and sigma_S = median pairwise distance.
