@@ -1083,3 +1083,25 @@ The registration names these components but does not specify them (logged as int
 - **Weighted ensemble (sensitivity):** ClimWIP (Knutti et al. 2017; Brunner et al. 2020) on the four Rule A metrics,
   each normalized by its spread across models; performance = distance to ERA5-Land; independence = the same distance
   between models; sigma_D and sigma_S = median pairwise distance.
+
+### 2026-10-09/10: Phase 6b implementation (code only; interpretations, no results yet)
+
+Code: `coldvine.qdm`, `coldvine.robust`, `coldvine.projectb`; scripts `future_projectA.py`, `future_wvi.py`,
+`future_projectB.py`, `future_decisions.py` (all tested on synthetic data). Interpretations of the registration:
+- **QDM route:** each model's monthly quantile changes (future period vs its own 1985-2014 run, own days, model cell
+  nearest the site with data) are applied to the baseline series (historical day sequence kept): additive for
+  Tmax/Tmin; multiplicative with SSR for SWE and precipitation (Project B). Baseline seasons 1985-2014 stand for each
+  future period. Hourly values for chill: the baseline ERA5-Land hourly trace rescaled to the new daily extremes.
+- **Region value (H-A3, H-A4b):** the mean over the region's anchor sites of the per-season indicator; Tampa and the
+  Santa Cruz Mountains descriptive. Change = 30-season future mean minus baseline mean.
+- **sigma (section 8):** interannual SD of the linearly detrended baseline series of the same metric: the site baseline
+  (QDM route) or the model's own 1985-2014 run (direct route; H-A2b). For H-A4b the series is the per-season paired
+  difference (Concord minus vinifera). Where the baseline has no events (sigma = 0) any change counts as significant.
+- **Sign agreement:** share of models whose change has the sign of the ensemble median.
+- **H-A2b:** SESOI applied to the ensemble median of the relative WVI change (5%); significance on absolute changes.
+- **H-B1:** E = mean over winters and cells of the days with B3-predicted soil minimum below the threshold; S2's own
+  historical snow is the S2 reference; "S1 and S2 agree on sign" compares the signs of the screened-ensemble medians of
+  (snow + air effect). Note: where historical exposure is ~0 (e.g. Finger Lakes at -5.8 degC), the air effect cannot
+  be negative and any positive snow effect counts as "snow effect dominates"; effects are not additive.
+- **Direct route:** model's own daily series at the site cell (UTC days), Tmin capped at Tmax, hourly from chillR's
+  curve with day of year from the model calendar's month and day.
