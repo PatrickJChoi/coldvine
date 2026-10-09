@@ -28,3 +28,14 @@ def test_seasons_of_skips_incomplete_seasons():
     assert got == [1951, 1952]
     got2 = [s for s, *_ in seasons_of(idx[5:], np.zeros((len(idx) - 5, 1)))]
     assert got2 == [1952]
+
+
+def test_season_block_labels_hybrids_and_uncovering():
+    H, a = _hourly()
+    d = pd.date_range(a, periods=365, freq="D")
+    o1 = season_block(H, a)
+    o2 = season_block(H, a, months=d.month.to_numpy(), days=d.day.to_numpy(), hybrids=True,
+                      from_days={"15 Apr": 257, "never": 400})
+    assert np.allclose(o1["wvi"], o2["wvi"]) and "fs|WAUS.2 Marquette LT50" in o2
+    assert not np.asarray(o2["fsu|never|NYUS.1 Concord LT50"]).any()
+    assert (np.asarray(o2["fsu|15 Apr|NYUS.1 Concord LT50"]) <= np.asarray(o2["fs|NYUS.1 Concord LT50"])).all()

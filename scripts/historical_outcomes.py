@@ -42,9 +42,17 @@ NYUS_CV = ["Concord", "Cabernet Sauvignon", "Riesling"]
 OUT = ROOT / "outputs" / "phase6"
 
 
-def season_block(H: np.ndarray, start: pd.Timestamp, tmax=None, tmin=None) -> dict:
+HYBRIDS = ["Brianna", "Frontenac", "La Crescent", "Marquette", "Petite Pearl"]
+
+
+def season_block(H: np.ndarray, start: pd.Timestamp, tmax=None, tmin=None, months=None, days=None,
+                 hybrids: bool = False, from_days: dict | None = None) -> dict:
     """Outcomes for one season. H: hourly (hours x n) from 1 Aug 00:00 in the chosen day definition. If tmax/tmin
-    (days x n) are given, each day's hourly trace is rescaled to them first (station-corrected series)."""
+    (days x n) are given, each day's hourly trace is rescaled to them first (station-corrected series).
+    months/days: calendar labels of the season's days (model calendars, e.g. 360-day); default: real dates from start.
+    hybrids: also the WAUS.2 refit hybrids (no budbreak rule; dormant-bud false springs, a lower bound).
+    from_days: {name: day index or array (n,)}: NYUS.1 LT50 false springs counted only from that day (Minusinsk
+    uncovering dates), as fsu|<name>|<run>."""
     nd = H.shape[0] // 24
     D = H.reshape(nd, 24, -1)
     if tmax is not None:
@@ -53,12 +61,16 @@ def season_block(H: np.ndarray, start: pd.Timestamp, tmax=None, tmin=None) -> di
     mx, mn = D.max(axis=1), D.min(axis=1)
     tmean = (mx + mn) / 2
     P = dynamic_model(H).reshape(nd, 24, -1).mean(axis=1)
-    dates = pd.date_range(start, periods=nd, freq="D")
-    djf = np.flatnonzero(dates.month.isin([12, 1, 2]))
-    na = np.flatnonzero((dates >= pd.Timestamp(start.year, 11, 1)) & (dates <= pd.Timestamp(start.year + 1, 4, 30)))
+    if months is None:
+        dates = pd.date_range(start, periods=nd, freq="D")
+        months, days = dates.month.to_numpy(), dates.day.to_numpy()
+    months, days = np.asarray(months), np.asarray(days)
+    djf = np.flatnonzero(np.isin(months, [12, 1, 2]))
+    na = np.flatnonzero(np.isin(months, [11, 12, 1, 2, 3, 4]))
     out = {"wvi": np.diff(mn[djf], axis=0).std(axis=0, ddof=1),
            "wvi_novapr": np.diff(mn[na], axis=0).std(axis=0, ddof=1),
-           "mdst": tmean[na].mean(axis=0)}
+           "mdst": tmean[na].mean(axis=0),
+           "thaw_days": (mx[djf] > 0).sum(axis=0)}
     for cv in NYUS_CV:
         ch = {lvl: nyus1_season(mx, mn, P, NYUS1[(cv, lvl)]) for lvl in (50, 10, 90)}
         for lvl in (50, 10, 90):
@@ -66,9 +78,12 @@ def season_block(H: np.ndarray, start: pd.Timestamp, tmax=None, tmin=None) -> di
             k = f"NYUS.1 {cv} LT{lvl}"
             out[f"fs|{k}"], out[f"ev|{k}"] = e["false_spring"], e["events"]
             out[f"mk|{k}"], out[f"onset|{k}"] = e["midwinter_kill"], e["onset"]
-    for cv in ["Concord", "Sunbelt"]:
+        for name, fd in (from_days or {}).items():
+            e = season_events(mn, ch[50], ch[50], 50, BUDBREAK_CH[cv], from_day=fd)
+            out[f"fsu|{name}|NYUS.1 {cv} LT50"] = e["false_spring"]
+    for cv in ["Concord", "Sunbelt"] + (HYBRIDS if hybrids else []):
         ch = waus2_season(tmean, WAUS2[cv])
-        e = season_events(mn, ch, ch, 50, WAUS2_BUDBREAK_HC[cv])
+        e = season_events(mn, ch, ch, 50, WAUS2_BUDBREAK_HC.get(cv) if cv in ("Concord", "Sunbelt") else None)
         k = f"WAUS.2 {cv} LT50"
         out[f"fs|{k}"], out[f"ev|{k}"] = e["false_spring"], e["events"]
         out[f"mk|{k}"], out[f"onset|{k}"] = e["midwinter_kill"], e["onset"]
