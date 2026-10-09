@@ -227,5 +227,39 @@ def wvi_decisions(screened: dict):
     pd.DataFrame(rows).to_csv(OUT / "decisions_wvi.csv", index=False, float_format="%.4f")
 
 
+def hb1_decisions():
+    """H-B1 (descriptive): "snow effect dominates" where snow effect > -(air effect) in >= 80% of the Rule B-screened
+    models and S1 and S2 agree on the sign; otherwise "not robust". Mountain Grove: per-model only (Rule B).
+    Interpretation (logged): "agree on sign" compares the sign of the screened-ensemble median of (snow + air effect)
+    in S1 and in S2."""
+    f = OUT / "projB_effects.csv"
+    if not f.exists():
+        return
+    e = pd.read_csv(f)
+    rb = pd.read_csv(P6 / "screening_rule_b.csv")
+    keep = {r: set(g[~g.excluded].model) for r, g in rb.groupby("region")}
+    status = {r: s for r, s in pd.read_csv(P6 / "screening_rule_b_summary.csv")[["region", "status"]].itertuples(index=False)}
+    rows = []
+    for (region, sc, per, mask, layer, thr), g in e.groupby(["region", "scenario", "period", "mask", "layer", "threshold"]):
+        g = g[g.model.isin(keep.get(region, set()))]
+        if g.empty:
+            continue
+        dom = (g.S1_snow > -g.S1_air)
+        s1 = float(np.sign(np.median(g.S1_snow + g.S1_air)))
+        s2 = float(np.sign(np.median(g.S2_snow + g.S2_air))) if "S2_snow" in g and g.S2_snow.notna().any() else np.nan
+        per_model_only = "per-model" in str(status.get(region, ""))
+        verdict = ("per-model results only (Rule B)" if per_model_only else
+                   "snow effect dominates" if dom.mean() >= 0.8 and s1 == s2 else "not robust")
+        rows.append({"hypothesis": "H-B1", "region": region, "scenario": sc, "period": per, "mask": mask, "layer": layer,
+                     "threshold": thr, "models": len(g), "share_snow_dominates": float(dom.mean()),
+                     "S1_air_median": g.S1_air.median(), "S1_snow_median": g.S1_snow.median(),
+                     "S1_total_median": g.S1_total.median(), "S2_air_median": g.get("S2_air", pd.Series(dtype=float)).median(),
+                     "S2_snow_median": g.get("S2_snow", pd.Series(dtype=float)).median(),
+                     "E_hist": g.E_hist.iloc[0], "S1_S2_sign_agree": s1 == s2, "verdict": verdict,
+                     "primary": (sc, per) == PRIMARY and layer == "soil2" and thr.startswith("LT50") and mask in ("none", "500 m (primary)")})
+    pd.DataFrame(rows).to_csv(OUT / "decisions_hb1.csv", index=False, float_format="%.4f")
+
+
 if __name__ == "__main__":
     main()
+    hb1_decisions()
