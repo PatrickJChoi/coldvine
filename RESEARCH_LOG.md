@@ -1047,3 +1047,14 @@ SWE (00/06/12/18 UTC mean; the hourly-product route logged above) per cell and m
   than ERA5-Land's). In Minusinsk and Primorsky GHCN SNWD reports only snow-covered days (no zeros), so no season
   met the 90% completeness rule and the envelope used ERA5-Land alone; Suifenhe has no SNWD. Not changed after the
   results; reported to the PI. Mountain Grove and the snow-free regions had no qualifying station seasons either.
+
+### 2026-10-09: PI decisions on screening
+
+1. CMCC-CM2-SR5: retry the NCCS server once when the future downloads start; if still missing, proceed with 29 NEX
+   models and log it as a deviation. The AR6 robustness thresholds are then computed on the models available (80% of
+   29 = 24 models; 66% of 29 = 20 models).
+2. Russian station snow depth: Rule B stays exactly as run. **Limitation:** the Minusinsk and Primorsky snow
+   envelopes rest on ERA5-Land alone. A "missing = snow-free" version may be added as a clearly labelled post-hoc
+   check that does not change which models are used.
+3. Mountain Grove, Rule B: per-model results only, as registered.
+Next (Phase 6b): future projections as registered; download sizes reported to the PI first (proceed only if < 30 GB).
