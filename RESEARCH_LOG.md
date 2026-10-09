@@ -1026,3 +1026,24 @@ downloaded; asked the PI. ISIMIP3b: all 12.
 
 Every product keeps >= 5 models in every region, so all ensembles are used. Shared-bias metrics are limitations of
 the product there and did not count towards excluding models.
+
+### 2026-10-09: screening Rule B (historical 1985-2014; `scripts/screening_rule_b.py`, commit 5282238)
+
+docs/phase6/screening_rule_b*.csv. Five Project B models, raw daily snw (ESGF), SSR + quantile mapping onto ERA5-Land
+SWE (00/06/12/18 UTC mean; the hourly-product route logged above) per cell and month; PI's definitions of 2026-10-08.
+
+| Region | Passing | Excluded (reason) | Status |
+|---|---|---|---|
+| Finger Lakes | HadGEM3-GC31-LL, IPSL-CM6A-LR, MPI-ESM1-2-LR, UKESM1-0-LL | AWI-ESM-1-REcoM (all 4 metrics outside: season too long, too early, too much snow) | ensemble |
+| Minusinsk | AWI-ESM-1-REcoM, HadGEM3-GC31-LL, IPSL-CM6A-LR, UKESM1-0-LL | MPI-ESM1-2-LR (melt too early, season too short) | ensemble |
+| Primorsky | HadGEM3-GC31-LL, IPSL-CM6A-LR, MPI-ESM1-2-LR, UKESM1-0-LL | AWI-ESM-1-REcoM (melt too late, too long, peak too high) | ensemble |
+| Mountain Grove | IPSL-CM6A-LR, UKESM1-0-LL | AWI-ESM-1-REcoM, HadGEM3-GC31-LL, MPI-ESM1-2-LR (plausibility) | **per-model only (2 of 5)** |
+| Tampa, Santa Cruz Mtns | all 5 | none (no continuous snow cover in ERA5-Land or any model) | ensemble (trivially) |
+
+- **Mountain Grove:** ERA5-Land has continuous cover in 2 of 30 winters (0.07). With the frequency reading, AWI and
+  MPI (0 winters) and HadGEM3 (5 winters, 0.17 > 2 x 0.07) fail plausibility. With frequencies this low, one or two
+  winters decide the outcome.
+- **Station reference:** used in the Finger Lakes only (3 stations; stations' continuous runs are ~50 days shorter
+  than ERA5-Land's). In Minusinsk and Primorsky GHCN SNWD reports only snow-covered days (no zeros), so no season
+  met the 90% completeness rule and the envelope used ERA5-Land alone; Suifenhe has no SNWD. Not changed after the
+  results; reported to the PI. Mountain Grove and the snow-free regions had no qualifying station seasons either.
