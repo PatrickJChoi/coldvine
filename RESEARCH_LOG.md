@@ -1058,3 +1058,15 @@ SWE (00/06/12/18 UTC mean; the hourly-product route logged above) per cell and m
    check that does not change which models are used.
 3. Mountain Grove, Rule B: per-model results only, as registered.
 Next (Phase 6b): future projections as registered; download sizes reported to the PI first (proceed only if < 30 GB).
+
+## 2026-10-09: Phase 6b (future projections) starts
+
+- **Download sizes** (reported to the PI before any future download): NEX tasmax/tasmin 2.8 GB; ISIMIP 7.8 GB; ESGF
+  snw 5.5 GB; AWI-ESM-1-REcoM raw tasmax/tasmin/pr 9.5 GB; NEX pr+tas for S2 0.5 GB; ESGF tsl 57.2 GB (whole files).
+  **PI: option 1, everything except model soil temperature, ~26 GB.** The optional model-soil (tsl) cross-check of
+  DATA_PLAN.md is dropped; it is in no registered analysis. Free disk space 77 GB.
+- **Deviation: CMCC-CM2-SR5.** Retried on the NCCS server on 2026-10-09: still no files (historical, SSP2-4.5,
+  SSP5-8.5). Proceeding with **29 NEX models**. AR6 robustness thresholds on the models available: 66% of 29 = 20
+  models significant (19.14 rounded up); 80% of 29 = 24 models agreeing on sign (23.2 rounded up). Where screening
+  leaves fewer NEX models, the thresholds are recomputed on the screened count (logged with each result).
+- configs/firewall.yaml: future-scenario data opened by the PI's instruction of 2026-10-09.
