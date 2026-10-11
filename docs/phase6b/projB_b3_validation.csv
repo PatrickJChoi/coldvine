@@ -1,0 +1,25 @@
+region,layer,set,rmse,bias,n
+finger_lakes,soil2,train: snowy winters,1.1842,0.0,407700
+finger_lakes,soil2,test: low-snow winters,1.2253,0.2207,407850
+finger_lakes,soil3,train: snowy winters,0.8962,0.0,407700
+finger_lakes,soil3,test: low-snow winters,0.8193,0.1627,407850
+minusinsk,soil2,train: snowy winters,0.8833,-0.0,1019250
+minusinsk,soil2,test: low-snow winters,1.5861,0.4485,1019625
+minusinsk,soil3,train: snowy winters,0.5361,-0.0,1019250
+minusinsk,soil3,test: low-snow winters,0.9345,0.3364,1019625
+mountain_grove,soil2,train: snowy winters,1.4332,0.0,271700
+mountain_grove,soil2,test: low-snow winters,1.5257,-0.0255,272000
+mountain_grove,soil3,train: snowy winters,0.6275,-0.0,271700
+mountain_grove,soil3,test: low-snow winters,0.6211,-0.0634,272000
+primorsky,soil2,train: snowy winters,1.0613,-0.0,803936
+primorsky,soil2,test: low-snow winters,1.893,0.7402,805416
+primorsky,soil3,train: snowy winters,0.819,-0.0,803936
+primorsky,soil3,test: low-snow winters,1.6059,0.7105,805416
+santa_cruz_mtns,soil2,train: snowy winters,0.9681,0.0,78793
+santa_cruz_mtns,soil2,test: low-snow winters,1.3891,-0.0149,78880
+santa_cruz_mtns,soil3,train: snowy winters,0.5893,-0.0,78793
+santa_cruz_mtns,soil3,test: low-snow winters,0.6518,0.0393,78880
+tampa,soil2,train: snowy winters,1.5241,0.0,105777
+tampa,soil2,test: low-snow winters,1.5497,-0.1248,291124
+tampa,soil3,train: snowy winters,0.5755,-0.0,105777
+tampa,soil3,test: low-snow winters,0.6488,-0.1278,291124

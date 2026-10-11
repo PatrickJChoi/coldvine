@@ -1,0 +1,5 @@
+region,layer,set,rmse,bias,n
+mountain_grove,soil2,train: snowy winters,1.4332,0.0000,271700
+mountain_grove,soil2,test: low-snow winters,1.5257,-0.0255,272000
+mountain_grove,soil3,train: snowy winters,0.6275,-0.0000,271700
+mountain_grove,soil3,test: low-snow winters,0.6211,-0.0634,272000

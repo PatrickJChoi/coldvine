@@ -1105,3 +1105,29 @@ Code: `coldvine.qdm`, `coldvine.robust`, `coldvine.projectb`; scripts `future_pr
   be negative and any positive snow effect counts as "snow effect dominates"; effects are not additive.
 - **Direct route:** model's own daily series at the site cell (UTC days), Tmin capped at Tmax, hourly from chillR's
   curve with day of year from the model calendar's month and day.
+
+## 2026-10-10: Phase 6b results (docs/phase6b/)
+
+All downloads complete (NEX 29 models; Tampa's 328 failed files re-fetched). Primary: SSP2-4.5, 2071-2100, QDM route,
+station-corrected sites, screened ensembles. No method was changed in response to a result.
+
+- **H-A3 (FSF increase, steady-cold; SESOI 0.10):**
+  - Primorsky: **refuted** (equivalence; NEX and ISIMIP medians +0.008). NYUS.1 gives ~no false springs there in any
+    period (historical result), so the change is near zero; sigma = 0, so tiny changes count as significant (hence
+    "(b)" in the ClimWIP sensitivity). Section 10 caveat: refutation by equivalence is not conservative given the low
+    bias of site false-spring counts.
+  - Minusinsk: **(c) no robust change** (medians -0.11 in both products; FSF falls, but < 66% of models significant).
+  - Two-sided, reported: Finger Lakes refuted (equivalence; medians -0.05/-0.07); Mountain Grove (c) (medians
+    -0.28/-0.23, 64% of NEX models significant, all agree on the decrease). Tampa, Santa Cruz: no change (descriptive).
+- **H-A4b (Concord minus each vinifera, steady-cold): refuted** in Primorsky and Minusinsk against both cultivars, in
+  every route, ensemble, scenario and period except ClimWIP Minusinsk/Riesling SSP5-8.5 ("(b), contrary").
+- **H-A2b (WVI increase): Finger Lakes refuted** (robust decrease in both products, medians -21% and -22%);
+  **Mountain Grove (c) no robust change** (conflicting; medians -7%/-8%).
+- **H-B1 (snow effect dominates?):** Finger Lakes and Minusinsk: "snow effect dominates" (all screened models; S1 and
+  S2 agree). Finger Lakes caveat: historical exposure ~0, so the air effect cannot be negative. Primorsky: not robust
+  (75% of models). Mountain Grove: per-model only (Rule B). Tampa, Santa Cruz: no exposure.
+- **Midwinter kill alongside** (screened medians, SSP2-4.5 2071-2100): Minusinsk Concord 0.99 -> 0.86, vinifera ~1.0
+  -> ~1.0; Primorsky Concord 0.30 -> 0.13-0.15, Cabernet Sauvignon 0.87 -> 0.51-0.59, Riesling 0.72 -> 0.32-0.38.
+- Sensitivities (LT10/LT90, direct route, UTC days, raw ERA5-Land, WAUS.2/Sunbelt, hybrids, uncovering dates,
+  ensembles, masks, Project B variants) and secondary scenarios: docs/phase6b/decisions*.csv. The confirmatory verdicts
+  hold across routes and ensembles; exceptions are listed in those files.

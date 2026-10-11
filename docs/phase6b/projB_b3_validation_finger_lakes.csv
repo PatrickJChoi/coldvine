@@ -1,0 +1,5 @@
+region,layer,set,rmse,bias,n
+finger_lakes,soil2,train: snowy winters,1.1842,0.0000,407700
+finger_lakes,soil2,test: low-snow winters,1.2253,0.2207,407850
+finger_lakes,soil3,train: snowy winters,0.8962,0.0000,407700
+finger_lakes,soil3,test: low-snow winters,0.8193,0.1627,407850

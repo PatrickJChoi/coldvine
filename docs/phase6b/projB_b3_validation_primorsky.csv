@@ -1,0 +1,5 @@
+region,layer,set,rmse,bias,n
+primorsky,soil2,train: snowy winters,1.0613,-0.0000,803936
+primorsky,soil2,test: low-snow winters,1.8930,0.7402,805416
+primorsky,soil3,train: snowy winters,0.8190,-0.0000,803936
+primorsky,soil3,test: low-snow winters,1.6059,0.7105,805416

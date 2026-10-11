@@ -1,0 +1,5 @@
+region,layer,set,rmse,bias,n
+minusinsk,soil2,train: snowy winters,0.8833,-0.0000,1019250
+minusinsk,soil2,test: low-snow winters,1.5861,0.4485,1019625
+minusinsk,soil3,train: snowy winters,0.5361,-0.0000,1019250
+minusinsk,soil3,test: low-snow winters,0.9345,0.3364,1019625

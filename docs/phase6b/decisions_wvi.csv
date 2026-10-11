@@ -1,0 +1,289 @@
+hypothesis,region,mask_m,window,scenario,period,ensemble,NEX_n,NEX_median,NEX_share_significant,NEX_share_agree,NEX_class,NEX_n_significant,NEX_median_rel,ISIMIP_n,ISIMIP_median,ISIMIP_share_significant,ISIMIP_share_agree,ISIMIP_class,ISIMIP_n_significant,ISIMIP_median_rel,tier,primary
+thaw (descriptive),finger_lakes,,DJF,ssp245,2041-2070,screened,26,12.8437,0.8846,0.9615,robust increase,23,0.2482,12,14.8575,1.0000,1.0000,robust increase,12,0.2748,descriptive,False
+thaw (descriptive),finger_lakes,,DJF,ssp245,2041-2070,unscreened,29,13.5299,0.8966,0.9655,robust increase,26,0.2493,12,14.8575,1.0000,1.0000,robust increase,12,0.2748,descriptive,False
+H-A2b,finger_lakes,,DJF,ssp245,2041-2070,screened,26,-0.8900,1.0000,1.0000,robust decrease,26,-0.1586,12,-0.7681,1.0000,1.0000,robust decrease,12,-0.1641,refuted,False
+H-A2b,finger_lakes,,DJF,ssp245,2041-2070,unscreened,29,-0.8959,1.0000,1.0000,robust decrease,29,-0.1603,12,-0.7681,1.0000,1.0000,robust decrease,12,-0.1641,refuted,False
+thaw (descriptive),finger_lakes,,DJF,ssp245,2071-2100,screened,26,17.6667,0.9231,1.0000,robust increase,24,0.3330,12,18.6500,1.0000,1.0000,robust increase,12,0.3488,descriptive,True
+thaw (descriptive),finger_lakes,,DJF,ssp245,2071-2100,unscreened,29,17.7333,0.9310,1.0000,robust increase,27,0.3383,12,18.6500,1.0000,1.0000,robust increase,12,0.3488,descriptive,False
+H-A2b,finger_lakes,,DJF,ssp245,2071-2100,screened,26,-1.0798,1.0000,1.0000,robust decrease,26,-0.2074,12,-0.9804,1.0000,1.0000,robust decrease,12,-0.2155,refuted,True
+H-A2b,finger_lakes,,DJF,ssp245,2071-2100,unscreened,29,-1.0821,1.0000,1.0000,robust decrease,29,-0.2100,12,-0.9804,1.0000,1.0000,robust decrease,12,-0.2155,refuted,False
+thaw (descriptive),finger_lakes,,DJF,ssp585,2041-2070,screened,26,16.8466,0.9231,0.9615,robust increase,24,0.3210,12,16.7460,1.0000,1.0000,robust increase,12,0.3039,descriptive,False
+thaw (descriptive),finger_lakes,,DJF,ssp585,2041-2070,unscreened,29,17.2402,0.9310,0.9655,robust increase,27,0.3318,12,16.7460,1.0000,1.0000,robust increase,12,0.3039,descriptive,False
+H-A2b,finger_lakes,,DJF,ssp585,2041-2070,screened,26,-1.1632,1.0000,1.0000,robust decrease,26,-0.2020,12,-0.9747,1.0000,1.0000,robust decrease,12,-0.1990,refuted,False
+H-A2b,finger_lakes,,DJF,ssp585,2041-2070,unscreened,29,-1.1783,1.0000,1.0000,robust decrease,29,-0.2042,12,-0.9747,1.0000,1.0000,robust decrease,12,-0.1990,refuted,False
+thaw (descriptive),finger_lakes,,DJF,ssp585,2071-2100,screened,26,26.6333,0.9615,1.0000,robust increase,25,0.4989,12,27.4167,1.0000,1.0000,robust increase,12,0.5193,descriptive,False
+thaw (descriptive),finger_lakes,,DJF,ssp585,2071-2100,unscreened,29,26.8333,0.9655,1.0000,robust increase,28,0.5062,12,27.4167,1.0000,1.0000,robust increase,12,0.5193,descriptive,False
+H-A2b,finger_lakes,,DJF,ssp585,2071-2100,screened,26,-1.5704,1.0000,1.0000,robust decrease,26,-0.2766,12,-1.4138,1.0000,1.0000,robust decrease,12,-0.3104,refuted,False
+H-A2b,finger_lakes,,DJF,ssp585,2071-2100,unscreened,29,-1.5905,1.0000,1.0000,robust decrease,29,-0.2771,12,-1.4138,1.0000,1.0000,robust decrease,12,-0.3104,refuted,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp245,2041-2070,screened,26,16.7477,0.8462,0.9615,robust increase,22,0.1238,12,18.0540,1.0000,1.0000,robust increase,12,0.1285,descriptive,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp245,2041-2070,unscreened,29,17.4517,0.8621,0.9655,robust increase,25,0.1297,12,18.0540,1.0000,1.0000,robust increase,12,0.1285,descriptive,False
+H-A2b,finger_lakes,,Nov-Apr,ssp245,2041-2070,screened,26,-0.5004,0.9615,1.0000,robust decrease,25,-0.0967,12,-0.3693,0.9167,1.0000,robust decrease,11,-0.0880,refuted,False
+H-A2b,finger_lakes,,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.5234,0.9655,1.0000,robust decrease,28,-0.0983,12,-0.3693,0.9167,1.0000,robust decrease,11,-0.0880,refuted,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp245,2071-2100,screened,26,21.6667,0.9231,1.0000,robust increase,24,0.1558,12,22.0500,1.0000,1.0000,robust increase,12,0.1586,descriptive,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp245,2071-2100,unscreened,29,22.1000,0.9310,1.0000,robust increase,27,0.1599,12,22.0500,1.0000,1.0000,robust increase,12,0.1586,descriptive,False
+H-A2b,finger_lakes,,Nov-Apr,ssp245,2071-2100,screened,26,-0.5863,1.0000,1.0000,robust decrease,26,-0.1174,12,-0.4525,1.0000,1.0000,robust decrease,12,-0.1031,refuted,False
+H-A2b,finger_lakes,,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.6272,1.0000,1.0000,robust decrease,29,-0.1178,12,-0.4525,1.0000,1.0000,robust decrease,12,-0.1031,refuted,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp585,2041-2070,screened,26,20.9115,0.9615,1.0000,robust increase,25,0.1520,12,20.3988,1.0000,1.0000,robust increase,12,0.1451,descriptive,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp585,2041-2070,unscreened,29,21.4908,0.9655,1.0000,robust increase,28,0.1543,12,20.3988,1.0000,1.0000,robust increase,12,0.1451,descriptive,False
+H-A2b,finger_lakes,,Nov-Apr,ssp585,2041-2070,screened,26,-0.6305,1.0000,1.0000,robust decrease,26,-0.1280,12,-0.5271,0.9167,1.0000,robust decrease,11,-0.1180,refuted,False
+H-A2b,finger_lakes,,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.6442,1.0000,1.0000,robust decrease,29,-0.1299,12,-0.5271,0.9167,1.0000,robust decrease,11,-0.1180,refuted,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp585,2071-2100,screened,26,31.7000,0.9615,1.0000,robust increase,25,0.2295,12,32.6500,1.0000,1.0000,robust increase,12,0.2362,descriptive,False
+thaw (descriptive),finger_lakes,,Nov-Apr,ssp585,2071-2100,unscreened,29,31.9667,0.9655,1.0000,robust increase,28,0.2319,12,32.6500,1.0000,1.0000,robust increase,12,0.2362,descriptive,False
+H-A2b,finger_lakes,,Nov-Apr,ssp585,2071-2100,screened,26,-0.8288,1.0000,1.0000,robust decrease,26,-0.1689,12,-0.7723,1.0000,1.0000,robust decrease,12,-0.1731,refuted,False
+H-A2b,finger_lakes,,Nov-Apr,ssp585,2071-2100,unscreened,29,-0.8816,1.0000,1.0000,robust decrease,29,-0.1704,12,-0.7723,1.0000,1.0000,robust decrease,12,-0.1731,refuted,False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp245,2041-2070,screened,29,2.1333,0.8621,0.9310,robust increase,25,0.7442,12,3.8644,1.0000,1.0000,robust increase,12,0.9942,descriptive,False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp245,2041-2070,unscreened,29,2.1333,0.8621,0.9310,robust increase,25,0.7442,12,3.8644,1.0000,1.0000,robust increase,12,0.9942,descriptive,False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp245,2041-2070,screened,29,-0.6496,0.7241,0.9655,robust decrease,21,-0.0950,12,-0.3315,0.5000,1.0000,no robust change,6,-0.0654,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp245,2041-2070,unscreened,29,-0.6496,0.7241,0.9655,robust decrease,21,-0.0950,12,-0.3315,0.5000,1.0000,no robust change,6,-0.0654,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp245,2071-2100,screened,29,4.1667,0.8966,0.9655,robust increase,26,1.2500,12,6.8000,1.0000,1.0000,robust increase,12,2.3583,descriptive,False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp245,2071-2100,unscreened,29,4.1667,0.8966,0.9655,robust increase,26,1.2500,12,6.8000,1.0000,1.0000,robust increase,12,2.3583,descriptive,False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp245,2071-2100,screened,29,-0.7491,0.7586,1.0000,robust decrease,22,-0.1036,12,-0.3384,0.6667,1.0000,robust decrease,8,-0.0652,refuted,False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp245,2071-2100,unscreened,29,-0.7491,0.7586,1.0000,robust decrease,22,-0.1036,12,-0.3384,0.6667,1.0000,robust decrease,8,-0.0652,refuted,False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp585,2041-2070,screened,29,3.5678,0.9310,0.9655,robust increase,27,1.1291,12,7.1845,1.0000,1.0000,robust increase,12,2.2934,descriptive,False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp585,2041-2070,unscreened,29,3.5678,0.9310,0.9655,robust increase,27,1.1291,12,7.1845,1.0000,1.0000,robust increase,12,2.2934,descriptive,False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp585,2041-2070,screened,29,-0.8501,0.8621,1.0000,robust decrease,25,-0.1217,12,-0.4114,0.5833,0.9167,no robust change,7,-0.0796,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp585,2041-2070,unscreened,29,-0.8501,0.8621,1.0000,robust decrease,25,-0.1217,12,-0.4114,0.5833,0.9167,no robust change,7,-0.0796,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp585,2071-2100,screened,29,9.4333,1.0000,1.0000,robust increase,29,3.3509,12,19.2333,1.0000,1.0000,robust increase,12,5.4670,descriptive,False
+thaw (descriptive),minusinsk,400.0000,DJF,ssp585,2071-2100,unscreened,29,9.4333,1.0000,1.0000,robust increase,29,3.3509,12,19.2333,1.0000,1.0000,robust increase,12,5.4670,descriptive,False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp585,2071-2100,screened,29,-1.6332,1.0000,1.0000,robust decrease,29,-0.2483,12,-0.8366,1.0000,1.0000,robust decrease,12,-0.1617,refuted,False
+wvi (descriptive),minusinsk,400.0000,DJF,ssp585,2071-2100,unscreened,29,-1.6332,1.0000,1.0000,robust decrease,29,-0.2483,12,-0.8366,1.0000,1.0000,robust decrease,12,-0.1617,refuted,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2041-2070,screened,29,12.1483,0.9655,1.0000,robust increase,28,0.2197,12,15.6770,1.0000,1.0000,robust increase,12,0.2716,descriptive,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2041-2070,unscreened,29,12.1483,0.9655,1.0000,robust increase,28,0.2197,12,15.6770,1.0000,1.0000,robust increase,12,0.2716,descriptive,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2041-2070,screened,29,-0.7156,1.0000,1.0000,robust decrease,29,-0.1026,12,-0.4082,0.9167,1.0000,robust decrease,11,-0.0857,refuted,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.7156,1.0000,1.0000,robust decrease,29,-0.1026,12,-0.4082,0.9167,1.0000,robust decrease,11,-0.0857,refuted,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2071-2100,screened,29,14.4000,0.9310,1.0000,robust increase,27,0.2689,12,19.6667,1.0000,1.0000,robust increase,12,0.3330,descriptive,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2071-2100,unscreened,29,14.4000,0.9310,1.0000,robust increase,27,0.2689,12,19.6667,1.0000,1.0000,robust increase,12,0.3330,descriptive,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2071-2100,screened,29,-0.8206,1.0000,1.0000,robust decrease,29,-0.1296,12,-0.5501,1.0000,1.0000,robust decrease,12,-0.1158,refuted,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.8206,1.0000,1.0000,robust decrease,29,-0.1296,12,-0.5501,1.0000,1.0000,robust decrease,12,-0.1158,refuted,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2041-2070,screened,29,15.3828,1.0000,1.0000,robust increase,29,0.2742,12,17.0247,1.0000,1.0000,robust increase,12,0.2949,descriptive,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2041-2070,unscreened,29,15.3828,1.0000,1.0000,robust increase,29,0.2742,12,17.0247,1.0000,1.0000,robust increase,12,0.2949,descriptive,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2041-2070,screened,29,-0.9089,1.0000,1.0000,robust decrease,29,-0.1426,12,-0.5094,1.0000,1.0000,robust decrease,12,-0.1085,refuted,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.9089,1.0000,1.0000,robust decrease,29,-0.1426,12,-0.5094,1.0000,1.0000,robust decrease,12,-0.1085,refuted,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2071-2100,screened,29,29.6000,1.0000,1.0000,robust increase,29,0.5199,12,43.6500,1.0000,1.0000,robust increase,12,0.7488,descriptive,False
+thaw (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2071-2100,unscreened,29,29.6000,1.0000,1.0000,robust increase,29,0.5199,12,43.6500,1.0000,1.0000,robust increase,12,0.7488,descriptive,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2071-2100,screened,29,-1.6739,1.0000,1.0000,robust decrease,29,-0.2564,12,-1.0038,1.0000,1.0000,robust decrease,12,-0.2139,refuted,False
+wvi (descriptive),minusinsk,400.0000,Nov-Apr,ssp585,2071-2100,unscreened,29,-1.6739,1.0000,1.0000,robust decrease,29,-0.2564,12,-1.0038,1.0000,1.0000,robust decrease,12,-0.2139,refuted,False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp245,2041-2070,screened,29,1.9782,0.8276,0.9310,robust increase,24,0.6908,12,2.9954,1.0000,1.0000,robust increase,12,1.0957,descriptive,False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp245,2041-2070,unscreened,29,1.9782,0.8276,0.9310,robust increase,24,0.6908,12,2.9954,1.0000,1.0000,robust increase,12,1.0957,descriptive,False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp245,2041-2070,screened,29,-0.6476,0.7241,0.9655,robust decrease,21,-0.0874,12,-0.3143,0.5000,1.0000,no robust change,6,-0.0629,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp245,2041-2070,unscreened,29,-0.6476,0.7241,0.9655,robust decrease,21,-0.0874,12,-0.3143,0.5000,1.0000,no robust change,6,-0.0629,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp245,2071-2100,screened,29,3.7333,0.8966,0.9655,robust increase,26,1.1964,12,5.8833,1.0000,1.0000,robust increase,12,2.6415,descriptive,True
+thaw (descriptive),minusinsk,500.0000,DJF,ssp245,2071-2100,unscreened,29,3.7333,0.8966,0.9655,robust increase,26,1.1964,12,5.8833,1.0000,1.0000,robust increase,12,2.6415,descriptive,False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp245,2071-2100,screened,29,-0.7360,0.7586,1.0000,robust decrease,22,-0.1040,12,-0.3488,0.7500,1.0000,robust decrease,9,-0.0686,refuted,True
+wvi (descriptive),minusinsk,500.0000,DJF,ssp245,2071-2100,unscreened,29,-0.7360,0.7586,1.0000,robust decrease,22,-0.1040,12,-0.3488,0.7500,1.0000,robust decrease,9,-0.0686,refuted,False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp585,2041-2070,screened,29,3.2644,0.9310,0.9655,robust increase,27,1.2730,12,6.3368,1.0000,1.0000,robust increase,12,2.4541,descriptive,False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp585,2041-2070,unscreened,29,3.2644,0.9310,0.9655,robust increase,27,1.2730,12,6.3368,1.0000,1.0000,robust increase,12,2.4541,descriptive,False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp585,2041-2070,screened,29,-0.8211,0.8276,1.0000,robust decrease,24,-0.1185,12,-0.4005,0.6667,0.9167,robust decrease,8,-0.0784,refuted,False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp585,2041-2070,unscreened,29,-0.8211,0.8276,1.0000,robust decrease,24,-0.1185,12,-0.4005,0.6667,0.9167,robust decrease,8,-0.0784,refuted,False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp585,2071-2100,screened,29,8.3333,1.0000,1.0000,robust increase,29,3.6207,12,17.8167,1.0000,1.0000,robust increase,12,6.1163,descriptive,False
+thaw (descriptive),minusinsk,500.0000,DJF,ssp585,2071-2100,unscreened,29,8.3333,1.0000,1.0000,robust increase,29,3.6207,12,17.8167,1.0000,1.0000,robust increase,12,6.1163,descriptive,False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp585,2071-2100,screened,29,-1.6041,1.0000,1.0000,robust decrease,29,-0.2489,12,-0.8391,1.0000,1.0000,robust decrease,12,-0.1652,refuted,False
+wvi (descriptive),minusinsk,500.0000,DJF,ssp585,2071-2100,unscreened,29,-1.6041,1.0000,1.0000,robust decrease,29,-0.2489,12,-0.8391,1.0000,1.0000,robust decrease,12,-0.1652,refuted,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2041-2070,screened,29,10.7609,0.9655,1.0000,robust increase,28,0.2028,12,15.0874,1.0000,1.0000,robust increase,12,0.2715,descriptive,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2041-2070,unscreened,29,10.7609,0.9655,1.0000,robust increase,28,0.2028,12,15.0874,1.0000,1.0000,robust increase,12,0.2715,descriptive,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2041-2070,screened,29,-0.7050,1.0000,1.0000,robust decrease,29,-0.1022,12,-0.4097,1.0000,1.0000,robust decrease,12,-0.0876,refuted,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.7050,1.0000,1.0000,robust decrease,29,-0.1022,12,-0.4097,1.0000,1.0000,robust decrease,12,-0.0876,refuted,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2071-2100,screened,29,13.5333,0.9310,1.0000,robust increase,27,0.2580,12,19.2167,1.0000,1.0000,robust increase,12,0.3370,descriptive,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2071-2100,unscreened,29,13.5333,0.9310,1.0000,robust increase,27,0.2580,12,19.2167,1.0000,1.0000,robust increase,12,0.3370,descriptive,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2071-2100,screened,29,-0.8139,1.0000,1.0000,robust decrease,29,-0.1292,12,-0.5631,1.0000,1.0000,robust decrease,12,-0.1200,refuted,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.8139,1.0000,1.0000,robust decrease,29,-0.1292,12,-0.5631,1.0000,1.0000,robust decrease,12,-0.1200,refuted,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2041-2070,screened,29,14.9965,1.0000,1.0000,robust increase,29,0.2732,12,16.4466,1.0000,1.0000,robust increase,12,0.2940,descriptive,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2041-2070,unscreened,29,14.9965,1.0000,1.0000,robust increase,29,0.2732,12,16.4466,1.0000,1.0000,robust increase,12,0.2940,descriptive,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2041-2070,screened,29,-0.8758,1.0000,1.0000,robust decrease,29,-0.1391,12,-0.4923,1.0000,1.0000,robust decrease,12,-0.1066,refuted,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.8758,1.0000,1.0000,robust decrease,29,-0.1391,12,-0.4923,1.0000,1.0000,robust decrease,12,-0.1066,refuted,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2071-2100,screened,29,28.7333,1.0000,1.0000,robust increase,29,0.5183,12,42.6333,1.0000,1.0000,robust increase,12,0.7526,descriptive,False
+thaw (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2071-2100,unscreened,29,28.7333,1.0000,1.0000,robust increase,29,0.5183,12,42.6333,1.0000,1.0000,robust increase,12,0.7526,descriptive,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2071-2100,screened,29,-1.6743,1.0000,1.0000,robust decrease,29,-0.2557,12,-0.9807,1.0000,1.0000,robust decrease,12,-0.2124,refuted,False
+wvi (descriptive),minusinsk,500.0000,Nov-Apr,ssp585,2071-2100,unscreened,29,-1.6743,1.0000,1.0000,robust decrease,29,-0.2557,12,-0.9807,1.0000,1.0000,robust decrease,12,-0.2124,refuted,False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp245,2041-2070,screened,29,1.8747,0.8276,0.9310,robust increase,24,0.6796,12,2.7644,1.0000,1.0000,robust increase,12,1.2127,descriptive,False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp245,2041-2070,unscreened,29,1.8747,0.8276,0.9310,robust increase,24,0.6796,12,2.7644,1.0000,1.0000,robust increase,12,1.2127,descriptive,False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp245,2041-2070,screened,29,-0.6522,0.7241,0.9655,robust decrease,21,-0.0880,12,-0.3086,0.5000,1.0000,no robust change,6,-0.0628,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp245,2041-2070,unscreened,29,-0.6522,0.7241,0.9655,robust decrease,21,-0.0880,12,-0.3086,0.5000,1.0000,no robust change,6,-0.0628,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp245,2071-2100,screened,29,3.6333,0.8966,0.9655,robust increase,26,1.2099,12,5.4500,1.0000,1.0000,robust increase,12,2.8977,descriptive,False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp245,2071-2100,unscreened,29,3.6333,0.8966,0.9655,robust increase,26,1.2099,12,5.4500,1.0000,1.0000,robust increase,12,2.8977,descriptive,False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp245,2071-2100,screened,29,-0.7373,0.7586,1.0000,robust decrease,22,-0.1048,12,-0.3514,0.7500,1.0000,robust decrease,9,-0.0704,refuted,False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp245,2071-2100,unscreened,29,-0.7373,0.7586,1.0000,robust decrease,22,-0.1048,12,-0.3514,0.7500,1.0000,robust decrease,9,-0.0704,refuted,False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp585,2041-2070,screened,29,3.2287,0.9310,0.9655,robust increase,27,1.2438,12,6.0885,1.0000,1.0000,robust increase,12,2.5900,descriptive,False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp585,2041-2070,unscreened,29,3.2287,0.9310,0.9655,robust increase,27,1.2438,12,6.0885,1.0000,1.0000,robust increase,12,2.5900,descriptive,False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp585,2041-2070,screened,29,-0.8203,0.8276,1.0000,robust decrease,24,-0.1183,12,-0.4042,0.5833,0.9167,no robust change,7,-0.0796,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp585,2041-2070,unscreened,29,-0.8203,0.8276,1.0000,robust decrease,24,-0.1183,12,-0.4042,0.5833,0.9167,no robust change,7,-0.0796,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp585,2071-2100,screened,29,8.1333,1.0000,1.0000,robust increase,29,3.6322,12,17.5500,1.0000,1.0000,robust increase,12,6.4033,descriptive,False
+thaw (descriptive),minusinsk,600.0000,DJF,ssp585,2071-2100,unscreened,29,8.1333,1.0000,1.0000,robust increase,29,3.6322,12,17.5500,1.0000,1.0000,robust increase,12,6.4033,descriptive,False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp585,2071-2100,screened,29,-1.5929,1.0000,1.0000,robust decrease,29,-0.2490,12,-0.8315,1.0000,1.0000,robust decrease,12,-0.1665,refuted,False
+wvi (descriptive),minusinsk,600.0000,DJF,ssp585,2071-2100,unscreened,29,-1.5929,1.0000,1.0000,robust decrease,29,-0.2490,12,-0.8315,1.0000,1.0000,robust decrease,12,-0.1665,refuted,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2041-2070,screened,29,10.8563,0.9655,1.0000,robust increase,28,0.2055,12,14.7029,1.0000,1.0000,robust increase,12,0.2678,descriptive,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2041-2070,unscreened,29,10.8563,0.9655,1.0000,robust increase,28,0.2055,12,14.7029,1.0000,1.0000,robust increase,12,0.2678,descriptive,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2041-2070,screened,29,-0.7031,1.0000,1.0000,robust decrease,29,-0.1024,12,-0.4104,1.0000,1.0000,robust decrease,12,-0.0887,refuted,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.7031,1.0000,1.0000,robust decrease,29,-0.1024,12,-0.4104,1.0000,1.0000,robust decrease,12,-0.0887,refuted,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2071-2100,screened,29,13.4333,0.9310,1.0000,robust increase,27,0.2600,12,19.0500,1.0000,1.0000,robust increase,12,0.3390,descriptive,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2071-2100,unscreened,29,13.4333,0.9310,1.0000,robust increase,27,0.2600,12,19.0500,1.0000,1.0000,robust increase,12,0.3390,descriptive,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2071-2100,screened,29,-0.8182,1.0000,1.0000,robust decrease,29,-0.1296,12,-0.5648,1.0000,1.0000,robust decrease,12,-0.1221,refuted,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.8182,1.0000,1.0000,robust decrease,29,-0.1296,12,-0.5648,1.0000,1.0000,robust decrease,12,-0.1221,refuted,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2041-2070,screened,29,15.0264,1.0000,1.0000,robust increase,29,0.2744,12,16.5144,1.0000,1.0000,robust increase,12,0.3007,descriptive,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2041-2070,unscreened,29,15.0264,1.0000,1.0000,robust increase,29,0.2744,12,16.5144,1.0000,1.0000,robust increase,12,0.3007,descriptive,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2041-2070,screened,29,-0.8719,1.0000,1.0000,robust decrease,29,-0.1386,12,-0.4917,1.0000,1.0000,robust decrease,12,-0.1078,refuted,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.8719,1.0000,1.0000,robust decrease,29,-0.1386,12,-0.4917,1.0000,1.0000,robust decrease,12,-0.1078,refuted,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2071-2100,screened,29,28.6667,1.0000,1.0000,robust increase,29,0.5165,12,42.8000,1.0000,1.0000,robust increase,12,0.7706,descriptive,False
+thaw (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2071-2100,unscreened,29,28.6667,1.0000,1.0000,robust increase,29,0.5165,12,42.8000,1.0000,1.0000,robust increase,12,0.7706,descriptive,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2071-2100,screened,29,-1.6773,1.0000,1.0000,robust decrease,29,-0.2556,12,-0.9667,1.0000,1.0000,robust decrease,12,-0.2120,refuted,False
+wvi (descriptive),minusinsk,600.0000,Nov-Apr,ssp585,2071-2100,unscreened,29,-1.6773,1.0000,1.0000,robust decrease,29,-0.2556,12,-0.9667,1.0000,1.0000,robust decrease,12,-0.2120,refuted,False
+thaw (descriptive),minusinsk,,DJF,ssp245,2041-2070,screened,29,1.8506,0.7931,0.9310,robust increase,23,0.6995,12,2.7644,1.0000,1.0000,robust increase,12,1.2127,descriptive,False
+thaw (descriptive),minusinsk,,DJF,ssp245,2041-2070,unscreened,29,1.8506,0.7931,0.9310,robust increase,23,0.6995,12,2.7644,1.0000,1.0000,robust increase,12,1.2127,descriptive,False
+wvi (descriptive),minusinsk,,DJF,ssp245,2041-2070,screened,29,-0.6523,0.7241,0.9655,robust decrease,21,-0.0900,12,-0.3086,0.5000,1.0000,no robust change,6,-0.0628,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,,DJF,ssp245,2041-2070,unscreened,29,-0.6523,0.7241,0.9655,robust decrease,21,-0.0900,12,-0.3086,0.5000,1.0000,no robust change,6,-0.0628,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,,DJF,ssp245,2071-2100,screened,29,3.7333,0.8966,0.9655,robust increase,26,1.1772,12,5.4500,1.0000,1.0000,robust increase,12,2.8977,descriptive,True
+thaw (descriptive),minusinsk,,DJF,ssp245,2071-2100,unscreened,29,3.7333,0.8966,0.9655,robust increase,26,1.1772,12,5.4500,1.0000,1.0000,robust increase,12,2.8977,descriptive,False
+wvi (descriptive),minusinsk,,DJF,ssp245,2071-2100,screened,29,-0.7438,0.7586,1.0000,robust decrease,22,-0.1064,12,-0.3514,0.7500,1.0000,robust decrease,9,-0.0704,refuted,True
+wvi (descriptive),minusinsk,,DJF,ssp245,2071-2100,unscreened,29,-0.7438,0.7586,1.0000,robust decrease,22,-0.1064,12,-0.3514,0.7500,1.0000,robust decrease,9,-0.0704,refuted,False
+thaw (descriptive),minusinsk,,DJF,ssp585,2041-2070,screened,29,3.1552,0.9310,0.9655,robust increase,27,1.2367,12,6.0885,1.0000,1.0000,robust increase,12,2.5900,descriptive,False
+thaw (descriptive),minusinsk,,DJF,ssp585,2041-2070,unscreened,29,3.1552,0.9310,0.9655,robust increase,27,1.2367,12,6.0885,1.0000,1.0000,robust increase,12,2.5900,descriptive,False
+wvi (descriptive),minusinsk,,DJF,ssp585,2041-2070,screened,29,-0.8165,0.8276,1.0000,robust decrease,24,-0.1186,12,-0.4042,0.5833,0.9167,no robust change,7,-0.0796,"(b) product-dependent, contrary",False
+wvi (descriptive),minusinsk,,DJF,ssp585,2041-2070,unscreened,29,-0.8165,0.8276,1.0000,robust decrease,24,-0.1186,12,-0.4042,0.5833,0.9167,no robust change,7,-0.0796,"(b) product-dependent, contrary",False
+thaw (descriptive),minusinsk,,DJF,ssp585,2071-2100,screened,29,7.8667,1.0000,1.0000,robust increase,29,3.5882,12,17.5500,1.0000,1.0000,robust increase,12,6.4033,descriptive,False
+thaw (descriptive),minusinsk,,DJF,ssp585,2071-2100,unscreened,29,7.8667,1.0000,1.0000,robust increase,29,3.5882,12,17.5500,1.0000,1.0000,robust increase,12,6.4033,descriptive,False
+wvi (descriptive),minusinsk,,DJF,ssp585,2071-2100,screened,29,-1.5880,1.0000,1.0000,robust decrease,29,-0.2484,12,-0.8315,1.0000,1.0000,robust decrease,12,-0.1665,refuted,False
+wvi (descriptive),minusinsk,,DJF,ssp585,2071-2100,unscreened,29,-1.5880,1.0000,1.0000,robust decrease,29,-0.2484,12,-0.8315,1.0000,1.0000,robust decrease,12,-0.1665,refuted,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp245,2041-2070,screened,29,10.4207,0.9655,1.0000,robust increase,28,0.1928,12,14.7029,1.0000,1.0000,robust increase,12,0.2678,descriptive,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp245,2041-2070,unscreened,29,10.4207,0.9655,1.0000,robust increase,28,0.1928,12,14.7029,1.0000,1.0000,robust increase,12,0.2678,descriptive,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp245,2041-2070,screened,29,-0.6977,1.0000,1.0000,robust decrease,29,-0.1022,12,-0.4104,1.0000,1.0000,robust decrease,12,-0.0887,refuted,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.6977,1.0000,1.0000,robust decrease,29,-0.1022,12,-0.4104,1.0000,1.0000,robust decrease,12,-0.0887,refuted,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp245,2071-2100,screened,29,13.4333,0.9310,1.0000,robust increase,27,0.2632,12,19.0500,1.0000,1.0000,robust increase,12,0.3390,descriptive,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp245,2071-2100,unscreened,29,13.4333,0.9310,1.0000,robust increase,27,0.2632,12,19.0500,1.0000,1.0000,robust increase,12,0.3390,descriptive,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp245,2071-2100,screened,29,-0.8228,1.0000,1.0000,robust decrease,29,-0.1304,12,-0.5648,1.0000,1.0000,robust decrease,12,-0.1221,refuted,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.8228,1.0000,1.0000,robust decrease,29,-0.1304,12,-0.5648,1.0000,1.0000,robust decrease,12,-0.1221,refuted,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp585,2041-2070,screened,29,15.1805,1.0000,1.0000,robust increase,29,0.2808,12,16.5144,1.0000,1.0000,robust increase,12,0.3007,descriptive,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp585,2041-2070,unscreened,29,15.1805,1.0000,1.0000,robust increase,29,0.2808,12,16.5144,1.0000,1.0000,robust increase,12,0.3007,descriptive,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp585,2041-2070,screened,29,-0.8736,1.0000,1.0000,robust decrease,29,-0.1383,12,-0.4917,1.0000,1.0000,robust decrease,12,-0.1078,refuted,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.8736,1.0000,1.0000,robust decrease,29,-0.1383,12,-0.4917,1.0000,1.0000,robust decrease,12,-0.1078,refuted,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp585,2071-2100,screened,29,28.5000,1.0000,1.0000,robust increase,29,0.5222,12,42.8000,1.0000,1.0000,robust increase,12,0.7706,descriptive,False
+thaw (descriptive),minusinsk,,Nov-Apr,ssp585,2071-2100,unscreened,29,28.5000,1.0000,1.0000,robust increase,29,0.5222,12,42.8000,1.0000,1.0000,robust increase,12,0.7706,descriptive,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp585,2071-2100,screened,29,-1.6716,1.0000,1.0000,robust decrease,29,-0.2561,12,-0.9667,1.0000,1.0000,robust decrease,12,-0.2120,refuted,False
+wvi (descriptive),minusinsk,,Nov-Apr,ssp585,2071-2100,unscreened,29,-1.6716,1.0000,1.0000,robust decrease,29,-0.2561,12,-0.9667,1.0000,1.0000,robust decrease,12,-0.2120,refuted,False
+thaw (descriptive),mountain_grove,,DJF,ssp245,2041-2070,screened,22,3.7557,0.8636,0.9091,robust increase,19,0.0453,11,3.2460,1.0000,1.0000,robust increase,11,0.0391,descriptive,False
+thaw (descriptive),mountain_grove,,DJF,ssp245,2041-2070,unscreened,29,3.9931,0.8966,0.9310,robust increase,26,0.0482,12,3.1540,1.0000,1.0000,robust increase,12,0.0376,descriptive,False
+H-A2b,mountain_grove,,DJF,ssp245,2041-2070,screened,22,-0.2365,0.6818,0.6818,conflicting,15,-0.0441,11,-0.3087,0.6364,0.6364,no robust change,7,-0.0705,(c) no robust change,False
+H-A2b,mountain_grove,,DJF,ssp245,2041-2070,unscreened,29,-0.2271,0.6552,0.7241,no robust change,19,-0.0429,12,-0.3559,0.6667,0.6667,conflicting,8,-0.0782,(c) no robust change,False
+thaw (descriptive),mountain_grove,,DJF,ssp245,2071-2100,screened,22,4.7833,0.9091,1.0000,robust increase,20,0.0577,11,4.5667,1.0000,1.0000,robust increase,11,0.0536,descriptive,True
+thaw (descriptive),mountain_grove,,DJF,ssp245,2071-2100,unscreened,29,5.2667,0.9310,1.0000,robust increase,27,0.0635,12,4.4500,1.0000,1.0000,robust increase,12,0.0522,descriptive,False
+H-A2b,mountain_grove,,DJF,ssp245,2071-2100,screened,22,-0.3650,0.7273,0.7273,conflicting,16,-0.0661,11,-0.3538,0.8182,0.7273,conflicting,9,-0.0808,(c) no robust change,True
+H-A2b,mountain_grove,,DJF,ssp245,2071-2100,unscreened,29,-0.3301,0.6897,0.7586,conflicting,20,-0.0567,12,-0.4005,0.8333,0.7500,conflicting,10,-0.0882,(c) no robust change,False
+thaw (descriptive),mountain_grove,,DJF,ssp585,2041-2070,screened,22,4.3534,0.9091,0.9545,robust increase,20,0.0523,11,4.1816,1.0000,1.0000,robust increase,11,0.0490,descriptive,False
+thaw (descriptive),mountain_grove,,DJF,ssp585,2041-2070,unscreened,29,4.8690,0.9310,0.9655,robust increase,27,0.0585,12,3.9977,1.0000,1.0000,robust increase,12,0.0469,descriptive,False
+H-A2b,mountain_grove,,DJF,ssp585,2041-2070,screened,22,-0.2112,0.5000,0.7273,no robust change,11,-0.0386,11,-0.2867,0.7273,0.9091,robust decrease,8,-0.0626,"(b) product-dependent, contrary",False
+H-A2b,mountain_grove,,DJF,ssp585,2041-2070,unscreened,29,-0.2205,0.5172,0.7586,no robust change,15,-0.0391,12,-0.3697,0.7500,0.9167,robust decrease,9,-0.0795,"(b) product-dependent, contrary",False
+thaw (descriptive),mountain_grove,,DJF,ssp585,2071-2100,screened,22,6.0333,0.9091,0.9545,robust increase,20,0.0725,11,4.9667,1.0000,1.0000,robust increase,11,0.0583,descriptive,False
+thaw (descriptive),mountain_grove,,DJF,ssp585,2071-2100,unscreened,29,6.5667,0.9310,0.9655,robust increase,27,0.0795,12,4.9333,1.0000,1.0000,robust increase,12,0.0579,descriptive,False
+H-A2b,mountain_grove,,DJF,ssp585,2071-2100,screened,22,-0.4022,0.6818,0.7273,conflicting,15,-0.0724,11,-0.6033,0.8182,0.8182,robust decrease,9,-0.1249,"(b) product-dependent, contrary",False
+H-A2b,mountain_grove,,DJF,ssp585,2071-2100,unscreened,29,-0.4933,0.6552,0.7586,no robust change,19,-0.0738,12,-0.7005,0.8333,0.8333,robust decrease,10,-0.1475,"(b) product-dependent, contrary",False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp245,2041-2070,screened,22,3.9512,0.8636,0.9091,robust increase,19,0.0227,11,3.4069,1.0000,1.0000,robust increase,11,0.0196,descriptive,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp245,2041-2070,unscreened,29,4.1448,0.8966,0.9310,robust increase,26,0.0239,12,3.2489,1.0000,1.0000,robust increase,12,0.0186,descriptive,False
+H-A2b,mountain_grove,,Nov-Apr,ssp245,2041-2070,screened,22,-0.1302,0.5909,0.6818,no robust change,13,-0.0261,11,-0.1958,0.7273,0.7273,conflicting,8,-0.0433,refuted,False
+H-A2b,mountain_grove,,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.1399,0.6207,0.7241,no robust change,18,-0.0272,12,-0.2447,0.7500,0.7500,conflicting,9,-0.0550,(c) no robust change,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp245,2071-2100,screened,22,4.9167,0.9545,1.0000,robust increase,21,0.0284,11,4.8000,1.0000,1.0000,robust increase,11,0.0273,descriptive,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp245,2071-2100,unscreened,29,5.4333,0.9655,1.0000,robust increase,28,0.0313,12,4.6000,1.0000,1.0000,robust increase,12,0.0261,descriptive,False
+H-A2b,mountain_grove,,Nov-Apr,ssp245,2071-2100,screened,22,-0.2201,0.8182,0.6818,conflicting,18,-0.0407,11,-0.2161,0.8182,0.7273,conflicting,9,-0.0478,refuted,False
+H-A2b,mountain_grove,,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.2239,0.7931,0.7241,conflicting,23,-0.0432,12,-0.2019,0.8333,0.7500,conflicting,10,-0.0453,refuted,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp585,2041-2070,screened,22,4.5626,0.9091,0.9545,robust increase,20,0.0262,11,4.4149,1.0000,1.0000,robust increase,11,0.0251,descriptive,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp585,2041-2070,unscreened,29,5.0690,0.9310,0.9655,robust increase,27,0.0291,12,4.2477,1.0000,1.0000,robust increase,12,0.0241,descriptive,False
+H-A2b,mountain_grove,,Nov-Apr,ssp585,2041-2070,screened,22,-0.1730,0.4545,0.6364,no robust change,10,-0.0311,11,-0.2246,0.5455,0.8182,no robust change,6,-0.0477,refuted,False
+H-A2b,mountain_grove,,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.2147,0.5172,0.6897,no robust change,15,-0.0380,12,-0.2410,0.5833,0.8333,no robust change,7,-0.0532,(c) no robust change,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp585,2071-2100,screened,22,6.1833,0.9091,0.9545,robust increase,20,0.0356,11,5.2333,1.0000,1.0000,robust increase,11,0.0298,descriptive,False
+thaw (descriptive),mountain_grove,,Nov-Apr,ssp585,2071-2100,unscreened,29,6.7000,0.9310,0.9655,robust increase,27,0.0388,12,5.2167,1.0000,1.0000,robust increase,12,0.0297,descriptive,False
+H-A2b,mountain_grove,,Nov-Apr,ssp585,2071-2100,screened,22,-0.2476,0.5909,0.7727,no robust change,13,-0.0491,11,-0.4634,0.5455,0.8182,no robust change,6,-0.0985,(c) no robust change,False
+H-A2b,mountain_grove,,Nov-Apr,ssp585,2071-2100,unscreened,29,-0.3775,0.6207,0.8276,no robust change,18,-0.0715,12,-0.4844,0.5833,0.8333,no robust change,7,-0.1069,(c) no robust change,False
+thaw (descriptive),primorsky,,DJF,ssp245,2041-2070,screened,23,7.5011,1.0000,1.0000,robust increase,23,0.6803,12,8.2035,1.0000,1.0000,robust increase,12,0.9780,descriptive,False
+thaw (descriptive),primorsky,,DJF,ssp245,2041-2070,unscreened,29,8.3908,1.0000,1.0000,robust increase,29,0.6999,12,8.2035,1.0000,1.0000,robust increase,12,0.9780,descriptive,False
+wvi (descriptive),primorsky,,DJF,ssp245,2041-2070,screened,23,-0.3512,0.6087,0.8696,no robust change,14,-0.0857,12,-0.2287,0.5833,1.0000,no robust change,7,-0.0684,(c) no robust change,False
+wvi (descriptive),primorsky,,DJF,ssp245,2041-2070,unscreened,29,-0.3517,0.6207,0.8966,no robust change,18,-0.0887,12,-0.2287,0.5833,1.0000,no robust change,7,-0.0684,(c) no robust change,False
+thaw (descriptive),primorsky,,DJF,ssp245,2071-2100,screened,23,10.3000,1.0000,1.0000,robust increase,23,0.9838,12,13.1833,1.0000,1.0000,robust increase,12,1.5119,descriptive,True
+thaw (descriptive),primorsky,,DJF,ssp245,2071-2100,unscreened,29,11.2667,1.0000,1.0000,robust increase,29,0.9912,12,13.1833,1.0000,1.0000,robust increase,12,1.5119,descriptive,False
+wvi (descriptive),primorsky,,DJF,ssp245,2071-2100,screened,23,-0.3181,0.6522,0.9130,no robust change,15,-0.0871,12,-0.2956,0.6667,0.9167,robust decrease,8,-0.0898,"(b) product-dependent, contrary",True
+wvi (descriptive),primorsky,,DJF,ssp245,2071-2100,unscreened,29,-0.4601,0.7241,0.9310,robust decrease,21,-0.1180,12,-0.2956,0.6667,0.9167,robust decrease,8,-0.0898,refuted,False
+thaw (descriptive),primorsky,,DJF,ssp585,2041-2070,screened,23,9.8391,1.0000,1.0000,robust increase,23,0.8864,12,12.4161,1.0000,1.0000,robust increase,12,1.4497,descriptive,False
+thaw (descriptive),primorsky,,DJF,ssp585,2041-2070,unscreened,29,11.3230,1.0000,1.0000,robust increase,29,0.9962,12,12.4161,1.0000,1.0000,robust increase,12,1.4497,descriptive,False
+wvi (descriptive),primorsky,,DJF,ssp585,2041-2070,screened,23,-0.2820,0.5652,0.8696,no robust change,13,-0.0737,12,-0.2096,0.5833,0.9167,no robust change,7,-0.0645,(c) no robust change,False
+wvi (descriptive),primorsky,,DJF,ssp585,2041-2070,unscreened,29,-0.3912,0.6207,0.8966,no robust change,18,-0.0953,12,-0.2096,0.5833,0.9167,no robust change,7,-0.0645,(c) no robust change,False
+thaw (descriptive),primorsky,,DJF,ssp585,2071-2100,screened,23,20.4667,1.0000,1.0000,robust increase,23,1.9843,12,28.5333,1.0000,1.0000,robust increase,12,3.2534,descriptive,False
+thaw (descriptive),primorsky,,DJF,ssp585,2071-2100,unscreened,29,21.9333,1.0000,1.0000,robust increase,29,2.0246,12,28.5333,1.0000,1.0000,robust increase,12,3.2534,descriptive,False
+wvi (descriptive),primorsky,,DJF,ssp585,2071-2100,screened,23,-0.6952,0.8696,1.0000,robust decrease,20,-0.1755,12,-0.5933,1.0000,1.0000,robust decrease,12,-0.1737,refuted,False
+wvi (descriptive),primorsky,,DJF,ssp585,2071-2100,unscreened,29,-0.8147,0.8966,1.0000,robust decrease,26,-0.1964,12,-0.5933,1.0000,1.0000,robust decrease,12,-0.1737,refuted,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp245,2041-2070,screened,23,13.1058,1.0000,1.0000,robust increase,23,0.1637,12,15.8868,1.0000,1.0000,robust increase,12,0.1993,descriptive,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp245,2041-2070,unscreened,29,13.8667,1.0000,1.0000,robust increase,29,0.1648,12,15.8868,1.0000,1.0000,robust increase,12,0.1993,descriptive,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp245,2041-2070,screened,23,-0.3276,0.7826,0.9130,robust decrease,18,-0.0841,12,-0.2666,0.7500,1.0000,robust decrease,9,-0.0786,refuted,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.3534,0.7931,0.9310,robust decrease,23,-0.0915,12,-0.2666,0.7500,1.0000,robust decrease,9,-0.0786,refuted,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp245,2071-2100,screened,23,19.4333,1.0000,1.0000,robust increase,23,0.2310,12,23.2667,1.0000,1.0000,robust increase,12,0.2939,descriptive,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp245,2071-2100,unscreened,29,20.1000,1.0000,1.0000,robust increase,29,0.2465,12,23.2667,1.0000,1.0000,robust increase,12,0.2939,descriptive,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp245,2071-2100,screened,23,-0.4292,0.8261,0.9565,robust decrease,19,-0.1062,12,-0.2920,0.9167,1.0000,robust decrease,11,-0.0874,refuted,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.4340,0.8621,0.9655,robust decrease,25,-0.1130,12,-0.2920,0.9167,1.0000,robust decrease,11,-0.0874,refuted,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp585,2041-2070,screened,23,19.5897,1.0000,1.0000,robust increase,23,0.2357,12,23.7316,1.0000,1.0000,robust increase,12,0.2971,descriptive,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp585,2041-2070,unscreened,29,20.1287,1.0000,1.0000,robust increase,29,0.2456,12,23.7316,1.0000,1.0000,robust increase,12,0.2971,descriptive,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp585,2041-2070,screened,23,-0.3578,0.7826,0.9565,robust decrease,18,-0.0893,12,-0.2579,0.9167,1.0000,robust decrease,11,-0.0766,refuted,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.4332,0.8276,0.9655,robust decrease,24,-0.1026,12,-0.2579,0.9167,1.0000,robust decrease,11,-0.0766,refuted,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp585,2071-2100,screened,23,33.6667,1.0000,1.0000,robust increase,23,0.4033,12,45.1167,1.0000,1.0000,robust increase,12,0.5658,descriptive,False
+thaw (descriptive),primorsky,,Nov-Apr,ssp585,2071-2100,unscreened,29,34.9667,1.0000,1.0000,robust increase,29,0.4232,12,45.1167,1.0000,1.0000,robust increase,12,0.5658,descriptive,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp585,2071-2100,screened,23,-0.6488,0.9565,1.0000,robust decrease,22,-0.1717,12,-0.4796,1.0000,1.0000,robust decrease,12,-0.1442,refuted,False
+wvi (descriptive),primorsky,,Nov-Apr,ssp585,2071-2100,unscreened,29,-0.7510,0.9655,1.0000,robust decrease,28,-0.1759,12,-0.4796,1.0000,1.0000,robust decrease,12,-0.1442,refuted,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp245,2041-2070,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp245,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp245,2041-2070,screened,29,-0.0786,0.5172,0.7586,no robust change,15,-0.0389,12,-0.0816,0.5000,0.5833,no robust change,6,-0.0406,refuted,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp245,2041-2070,unscreened,29,-0.0786,0.5172,0.7586,no robust change,15,-0.0389,12,-0.0816,0.5000,0.5833,no robust change,6,-0.0406,refuted,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp245,2071-2100,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,True
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp245,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp245,2071-2100,screened,29,-0.0924,0.5517,0.8276,no robust change,16,-0.0455,12,-0.0793,0.5000,0.8333,no robust change,6,-0.0378,refuted,True
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp245,2071-2100,unscreened,29,-0.0924,0.5517,0.8276,no robust change,16,-0.0455,12,-0.0793,0.5000,0.8333,no robust change,6,-0.0378,refuted,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp585,2041-2070,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp585,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp585,2041-2070,screened,29,-0.1004,0.5517,0.7586,no robust change,16,-0.0428,12,-0.0965,0.5833,0.9167,no robust change,7,-0.0535,(c) no robust change,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp585,2041-2070,unscreened,29,-0.1004,0.5517,0.7586,no robust change,16,-0.0428,12,-0.0965,0.5833,0.9167,no robust change,7,-0.0535,(c) no robust change,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp585,2071-2100,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,DJF,ssp585,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp585,2071-2100,screened,29,-0.1918,0.7931,0.8966,robust decrease,23,-0.0827,12,-0.1529,0.8333,1.0000,robust decrease,10,-0.0816,refuted,False
+wvi (descriptive),santa_cruz_mtns,,DJF,ssp585,2071-2100,unscreened,29,-0.1918,0.7931,0.8966,robust decrease,23,-0.0827,12,-0.1529,0.8333,1.0000,robust decrease,10,-0.0816,refuted,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2041-2070,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2041-2070,screened,29,-0.0794,0.5862,0.8276,no robust change,17,-0.0392,12,-0.0749,0.5833,0.9167,no robust change,7,-0.0385,refuted,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.0794,0.5862,0.8276,no robust change,17,-0.0392,12,-0.0749,0.5833,0.9167,no robust change,7,-0.0385,refuted,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2071-2100,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2071-2100,screened,29,-0.1007,0.6897,0.8966,robust decrease,20,-0.0509,12,-0.0801,0.8333,0.9167,robust decrease,10,-0.0415,refuted,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.1007,0.6897,0.8966,robust decrease,20,-0.0509,12,-0.0801,0.8333,0.9167,robust decrease,10,-0.0415,refuted,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2041-2070,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2041-2070,screened,29,-0.1008,0.7241,0.8276,robust decrease,21,-0.0536,12,-0.1048,0.5833,0.9167,no robust change,7,-0.0613,"(b) product-dependent, contrary",False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.1008,0.7241,0.8276,robust decrease,21,-0.0536,12,-0.1048,0.5833,0.9167,no robust change,7,-0.0613,"(b) product-dependent, contrary",False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2071-2100,screened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2071-2100,screened,29,-0.2049,0.8276,0.9310,robust decrease,24,-0.0982,12,-0.1804,0.9167,1.0000,robust decrease,11,-0.0950,refuted,False
+wvi (descriptive),santa_cruz_mtns,,Nov-Apr,ssp585,2071-2100,unscreened,29,-0.2049,0.8276,0.9310,robust decrease,24,-0.0982,12,-0.1804,0.9167,1.0000,robust decrease,11,-0.0950,refuted,False
+thaw (descriptive),tampa,,DJF,ssp245,2041-2070,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+thaw (descriptive),tampa,,DJF,ssp245,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+wvi (descriptive),tampa,,DJF,ssp245,2041-2070,screened,16,-0.1241,0.2500,0.8125,no robust change,4,-0.0331,12,-0.1101,0.2500,0.7500,no robust change,3,-0.0278,refuted,False
+wvi (descriptive),tampa,,DJF,ssp245,2041-2070,unscreened,29,-0.0946,0.1379,0.7241,no robust change,4,-0.0213,12,-0.1101,0.2500,0.7500,no robust change,3,-0.0278,refuted,False
+thaw (descriptive),tampa,,DJF,ssp245,2071-2100,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,True
+thaw (descriptive),tampa,,DJF,ssp245,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),tampa,,DJF,ssp245,2071-2100,screened,16,-0.0735,0.2500,0.8125,no robust change,4,-0.0218,12,-0.1402,0.2500,0.8333,no robust change,3,-0.0336,refuted,True
+wvi (descriptive),tampa,,DJF,ssp245,2071-2100,unscreened,29,-0.0714,0.2069,0.7586,no robust change,6,-0.0201,12,-0.1402,0.2500,0.8333,no robust change,3,-0.0336,refuted,False
+thaw (descriptive),tampa,,DJF,ssp585,2041-2070,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+thaw (descriptive),tampa,,DJF,ssp585,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0001,descriptive,False
+wvi (descriptive),tampa,,DJF,ssp585,2041-2070,screened,16,-0.1159,0.2500,0.8125,no robust change,4,-0.0304,12,-0.0855,0.3333,0.7500,no robust change,4,-0.0213,refuted,False
+wvi (descriptive),tampa,,DJF,ssp585,2041-2070,unscreened,29,-0.1187,0.2069,0.7931,no robust change,6,-0.0311,12,-0.0855,0.3333,0.7500,no robust change,4,-0.0213,refuted,False
+thaw (descriptive),tampa,,DJF,ssp585,2071-2100,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),tampa,,DJF,ssp585,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),tampa,,DJF,ssp585,2071-2100,screened,16,-0.2354,0.5625,0.8750,no robust change,9,-0.0615,12,-0.1663,0.5000,0.8333,no robust change,6,-0.0432,(c) no robust change,False
+wvi (descriptive),tampa,,DJF,ssp585,2071-2100,unscreened,29,-0.2340,0.5517,0.8966,no robust change,16,-0.0577,12,-0.1663,0.5000,0.8333,no robust change,6,-0.0432,(c) no robust change,False
+thaw (descriptive),tampa,,Nov-Apr,ssp245,2041-2070,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),tampa,,Nov-Apr,ssp245,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),tampa,,Nov-Apr,ssp245,2041-2070,screened,16,-0.1456,0.5625,0.9375,no robust change,9,-0.0383,12,-0.1141,0.5000,1.0000,no robust change,6,-0.0327,refuted,False
+wvi (descriptive),tampa,,Nov-Apr,ssp245,2041-2070,unscreened,29,-0.1333,0.5172,0.8276,no robust change,15,-0.0324,12,-0.1141,0.5000,1.0000,no robust change,6,-0.0327,refuted,False
+thaw (descriptive),tampa,,Nov-Apr,ssp245,2071-2100,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),tampa,,Nov-Apr,ssp245,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),tampa,,Nov-Apr,ssp245,2071-2100,screened,16,-0.1393,0.5625,0.8750,no robust change,9,-0.0413,12,-0.1603,0.7500,1.0000,robust decrease,9,-0.0456,"(b) product-dependent, contrary",False
+wvi (descriptive),tampa,,Nov-Apr,ssp245,2071-2100,unscreened,29,-0.1450,0.5172,0.7931,no robust change,15,-0.0412,12,-0.1603,0.7500,1.0000,robust decrease,9,-0.0456,"(b) product-dependent, contrary",False
+thaw (descriptive),tampa,,Nov-Apr,ssp585,2041-2070,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),tampa,,Nov-Apr,ssp585,2041-2070,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0080,0.0000,1.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),tampa,,Nov-Apr,ssp585,2041-2070,screened,16,-0.1424,0.5000,0.9375,no robust change,8,-0.0454,12,-0.1317,0.6667,1.0000,robust decrease,8,-0.0376,"(b) product-dependent, contrary",False
+wvi (descriptive),tampa,,Nov-Apr,ssp585,2041-2070,unscreened,29,-0.1517,0.5172,0.8966,no robust change,15,-0.0414,12,-0.1317,0.6667,1.0000,robust decrease,8,-0.0376,"(b) product-dependent, contrary",False
+thaw (descriptive),tampa,,Nov-Apr,ssp585,2071-2100,screened,16,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+thaw (descriptive),tampa,,Nov-Apr,ssp585,2071-2100,unscreened,29,0.0000,0.0000,0.0000,no robust change,0,0.0000,12,0.0000,0.0000,0.0000,no robust change,0,0.0000,descriptive,False
+wvi (descriptive),tampa,,Nov-Apr,ssp585,2071-2100,screened,16,-0.2714,0.8125,0.9375,robust decrease,13,-0.0805,12,-0.2061,0.9167,1.0000,robust decrease,11,-0.0586,refuted,False
+wvi (descriptive),tampa,,Nov-Apr,ssp585,2071-2100,unscreened,29,-0.3024,0.8621,0.9310,robust decrease,25,-0.0742,12,-0.2061,0.9167,1.0000,robust decrease,11,-0.0586,refuted,False

@@ -1,0 +1,5 @@
+region,layer,set,rmse,bias,n
+tampa,soil2,train: snowy winters,1.5241,0.0000,105777
+tampa,soil2,test: low-snow winters,1.5497,-0.1248,291124
+tampa,soil3,train: snowy winters,0.5755,-0.0000,105777
+tampa,soil3,test: low-snow winters,0.6488,-0.1278,291124
