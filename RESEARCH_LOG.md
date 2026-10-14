@@ -1131,3 +1131,24 @@ station-corrected sites, screened ensembles. No method was changed in response t
 - Sensitivities (LT10/LT90, direct route, UTC days, raw ERA5-Land, WAUS.2/Sunbelt, hybrids, uncovering dates,
   ensembles, masks, Project B variants) and secondary scenarios: docs/phase6b/decisions*.csv. The confirmatory verdicts
   hold across routes and ensembles; exceptions are listed in those files.
+
+## 2026-10-14: error found in the S2 snow cross-check (H-B1); stopped
+
+While diagnosing why S2 gives +26.8 days in Minusinsk against S1's +0.8 (read-only; `scripts/diag_s2_minusinsk.py`,
+HadGEM3-GC31-LL, SSP2-4.5, 2071-2100):
+- **The multiplicative quantile-delta step blows up for precipitation.** Future daily precipitation reaches 4.5e9
+  mm/day (mean 1.5e6 mm/day; ERA5-Land maximum 88.6); 70,442 of 3.47 million cell-days exceed 10 x the ERA5-Land
+  maximum, in all 317 cells. S2's future SWE is therefore meaningless (mean 3.3e9 kg m-2).
+- Cause: `coldvine.qdm.delta_multiplicative` divides the model's future quantile by its historical quantile at each
+  reference day's tau. The SSR threshold is the smallest positive value in the three series (1.8e-5 mm for HadGEM3,
+  9e-14 for AWI), so dry-day quantiles are tiny random numbers; where a wet reference day falls at a tau that is dry in
+  the model's historical run, the ratio is enormous. Model units are correct (mm/day; checked).
+- **S1 snow (same function) is not blown up here** (max 300 kg m-2 vs ERA5-Land 351; no cell-day above 10 x the
+  ERA5-Land maximum). Other regions and models were not checked.
+- Consequence: every S2 number is invalid, so the H-B1 condition "S1 and S2 agree on sign" and the H-B1 verdicts are
+  unreliable. Project A (temperature, additive) is unaffected.
+- Also noted: with no snow, B3's coefficient on 30-day mean air temperature is negative in December and January
+  (-0.12, -0.31), offset by the 7-day term; an extrapolation of the linear form outside most of the training data
+  (12% of Nov-Apr cell-days have SWE < 3 kg m-2).
+- Nothing was changed. RESULTS.md and figure (c) still contain S2-based statements and must not be used for H-B1
+  until the PI decides how to proceed. The V. amurensis projections were not run.
