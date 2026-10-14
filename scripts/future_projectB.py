@@ -148,6 +148,22 @@ def run_region(region: str, reg: dict) -> tuple[list, list, list]:
         b3[layer] = fit_b3(X, E[layer], months, in_base)
     print(f"{region}: B3 fitted", flush=True)
 
+    Xb = features(tmean, E["swe"])
+    ranges = {mo: (np.nanmin(Xb[(months == mo) & in_base][..., 1:4], axis=(0, 1)),
+                   np.nanmax(Xb[(months == mo) & in_base][..., 1:4], axis=(0, 1))) for mo in (11, 12, 1, 2, 3, 4)}
+
+    def outside(t, swe, cells):
+        """Share of Nov-Apr cell-days (1985-2014 sequence, masked cells) with any B3 input (T7, T30, L) outside the
+        range seen in that month's training data (diagnostic only)."""
+        X = features(t, swe)
+        n = o = 0
+        for mo, (lo, hi) in ranges.items():
+            sel = (months == mo) & in_base
+            x = X[sel][:, cells, 1:4]
+            bad = ((x < lo) | (x > hi)).any(axis=-1)
+            o += int(bad.sum()); n += bad.size
+        return o / n
+
     def soil(t, swe):
         X = features(t, swe)
         return {layer: predict_b3(b3[layer], X, months) for layer in ("soil2", "soil3")}
@@ -206,6 +222,10 @@ def run_region(region: str, reg: dict) -> tuple[list, list, list]:
                             r = {"region": region, "model": model, "scenario": scen, "period": pname, "mask": mname,
                                  "layer": layer, "threshold": tname, "E_hist": e["h"], "S1_air": e["fa"] - e["h"],
                                  "S1_snow": e["fs"] - e["h"], "S1_total": e["ff"] - e["h"]}
+                            if layer == "soil2" and tname.startswith("LT50"):
+                                r["B3_inputs_outside_training_S1_future"] = outside(ft, new["swe"], cells)
+                                if "2ff" in P:
+                                    r["B3_inputs_outside_training_S2_future"] = outside(ft, swe_s2f, cells)
                             if "2h" in e:
                                 r.update({"S2_E_hist": e["2h"], "S2_air": e["2fa"] - e["2h"], "S2_snow": e["2fs"] - e["2h"],
                                           "S2_total": e["2ff"] - e["2h"]})
