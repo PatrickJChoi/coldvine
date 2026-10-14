@@ -33,7 +33,7 @@ import xarray as xr
 from coldvine.config import load_config
 from coldvine.era5land import open_variable, region_tiles
 from coldvine.projectb import calibrate_ddf, degree_day_snow, exposure, features, fit_b3, predict_b3
-from coldvine.qdm import apply_by_month
+from coldvine.qdm import TRACE, apply_by_month
 from future_projectA import PERIODS, SSPS, cell_series, load_box
 from pilot_compare import inside, masked
 
@@ -188,7 +188,8 @@ def run_region(region: str, reg: dict) -> tuple[list, list, list]:
                         h = h[(h.year >= 1985) & (h.year <= 2014)]
                         f = f[(f.year >= y0) & (f.year <= y1)]
                         arr[:, k] = apply_by_month(E[key][:, k], months, h.v.to_numpy(), h.month.to_numpy(),
-                                                   f.v.to_numpy(), f.month.to_numpy(), kind="additive" if kind == "additive" else "mult")
+                                                   f.v.to_numpy(), f.month.to_numpy(), kind="additive" if kind == "additive" else "mult",
+                                                   trace=TRACE.get(v, 0.05))
                     new[key] = arr
                 ftn = np.minimum(new["tn"], new["tx"])
                 ft = (new["tx"] + ftn) / 2

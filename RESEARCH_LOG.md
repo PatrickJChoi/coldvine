@@ -1152,3 +1152,24 @@ HadGEM3-GC31-LL, SSP2-4.5, 2071-2100):
   (12% of Nov-Apr cell-days have SWE < 3 kg m-2).
 - Nothing was changed. RESULTS.md and figure (c) still contain S2-based statements and must not be used for H-B1
   until the PI decides how to proceed. The V. amurensis projections were not run.
+
+### 2026-10-14: implementation correction of the multiplicative QDM (made after first results were seen; before any rerun)
+
+PI's instruction: fix with published defaults only, fixed before any rerun, applied to every multiplicative QDM use
+(S2 precipitation and S1 snow), all regions and models. Sources, as quoted:
+- **ISIMIP3BASD 3.0.2** (Lange 2019; Zenodo record 7151476, `code/application_example.sh`, lines 27 and 63):
+  `--lower-threshold .01,.0000011574,...` with variables `hurs,pr,...`, i.e. pr lower threshold 1.1574e-6 kg m-2 s-1
+  = **0.1 mm/day**; bias_adjustment.py: "All values below this threshold are replaced by lower_bound in the end."
+- **MBC 0.10-8** (Cannon; `R/MBC-QDM.R`, function QDM): `trace=0.05, trace.calc=0.5*trace, ... ratio.max=2,
+  ratio.max.trace=10*trace`; zeros: `o.c[o.c < trace.calc] <- runif(..., min=epsilon, max=trace.calc)` (same for m.c,
+  m.p); cap: `delta.m[(delta.m > ratio.max) & (approx.t.qmc.tmp < ratio.max.trace)] <- ratio.max`; and
+  `mhat.p[mhat.p < trace] <- 0`.
+Applied (`coldvine.qdm.delta_multiplicative`): precipitation trace 0.1 mm/day (ISIMIP3BASD) with MBC's rules relative
+to it (trace.calc 0.05, cap 2 where the model's historical quantile < 1.0 mm/day); SWE: MBC's defaults as they are
+(trace 0.05 kg m-2, trace.calc 0.025, cap 2 where the historical quantile < 0.5 kg m-2), since neither source sets a
+snow threshold. The application to the reference series (tau from the reference day, the registered route) is
+unchanged. `coldvine.snow.ssr_qm` (Rule B screening, historical quantile mapping without ratios) is not a
+multiplicative QDM and is unchanged.
+Superseded (buggy) S2 numbers, kept here only: Minusinsk S2 net +26.8 [+14.7, +38.6] days per winter; S2 snow effect
++10.2 [+7.7, +12.1]; Finger Lakes S2 snow +1.2 [+0.4, +9.8]; Primorsky S2 snow +18.1, net +8.7. Old S1 values are in
+docs/phase6b/projB_effects.csv at commit dc0f025.

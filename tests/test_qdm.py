@@ -35,3 +35,13 @@ def test_apply_by_month_uses_each_months_change():
     fut = months.astype(float)                                         # change = month number
     out = apply_by_month(ref, months, hist, months, fut, months)
     assert np.allclose(out, months)
+
+
+def test_multiplicative_ratio_is_capped_where_the_model_is_dry():
+    rng = np.random.default_rng(3)
+    ref = rng.gamma(2, 3, 1000)                                       # reference wet on most days
+    hist = np.where(rng.random(1000) < 0.5, 0.0, rng.gamma(2, 3, 1000))   # model dry on half the days
+    fut = rng.gamma(2, 3, 1000)
+    out = delta_multiplicative(ref, hist, fut, trace=0.1)
+    assert out.max() < 20 * ref.max()                                  # no blow-up (old code: unbounded)
+    assert (out[out > 0] >= 0.1).all()
