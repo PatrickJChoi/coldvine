@@ -50,11 +50,12 @@ The registration makes the site-level result decisive, so H-A1 is **supported**.
 - **area level (ERA5-Land grid) not supported:** −0.5 points (CI −2.3 to +1.2);
 - supported with the LT10 damage threshold, the Nov–Apr variability window and UTC days;
 - **inconclusive with LT90**;
-- **CI below the effect of interest with raw ERA5-Land** at the same sites (no station correction).
+- **CI below the effect of interest with raw ERA5-Land** at the same sites (no station correction);
+- in figure (d), the raw binned false-spring shares rise at low and middle variability but not at the highest values,
+  which the fitted curve (averaged over sites and seasons) smooths over.
 
 So the result depends on the station correction, which makes nights at the stations 1–2.5 °C colder than ERA5-Land
-(a known ERA5-Land warm bias in basins and valleys). Figure (d) shows the fitted relationship; the raw binned shares
-rise at low and middle variability but not at the highest values, which the averaged model curve smooths over.
+(a known ERA5-Land warm bias in basins and valleys). Figure (d) shows the fitted relationship and the binned shares.
 
 ![H-A1](docs/figures/fig_d_ha1_historical.png)
 
@@ -116,21 +117,34 @@ Riesling 0.72 → 0.32–0.38).
 
 ![H-B1](docs/figures/fig_c_hb1_effects.png)
 
-Days per winter with root-zone (7–28 cm) soil below −5.8 °C; median [range] over the snow-screened models:
+The registered rule (PREREGISTRATION.md, verbatim): *(descriptive) "snow effect dominates" where snow effect >
+−(air effect) in ≥ 80% of the screened models **and** S1 and S2 agree on sign*; otherwise *reported as "not robust"*.
+No smallest effect of interest is registered for H-B1, so changes are reported as numbers only, without calling them
+meaningful or negligible. Days per winter with root-zone (7–28 cm) soil below −5.8 °C, SSP2-4.5 2071–2100; median
+[range] over the snow-screened models, with S1 (the climate models' own snow) as the primary snow source:
 
-| Region | Baseline | Air effect | Snow effect | Net change | Verdict |
-|---|---|---|---|---|---|
-| Primorsky | 25.7 | −21.2 [−21.7, −12.1] | +27.8 [+15.6, +39.1] | +1.1 [−9.7, +3.2] | not robust (75% of models) |
-| Minusinsk | 0.9 | −0.6 [−0.7, −0.5] | +6.1 [+2.7, +10.0] | +0.8 [+0.1, +1.7] | snow effect dominates |
-| Finger Lakes | 0.0 | 0.0 | +1.5 [+0.5, +4.4] | 0.0 | snow effect dominates* |
-| Mountain Grove | 0.0 | 0.0 | +0.1 [0.0, +0.1] | 0.0 | per-model only (2 models) |
+| Region | Baseline (1985–2014) | Air effect | Snow effect | Net change | Net, relative to baseline | Verdict |
+|---|---|---|---|---|---|---|
+| Primorsky | 25.7 | −21.2 [−21.7, −12.1] | +27.1 [+14.9, +38.6] | +0.4 [−9.9, +2.7] | +1.7% | not robust (snow > −air in 3 of 4 models) |
+| Minusinsk | 0.9 | −0.6 [−0.7, −0.5] | +5.8 [+2.1, +9.8] | +0.3 [−0.5, +1.2] | +35% | snow effect dominates (4 of 4; S1 and S2 agree) |
+| Finger Lakes | 0.0 | 0.0 | +1.4 [+0.5, +4.4] | 0.0 | undefined (zero baseline) | snow effect dominates* (4 of 4) |
+| Mountain Grove | 0.0 | 0.0 | +0.1 [0.0, +0.1] | 0.0 | undefined (zero baseline) | per-model results only (2 models pass Rule B) |
+| Tampa, Santa Cruz Mtns | 0.0 | 0.0 | 0.0 | 0.0 | undefined | "not robust" by the rule's wording: no snow, so S2 cannot run and the sign condition cannot be met |
 
-\*Finger Lakes soil essentially never reaches −5.8 °C today, so warming cannot lower exposure (the air effect is
-fixed at zero) and any snow loss counts as "snow dominates" under the registered rule.
+S2 cross-check (degree-day snow model calibrated on ERA5-Land's own temperature and precipitation; corrected run, see
+Correction below): net change Primorsky +0.3 [−0.3, +3.6] days (S2 baseline 8.1), Minusinsk +0.8 [−0.1, +1.9] (S2
+baseline 0.3); snow effect Primorsky +27.5 [+7.6, +42.6], Minusinsk +7.5 [+0.7, +18.4], Finger Lakes +1.4 [+0.8, +10.6].
 
-The effects do not add up to the net change: losing snow under today's cold air would expose roots a lot, but warmer
-future air largely cancels it. The degree-day snow cross-check (S2) agrees on the sign everywhere it applies, but
-gives a much larger net increase in Minusinsk (+26.8 days) than the primary method (S1).
+- **Primorsky** is a near-cancellation of two large effects: milder air removes about 21 frost days per winter and
+  thinner snow adds about 27; the net change is close to zero (−9.9 to +2.7 days across models).
+- **Minusinsk:** the direction of both effects is consistent across all models and both snow methods (thinner snow
+  raises exposure, milder air lowers it, and the snow effect is the larger), but the magnitude of the net change is
+  highly uncertain: −0.5 to +1.2 days with S1 and −0.1 to +1.9 days with S2, so its sign differs between models.
+- \*Finger Lakes soil essentially never reaches −5.8 °C today, so warming cannot lower exposure (the air effect is
+  fixed at zero) and any snow loss counts as "snow dominates" under the registered rule.
+- **Why air + snow ≠ net** (e.g. Minusinsk −0.6 + 5.8 vs +0.3): exposure counts days below a threshold, so the two
+  effects interact. Thinner snow adds frost days only when the air is cold enough, and warmer future air removes most
+  of those days.
 
 ## What this means for growers
 
@@ -148,9 +162,16 @@ gives a much larger net increase in Minusinsk (+26.8 days) than the primary meth
 - **Cold-climate hybrids** (Brianna, Frontenac, La Crescent, Marquette, Petite Pearl; WAUS.2 refit; secondary,
   dormant-bud false springs only, a **lower bound**): no robust increase anywhere. Decreases in the Finger Lakes and
   Mountain Grove (robust in at least one ensemble for most hybrids); near zero in Minusinsk and Primorsky.
-- ***V. amurensis* (exploratory):** the NYUS.1 fit (Amendment 2) predicts *V. amurensis* hardiness better than
-  Concord's parameters (leave-one-winter-out RMSE 3.24 vs 4.43 °C), but its individual parameters are poorly
-  identified and must not be interpreted. **Its false-spring projections (Amendment 2, section 5) have not been run.**
+- ***V. amurensis* (exploratory: NYUS.1 fitted to two accessions at Geneva):** the fit predicts *V. amurensis*
+  hardiness better than Concord's parameters (leave-one-winter-out RMSE 3.24 vs 4.43 °C), but its individual
+  parameters are poorly identified and must not be interpreted. Projections as set out in Amendment 2, section 5 (four
+  cold regions, LT50 only, no budbreak date; figure a), SSP2-4.5 2071–2100, median change NEX / ISIMIP:
+  - baseline false-spring frequency is high: Mountain Grove 0.92, Finger Lakes 0.82, Minusinsk 0.65, Primorsky 0.11;
+  - Mountain Grove −0.38 / −0.37 (robust decrease in both ensembles); Minusinsk −0.21 / −0.28 and Primorsky
+    −0.03 / −0.05 (no robust change); Finger Lakes +0.06 / +0.06 (no robust change in NEX; models conflict in ISIMIP);
+  - midwinter kill of uncovered buds: Minusinsk 1.00 → 0.94, Primorsky 0.41 → 0.19, Finger Lakes 0.11 → 0.00.
+
+  These decide nothing and are never pooled with Concord or the hybrids.
 
 ## Limitations
 
@@ -163,10 +184,30 @@ gives a much larger net increase in Minusinsk (+26.8 days) than the primary meth
   check there) and for NEX in Minusinsk (shared cold bias).
 - The day definition did not fully cancel in two checks (Primorsky mean Tmin, Minusinsk winter variability).
 - 29 of the 30 registered NEX models (CMCC-CM2-SR5 unavailable; logged deviation).
-- Project B: B3 is a statistical soil model (validated on held-out low-snow winters, error 1.2–1.9 °C at 7–28 cm);
+- Project B: B3 is a statistical soil model (validated on held-out low-snow winters, RMSE 1.2–1.9 °C at 7–28 cm; no
+  pass/fail threshold was set beforehand). Future inputs partly fall outside its training data: the share of future
+  Nov–Apr days with any B3 input (7-day or 30-day air temperature, snow) outside the range seen in that month's
+  1985–2014 data is 6% in Minusinsk, 7% in Primorsky, 12% in the Finger Lakes and 18% in Mountain Grove with S1 snow
+  (median over models; S2: 8%, 8%, 15%, 18%). The model was not changed;
   snow-envelope screening in Minusinsk and Primorsky rests on ERA5-Land alone; Mountain Grove has only two
   snow-screened models.
 - Several analysis details the registration did not specify were fixed as logged interpretations before the
   corresponding data were analysed (RESEARCH_LOG.md); none was registered as an amendment.
+- The B3 soil-model form, the S2 calibration and the ensemble-weighting setup were not preregistered. They were
+  committed to version control (commit afbd747) after the future-scenario files had been downloaded but before any
+  was read; the download scripts store only bytes and checksums. This order rests on commit times and cannot be
+  independently verified from file-access logs.
+
+## Correction (2026-10-14)
+
+The first run of the Project B snow adjustment contained an implementation error. The multiplicative quantile-delta
+step (used for precipitation in S2 and for snow in S1) divided the model's future quantile by its historical one with
+no trace threshold or ratio cap, so where a wet reference day met an almost-dry model quantile the ratio exploded
+(future precipitation up to 4.5e9 mm/day in Minusinsk). This invalidated the S2 cross-check. It was found after the
+first results had been reported and fixed before any rerun, using published defaults only: the precipitation trace of
+0.1 mm/day from ISIMIP3BASD (Lange 2019) and the trace handling and ratio cap of Cannon's QDM in the MBC R package
+(Cannon et al. 2015), applied to every multiplicative use in all regions and models. S1 changed slightly (snow effect
+by at most 3.2 days; Minusinsk net change +0.8 → +0.3); S2 changed throughout; no H-B1 verdict changed. The superseded
+numbers are kept in RESEARCH_LOG.md only. Project A (temperatures, additive adjustment) was unaffected.
 
 Figures: `scripts/make_figures.py` (no new analysis).

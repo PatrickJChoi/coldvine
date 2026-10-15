@@ -23,7 +23,7 @@ import statsmodels.formula.api as smf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "figures"
 P6, P6B = ROOT / "docs/phase6", ROOT / "docs/phase6b"
-BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
+BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e6e5e1", "#fcfcfb"
 CV = {"Concord": (BLUE, "o"), "Cabernet Sauvignon": (ORANGE, "s"), "Riesling": (AQUA, "^")}
 REG = {"primorsky": "Primorsky", "minusinsk": "Minusinsk", "finger_lakes": "Finger Lakes", "mountain_grove": "Mountain Grove",
@@ -52,28 +52,34 @@ def fig_a():
     c = c[(c.route == "QDM") & (c.baseline == "station-corrected") & (c.scenario == "ssp245") & (c.period == "2071-2100")]
     scr = screened()
     c = c[[m in scr.get((r, p), set()) for m, r, p in zip(c.model, c.region, c["product"])]]
-    fig, ax = plt.subplots(figsize=(9, 4.6), dpi=200)
+    am = pd.read_csv(P6B / "amurensis_future.csv")
+    am = am[am.screened & (am.scenario == "ssp245") & (am.period == "2071-2100")]
+    fig, ax = plt.subplots(figsize=(10, 4.8), dpi=200)
     style(ax)
     xs = []
+    groups = list(CV.items()) + [("V. amurensis (exploratory)", (YELLOW, "D"))]
     for i, region in enumerate(COLD):
-        for j, (cv, (col, mk)) in enumerate(CV.items()):
+        for j, (cv, (col, mk)) in enumerate(groups):
             for k, prod in enumerate(["NEX", "ISIMIP"]):
-                g = c[(c.region == region) & (c.outcome == f"FSF {cv}") & (c["product"] == prod)].change
+                if cv.startswith("V. amurensis"):
+                    g = am[(am.region == region) & (am["product"] == prod)].change_fsf
+                else:
+                    g = c[(c.region == region) & (c.outcome == f"FSF {cv}") & (c["product"] == prod)].change
                 if g.empty:
                     continue
-                x = i * 4 + j + (k - 0.5) * 0.32
+                x = i * 5 + j + (k - 0.5) * 0.32
                 ax.vlines(x, g.min(), g.max(), color=col, lw=2, alpha=0.45)
                 ax.plot(x, g.median(), mk, color=col, ms=7, mec=col if prod == "ISIMIP" else SURF, mew=1.5,
                         mfc=col if prod == "NEX" else SURF, label=f"{cv} ({prod})" if i == 0 else None)
-        xs.append(i * 4 + 1)
+        xs.append(i * 5 + 1.5)
     ax.axhline(0, color=INK2, lw=1)
     for v in (0.10, -0.10):
         ax.axhline(v, color=INK2, lw=0.8, ls=(0, (3, 3)))
-    ax.text(len(COLD) * 4 - 0.6, 0.105, "SESOI ±0.10", color=INK2, fontsize=8, ha="right", va="bottom")
+    ax.text(len(COLD) * 5 - 1.6, 0.105, "SESOI ±0.10", color=INK2, fontsize=8, ha="right", va="bottom")
     ax.set_xticks(xs, [REG[r] + ("\n(confirmatory H-A3)" if r in ("primorsky", "minusinsk") else "\n(two-sided, reported)")
                        for r in COLD], fontsize=9, color=INK)
     ax.set_ylabel("Change in false-spring frequency\n(share of seasons, 2071–2100 minus 1985–2014)", color=INK, fontsize=9)
-    ax.set_title("(a) Projected change in false-spring frequency, SSP2-4.5, 2071–2100\n"
+    ax.set_title("(a) Projected change in false-spring frequency (V. amurensis: exploratory), SSP2-4.5, 2071–2100\n"
                  "dot = ensemble median (filled NEX, open ISIMIP); line = range of screened models", fontsize=10, color=INK, loc="left")
     ax.legend(fontsize=7.5, ncol=3, frameon=False, loc="lower left")
     fig.tight_layout()
@@ -132,7 +138,7 @@ def fig_c():
     ax.axhline(0, color=INK2, lw=1)
     ax.set_xticks([i * 4 + 1 for i in range(len(COLD))], [REG[r] for r in COLD], fontsize=9, color=INK)
     ax.set_ylabel("Change in root-zone exposure\n(days per winter below −5.8 °C, layer 2)", color=INK, fontsize=9)
-    ax.set_title("(c) H-B1 (descriptive): air vs snow effects for buried vines, SSP2-4.5, 2071–2100 (S1 snow)\n"
+    ax.set_title("(c) H-B1 (descriptive; corrected QDM): air vs snow effects for buried vines, SSP2-4.5, 2071–2100 (S1 snow)\n"
                  "dot = median, line = range of Rule B-screened models", fontsize=10, color=INK, loc="left")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
     fig.tight_layout()
