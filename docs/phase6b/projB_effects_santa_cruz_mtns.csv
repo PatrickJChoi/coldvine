@@ -1,141 +1,141 @@
-region,model,scenario,period,mask,layer,threshold,E_hist,S1_air,S1_snow,S1_total
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0069,0.0057
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0069,0.0069
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0069,0.0069
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0057,0.0057
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0057,0.0057
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0011,0.0034,0.0207
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0046
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0011,0.0080,0.0253
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0011,0.0115,0.0299
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0023,0.0161
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0023,0.0161
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0034,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0011,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0011,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0011,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0034,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.1885,0.2253
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.1540,0.2069
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.1908,0.2333
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.1943,0.2391
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.1805,0.2241
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.1805,0.2241
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0115,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0540,0.1080
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0184,0.0816
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0586,0.1126
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0690,0.1149
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0460,0.1011
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0471,0.1011
-santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.1253,0.1862
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0793,0.1540
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.1333,0.1897
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.1425,0.2023
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.1057,0.1793
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.1069,0.1793
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0011,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0034,0.0034
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0034,0.0034
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0057,0.0034
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0034,0.0023
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0034,0.0023
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0023,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000
-santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000
+region,model,scenario,period,mask,layer,threshold,E_hist,S1_air,S1_snow,S1_total,B3_inputs_outside_training_S1_future
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0076
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0144
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0223
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.1362
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,AWI-ESM-1-REcoM,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0011,0.0000,0.0000,0.0560
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0011,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0011,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0023,0.0000,0.0000,0.1631
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0023,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0034,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0011,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0011,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.1152
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0023,0.0000,0.0000,0.6131
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0011,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0023,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0034,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0023,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0023,0.0000,0.0000,
+santa_cruz_mtns,HadGEM3-GC31-LL,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0087
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0057,0.0364
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0011,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0069,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0011,0.0069,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0046,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0046,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0262
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.1962
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,IPSL-CM6A-LR,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0026
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0140
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0109
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0698
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,MPI-ESM1-2-LR,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.0890
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.2508
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp245,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.2300
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,LT10 -4.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2041-2070,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,0.8042
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,V. riparia -11.4,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,Concord -5.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,LT10 -4.0,0.0000,0.0023,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,LT90 -7.0,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil2,burial offset +1.1,0.0000,0.0000,0.0000,0.0000,
+santa_cruz_mtns,UKESM1-0-LL,ssp585,2071-2100,none,soil3,LT50 -5.8 (primary),0.0000,0.0000,0.0000,0.0000,
