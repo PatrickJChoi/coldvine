@@ -63,7 +63,26 @@ The registration makes the site-level result decisive, so H-A1 is **supported**.
   with a lower share in its highest bin (6%, 16 seasons), falls across Mountain Grove's narrow range (67% to 43%), and
   is zero throughout Primorsky. With region removed (each outcome and WVI minus its region mean), the binned shares
   rise, though not steadily (least-squares slope +0.024 per SD, a linear-probability slope not comparable with the
-  registered estimate). H-A1 remains supported as registered.
+  registered estimate). In plain words: within regions, the positive relationship appears mainly in the Finger
+  Lakes. H-A1 remains supported as registered.
+- **Leaving out one region at a time (post hoc**, `scripts/posthoc_ha1_loro.py`**; registered model refitted, decides
+  nothing):** effect per SD of variability, in percentage points (95% CI):
+  - all regions (registered): +6.8 (2.8 to 10.8);
+  - without the Finger Lakes: **+0.4 (−5.0 to +5.8)**;
+  - without Minusinsk: +7.3 (3.1 to 11.6);
+  - without Mountain Grove: +7.5 (3.8 to 11.3);
+  - without Primorsky: +8.2 (3.4 to 13.1).
+
+  The site-level result therefore rests on the Finger Lakes. Without them the estimate is close to zero, and its CI
+  spans the effect of interest (5 points) as well as zero.
+- **Primorsky in the registered fit (post hoc check):** Primorsky has no false spring in any season, so its region
+  term cannot be estimated (perfect separation). The fitting routine stops without converging, with that term near
+  −21 on the logit scale (fitted probabilities below 1e-10); the warning was suppressed in the registered run. This
+  does not affect the variability coefficient or its standard error: refitting without Primorsky's seasons, keeping
+  the same standardization, gives the same coefficient (0.514) and an SE that differs only in the fourth decimal
+  (0.1637 vs 0.1639, from the number of clusters). It does affect the size of the reported effect: the registered
+  average marginal effect averages over all site-seasons, and Primorsky's 28.6% contribute almost zero. Averaged
+  over the other regions only, the same fit gives +9.6 points per SD.
 
 ![post hoc diagnostic for figure d](docs/figures/posthoc_fig_d_by_region.png)
 
@@ -125,6 +144,10 @@ Winter variability is projected to **fall** by about 21% in the Finger Lakes (ro
 
 ### Midwinter kill, alongside the steady-cold results (registered rule)
 
+*Midwinter kill* means that, on at least one day before the buds start to lose hardiness, the night's minimum
+temperature falls below the predicted LT50, the temperature at which half the buds die. It is predicted bud damage,
+not vine death, and growers often compensate by leaving more buds when pruning.
+
 ![midwinter kill](docs/figures/fig_b_midwinter_kill.png)
 
 **First caveat: the hardiness models are untested outside North America.**
@@ -179,9 +202,9 @@ baseline 0.3); snow effect Primorsky +27.5 [+7.6, +42.6], Minusinsk +7.5 [+0.7, 
 - **Concord is not more at risk than Cabernet Sauvignon or Riesling** in these analyses, historically or in future.
 - **The bigger threat to uncovered vines in the steady-cold regions is midwinter kill** (predicted near-certain in
   Minusinsk, falling in Primorsky; hardiness models untested there).
-- **For buried vines, root-zone frost changes little.** In Primorsky, milder air and thinner snow nearly cancel; in
-  Minusinsk, snow loss slightly outweighs warming, but the change is small (about +0.3 days per winter) and
-  uncertain.
+- **For buried vines:** in Primorsky, milder air and thinner snow nearly cancel (net +0.4 days per winter on a baseline
+  of 25.7). In Minusinsk, the snow effect is about nine times the air effect, but the net change is +0.3 days on a
+  baseline of 0.9, and its sign differs between models.
 
 ## Secondary and exploratory groups
 
@@ -201,9 +224,9 @@ baseline 0.3); snow effect Primorsky +27.5 [+7.6, +42.6], Minusinsk +7.5 [+0.7, 
   The historical false-spring frequency is high in the fluctuating regions and low in Primorsky. Kovács et al.
   (2003) found early budbreak and heavy spring-frost damage in *V. amurensis* hybrids in southern Missouri, which
   is consistent with the first part; this comparison is exploratory and subject to the next caveat. The fit predicts
-  midwinter kill in 41% of Primorsky winters, within the species' native range. This is likely because the Geneva
-  winters behind the fit do not reach the species' full hardiness, so its absolute kill and false-spring levels in
-  Primorsky and Minusinsk are not credible. These results decide nothing and are never pooled with Concord or the
+  midwinter kill in 41% of Primorsky winters, within the species' native range. One possible explanation (untested):
+  the Geneva winters behind the fit do not reach the species' full hardiness. Either way, its absolute kill and
+  false-spring levels in Primorsky and Minusinsk are not credible. These results decide nothing and are never pooled with Concord or the
   hybrids.
 
 ## Limitations

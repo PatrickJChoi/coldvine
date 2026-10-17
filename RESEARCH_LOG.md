@@ -1208,3 +1208,18 @@ docs/phase6b/projB_effects.csv at commit dc0f025.
   amurensis 41% Primorsky midwinter kill (baseline 0.408, docs/phase6b/amurensis_future_summary.csv) noted as not
   credible; H-B1 relative-change framing, Tampa/Santa Cruz "not applicable (no snow)"; grower bullet in the PI's
   wording; AI use section.
+
+### 2026-10-17 (2): H-A1 leave-one-region-out and Primorsky separation (post hoc; decide nothing)
+
+- `scripts/posthoc_ha1_loro.py`, docs/phase6/posthoc_ha1_loro.csv. Registered model refitted (ame_logit), WVI and MDST
+  re-standardized over the remaining data. AME per SD (95% CI): all +0.068 (0.028, 0.108); without Finger Lakes +0.004
+  (-0.050, 0.058); without Minusinsk +0.073 (0.031, 0.116); without Mountain Grove +0.075 (0.038, 0.113); without
+  Primorsky +0.082 (0.034, 0.131).
+- Primorsky: all 300 site-seasons have no false spring, so its fixed effect is not identified. The registered fit does
+  not converge (statsmodels ConvergenceWarning, 35 iterations; suppressed by warnings.simplefilter("ignore") in
+  historical_analyses.py); Primorsky coefficient -21.5 (-25.1 at maxiter 500), fitted p < 1e-10. zw coefficient
+  0.51432 and SE 0.16371 at both; dropping Primorsky with the same standardization: 0.51432, SE 0.16385 (225 vs 300
+  clusters), converged. The AME averages over all observations, Primorsky's 28.6% contributing about 0; averaged
+  over the non-Primorsky observations, the same fit gives 0.0955. Registered result and verdict unchanged.
+- RESULTS.md: grower bullet in the PI's numeric wording; Geneva explanation labelled "one possible explanation
+  (untested)"; midwinter-kill definition; docs/RESULTS.pdf rendered (pandoc to HTML, Edge headless print).
