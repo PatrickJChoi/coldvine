@@ -1173,3 +1173,38 @@ multiplicative QDM and is unchanged.
 Superseded (buggy) S2 numbers, kept here only: Minusinsk S2 net +26.8 [+14.7, +38.6] days per winter; S2 snow effect
 +10.2 [+7.7, +12.1]; Finger Lakes S2 snow +1.2 [+0.4, +9.8]; Primorsky S2 snow +18.1, net +8.7. Old S1 values are in
 docs/phase6b/projB_effects.csv at commit dc0f025.
+
+### 2026-10-17: PI review of RESULTS.md; post hoc checks (none registered; no analysis or verdict changed)
+
+- **Figure (d) diagnostic (post hoc;** `scripts/posthoc_fig_d_by_region.py`, docs/phase6/posthoc_fig_d_bins.csv,
+  docs/figures/posthoc_fig_d_by_region.png**).** Of the 184 site-seasons above +1 SD WVI, 140 are Minusinsk (false
+  spring 14% of seasons) and 14 Primorsky (none); the pooled flattening mainly reflects region composition. Within
+  regions: Finger Lakes rises (0.33-0.41 low bins, 0.63 at 1.0-1.5 SD); Minusinsk flat 0.08-0.17, 0.06 in its top bin
+  (n 16); Mountain Grove falls 0.67 to 0.43 over its narrow range; Primorsky zero. Region-residualized bins rise, not
+  monotonically (OLS slope +0.024 per SD, linear probability). H-A1 stays supported as registered.
+- **H-A2a raw station (post hoc check).** MTN GROVE 2 N TMIN observation time 1700 through 1987, 0700 from 1988 (GHCN-D
+  obs_time). Raw minus station-corrected DJF WVI: mean +1.04 °C (winters to 1987), +0.28 °C (from 1989). Raw Sen
+  total (x74) within segments: -0.17 (1951-1987), -0.13 (1989-2025); station-corrected -0.04 and +0.05. Supports the
+  PI's reading that the raw trend (-1.32) is inflated by the observation-time change.
+- **Finger Lakes midwinter-kill plausibility (post hoc;** `scripts/posthoc_fl_midwinter_kill.py`,
+  docs/phase6/posthoc_fl_midwinter_kill.csv**).** Sources read (text extracted from the PDFs where applicable):
+  - OMAFRA, "Impacts of cold temperatures on wine grapes" (ontario.ca): single event in January 2004 in the Finger
+    Lakes, citing "Martinson and White, 2004" (not read; secondary citation).
+  - Cornell Chronicle, F. Crawford, 16 Jan 2007, "Sudden, deep cold snap could be lethal ...": 2004-05, -10 °F,
+    75% of cold-sensitive crops (Riesling, Chardonnay, Pinot Noir) destroyed. Possibly the same event as above.
+  - Finger Lakes Grape Program, 17 Apr 2014 (Walter-Peterson): refers to the Martinson and Wilsey survey of 2004.
+  - Martinson, Walter-Peterson, Haggerty, "Winter Injury 2014 Wrap Up", FLGP newsletter 20 Aug 2014: January and early
+    February 2014 lows; bud mortality 15-100% for vinifera in the Finger Lakes.
+  - Walter-Peterson, FLGP 18 Mar 2015: end-February lows to -10 °F or lower; Riesling 31% primary-bud injury (8 sites).
+  - FLGP quarterly report April-June 2022: January 2022 cold; most vinifera cultivars damaged; lows to -15 °F.
+  Model (sites with predicted kill, of 4; Riesling / Cabernet Sauvignon): 2004 2/4, 2005 4/4, 2014 4/4, 2015 3/4,
+  2022 3/4. Base rates: Riesling >= 3 sites in 5 of 26 seasons since 2000 (2005, 2011, 2014, 2015, 2022; no report
+  found for 2011); Cabernet Sauvignon all 4 sites in 8 of 26. No record of injury-free winters, so false alarms are
+  not countable.
+- Kovács, Byers, Kaps, Saenz 2003, Am J Enol Vitic 54(1):8-14 (abstract read via Missouri State BearWorks): V.
+  amurensis hybrids, southern Missouri, 2000/01; early budbreak, 37-93% of young shoots killed by spring frost (as
+  confirmed earlier in this log). Hybrids, one season.
+- RESULTS.md edits per the PI: untested-hardiness-model caveat first on every Primorsky/Minusinsk bud result; V.
+  amurensis 41% Primorsky midwinter kill (baseline 0.408, docs/phase6b/amurensis_future_summary.csv) noted as not
+  credible; H-B1 relative-change framing, Tampa/Santa Cruz "not applicable (no snow)"; grower bullet in the PI's
+  wording; AI use section.

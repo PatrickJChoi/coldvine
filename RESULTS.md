@@ -37,6 +37,9 @@ Cruz Mountains (descriptive only). Futures: SSP2-4.5 in 2071–2100 is the prima
 | H-A4b: Concord's future increase will exceed vinifera's (steady-cold regions) | confirmatory | **Refuted** in both regions |
 | H-B1: does the snow effect outweigh the air effect for buried vines? | descriptive | Finger Lakes, Minusinsk: snow effect dominates; Primorsky: not robust; Mountain Grove: per-model only |
 
+The hardiness models behind every Primorsky and Minusinsk result for buds are untested outside North America (see
+Limitations).
+
 ---
 
 ## Historical results (1951–2025)
@@ -52,7 +55,17 @@ The registration makes the site-level result decisive, so H-A1 is **supported**.
 - **inconclusive with LT90**;
 - **CI below the effect of interest with raw ERA5-Land** at the same sites (no station correction);
 - in figure (d), the raw binned false-spring shares rise at low and middle variability but not at the highest values,
-  which the fitted curve (averaged over sites and seasons) smooths over.
+  which the fitted curve (averaged over sites and seasons) smooths over. A **post hoc** diagnostic (not registered;
+  `scripts/posthoc_fig_d_by_region.py`, figure below) shows that this flattening mainly reflects region composition:
+  of the 184 site-seasons more than 1 SD above the mean, 140 are from Minusinsk, where false springs are rare (14% of
+  seasons), and 14 from Primorsky, where the model predicts none. Within regions the relationship
+  is not uniform: the share rises with variability in the Finger Lakes (33–41% in the low bins, 63% in the 1.0–1.5 SD bin), is flat at 8–17% in Minusinsk
+  with a lower share in its highest bin (6%, 16 seasons), falls across Mountain Grove's narrow range (67% to 43%), and
+  is zero throughout Primorsky. With region removed (each outcome and WVI minus its region mean), the binned shares
+  rise, though not steadily (least-squares slope +0.024 per SD, a linear-probability slope not comparable with the
+  registered estimate). H-A1 remains supported as registered.
+
+![post hoc diagnostic for figure d](docs/figures/posthoc_fig_d_by_region.png)
 
 So the result depends on the station correction, which makes nights at the stations 1–2.5 °C colder than ERA5-Land
 (a known ERA5-Land warm bias in basins and valleys). Figure (d) shows the fitted relationship and the binned shares.
@@ -64,7 +77,10 @@ So the result depends on the station correction, which makes nights at the stati
 Winter variability at Mountain Grove's stations **fell** (Sen's slope −0.003 °C/yr; total −0.22 °C over 1951–2025,
 CI −0.41 to −0.02; modified Mann–Kendall p = 0.025), the opposite of the registered direction, as most of the
 literature expected. Variability also fell in every other region (descriptive). The raw station sensitivity agrees
-(−1.32 °C), though that record changed its observation time in the 1980s.
+in direction (−1.32 °C), but its trend is likely inflated by the change of observation time from 17:00 to 07:00 in
+1988 (record not homogenized): in a **post hoc** check, the raw station's winter variability exceeds the
+station-corrected series at the same station by 1.04 °C on average before the change and by 0.28 °C after it, and
+within each period the raw trend is small (−0.17 °C over 1951–1987, −0.13 °C over 1989–2025, scaled to 74 years).
 
 ### H-A4a – refuted (confirmatory)
 
@@ -82,20 +98,23 @@ after screening out models that misrepresent each region's winters.
 
 ![false-spring change](docs/figures/fig_a_false_spring_change.png)
 
-- **Primorsky:** the model predicts essentially **no false springs there now or in the future** (change ≈ +0.01), so
+- **Primorsky.** **First caveat: the hardiness models are untested outside North America.**
+  The model predicts essentially **no false springs there now or in the future** (change ≈ +0.01), so
   H-A3 is refuted by equivalence. Primorsky's cold, dry winters accumulate chill slowly, so buds stay very hardy until
   April and lose hardiness only after the frosts end.
   - Caveat: the registration warns that refutation by equivalence is not conservative, because site false-spring
     counts are probably biased low.
   - With a zero baseline, any tiny change counts as "significant" in the robustness test; one weighted-ensemble
     sensitivity therefore shows a spurious "product-dependent" result from a +0.008 change.
-- **Minusinsk:** false springs become *less* frequent (median −0.11 in both ensembles), but fewer than 66% of models
+- **Minusinsk.** **First caveat: the hardiness models are untested outside North America.**
+  False springs become *less* frequent (median −0.11 in both ensembles), but fewer than 66% of models
   show a significant change, so the registered verdict is **no robust change**.
 - Finger Lakes and Mountain Grove (two-sided, reported): no increase; Mountain Grove decreases in every model
   (−0.23 to −0.28) but just misses the 66% significance share.
 
 ### H-A4b – refuted (confirmatory)
 
+**First caveat: the hardiness models are untested outside North America.**
 In both steady-cold regions, Concord's projected change does not exceed that of either vinifera cultivar, in every
 route, ensemble, scenario and period (one weighted-ensemble exception, contrary in direction).
 
@@ -108,6 +127,7 @@ Winter variability is projected to **fall** by about 21% in the Finger Lakes (ro
 
 ![midwinter kill](docs/figures/fig_b_midwinter_kill.png)
 
+**First caveat: the hardiness models are untested outside North America.**
 In Minusinsk, uncovered buds are predicted to be killed in midwinter in almost every season, now and in 2071–2100,
 for all three cultivars. Spring frost there is a secondary concern for uncovered vines; burial is what matters. In
 Primorsky midwinter kill roughly halves by 2071–2100 (Concord 0.30 → 0.13–0.15; Cabernet Sauvignon 0.87 → 0.51–0.59;
@@ -120,7 +140,11 @@ Riesling 0.72 → 0.32–0.38).
 The registered rule (PREREGISTRATION.md, verbatim): *(descriptive) "snow effect dominates" where snow effect >
 −(air effect) in ≥ 80% of the screened models **and** S1 and S2 agree on sign*; otherwise *reported as "not robust"*.
 No smallest effect of interest is registered for H-B1, so changes are reported as numbers only, without calling them
-meaningful or negligible. Days per winter with root-zone (7–28 cm) soil below −5.8 °C, SSP2-4.5 2071–2100; median
+meaningful or negligible. **H-B1 describes relative change, not absolute root-kill risk:** the soil temperatures are
+ERA5-Land's natural-ground soil layers with no burial mound (a +1.1 °C mound offset from one site is a sensitivity
+only), and the −5.8 °C threshold is the root LT50 of own-rooted *vinifera* (Gale & Moyer 2017, abstract; not
+verified against the full text); rootstock and hybrid roots are likely hardier. The hardiness models are not used
+here. Days per winter with root-zone (7–28 cm) soil below −5.8 °C, SSP2-4.5 2071–2100; median
 [range] over the snow-screened models, with S1 (the climate models' own snow) as the primary snow source:
 
 | Region | Baseline (1985–2014) | Air effect | Snow effect | Net change | Net, relative to baseline | Verdict |
@@ -129,7 +153,7 @@ meaningful or negligible. Days per winter with root-zone (7–28 cm) soil below 
 | Minusinsk | 0.9 | −0.6 [−0.7, −0.5] | +5.8 [+2.1, +9.8] | +0.3 [−0.5, +1.2] | +35% | snow effect dominates (4 of 4; S1 and S2 agree) |
 | Finger Lakes | 0.0 | 0.0 | +1.4 [+0.5, +4.4] | 0.0 | undefined (zero baseline) | snow effect dominates* (4 of 4) |
 | Mountain Grove | 0.0 | 0.0 | +0.1 [0.0, +0.1] | 0.0 | undefined (zero baseline) | per-model results only (2 models pass Rule B) |
-| Tampa, Santa Cruz Mtns | 0.0 | 0.0 | 0.0 | 0.0 | undefined | "not robust" by the rule's wording: no snow, so S2 cannot run and the sign condition cannot be met |
+| Tampa, Santa Cruz Mtns | 0.0 | 0.0 | 0.0 | 0.0 | undefined | not applicable (no snow); the registered wording yields "not robust", because S2 cannot run without snow and the sign condition cannot be met |
 
 S2 cross-check (degree-day snow model calibrated on ERA5-Land's own temperature and precipitation; corrected run, see
 Correction below): net change Primorsky +0.3 [−0.3, +3.6] days (S2 baseline 8.1), Minusinsk +0.8 [−0.1, +1.9] (S2
@@ -153,15 +177,18 @@ baseline 0.3); snow effect Primorsky +27.5 [+7.6, +42.6], Minusinsk +7.5 [+0.7, 
 - **False springs are not projected to become more frequent** in the cold regions studied; in Mountain Grove and
   Minusinsk they become less frequent. In steadily cold Primorsky the hardiness model predicts almost none.
 - **Concord is not more at risk than Cabernet Sauvignon or Riesling** in these analyses, historically or in future.
-- **The bigger threats in the steady-cold regions are different:** midwinter kill of uncovered vines (near-certain in
-  Minusinsk, falling in Primorsky), and, for buried vines, the loss of snow insulation, which in Minusinsk and the
-  Finger Lakes outweighs the effect of warmer air on root-zone frost.
+- **The bigger threat to uncovered vines in the steady-cold regions is midwinter kill** (predicted near-certain in
+  Minusinsk, falling in Primorsky; hardiness models untested there).
+- **For buried vines, root-zone frost changes little.** In Primorsky, milder air and thinner snow nearly cancel; in
+  Minusinsk, snow loss slightly outweighs warming, but the change is small (about +0.3 days per winter) and
+  uncertain.
 
 ## Secondary and exploratory groups
 
 - **Cold-climate hybrids** (Brianna, Frontenac, La Crescent, Marquette, Petite Pearl; WAUS.2 refit; secondary,
   dormant-bud false springs only, a **lower bound**): no robust increase anywhere. Decreases in the Finger Lakes and
-  Mountain Grove (robust in at least one ensemble for most hybrids); near zero in Minusinsk and Primorsky.
+  Mountain Grove (robust in at least one ensemble for most hybrids); near zero in Minusinsk and Primorsky (hardiness
+  models untested there).
 - ***V. amurensis* (exploratory: NYUS.1 fitted to two accessions at Geneva):** the fit predicts *V. amurensis*
   hardiness better than Concord's parameters (leave-one-winter-out RMSE 3.24 vs 4.43 °C), but its individual
   parameters are poorly identified and must not be interpreted. Projections as set out in Amendment 2, section 5 (four
@@ -171,12 +198,37 @@ baseline 0.3); snow effect Primorsky +27.5 [+7.6, +42.6], Minusinsk +7.5 [+0.7, 
     −0.03 / −0.05 (no robust change); Finger Lakes +0.06 / +0.06 (no robust change in NEX; models conflict in ISIMIP);
   - midwinter kill of uncovered buds: Minusinsk 1.00 → 0.94, Primorsky 0.41 → 0.19, Finger Lakes 0.11 → 0.00.
 
-  These decide nothing and are never pooled with Concord or the hybrids.
+  The historical false-spring frequency is high in the fluctuating regions and low in Primorsky. Kovács et al.
+  (2003) found early budbreak and heavy spring-frost damage in *V. amurensis* hybrids in southern Missouri, which
+  is consistent with the first part; this comparison is exploratory and subject to the next caveat. The fit predicts
+  midwinter kill in 41% of Primorsky winters, within the species' native range. This is likely because the Geneva
+  winters behind the fit do not reach the species' full hardiness, so its absolute kill and false-spring levels in
+  Primorsky and Minusinsk are not credible. These results decide nothing and are never pooled with Concord or the
+  hybrids.
 
 ## Limitations
 
-- All outcomes are model predictions for uncovered buds ("potential if uncovered"); the hardiness models were
-  calibrated in New York, Washington and Wisconsin and are untested in Siberia and the Russian Far East.
+- **The hardiness models are untested outside North America** (calibrated in New York, Washington and Wisconsin);
+  this is the first caveat on every Primorsky and Minusinsk result for buds. All outcomes are model predictions for
+  uncovered buds ("potential if uncovered").
+- **Plausibility check in the Finger Lakes (post hoc;** `scripts/posthoc_fl_midwinter_kill.py`**).** Documented
+  severe winter injury to Finger Lakes *vinifera*:
+  - a single January 2004 event (Martinson and White 2004, as cited by OMAFRA, *Impacts of cold temperatures on
+    wine grapes*);
+  - the 2004–05 winter (Cornell Chronicle, 16 January 2007; possibly the same event under a different label);
+  - January–February 2014 (Martinson, Walter-Peterson and Haggerty, *Winter Injury 2014 Wrap Up*, Finger Lakes
+    Grape Program, 20 August 2014: 15–100% bud mortality in Finger Lakes *vinifera*);
+  - February 2015 (Walter-Peterson, Finger Lakes Grape Program, 18 March 2015: 31% primary-bud injury in
+    Riesling, eight sites);
+  - January 2022 (Finger Lakes Grape Program quarterly report, April–June 2022: most *vinifera* damaged).
+
+  The model predicts midwinter kill in each of these seasons. For Riesling it predicts kill at 3–4 of the 4 sites in
+  2005, 2014, 2015 and 2022, and at 2 sites in 2004; for Cabernet Sauvignon at all 4 sites in all five. But the
+  check is weak: the model also predicts kill often. Riesling shows kill at 3 or more sites in 5 of the 26 seasons
+  since 2000 (the fifth is 2011, for which no report was found); Cabernet Sauvignon shows kill at all 4 sites in 8.
+  No systematic record of injury-free winters exists, so false alarms cannot be counted. The documented severe
+  years are therefore captured, but the model's ability to tell severe winters from ordinary ones is not
+  established.
 - Station correction fixes temperature distributions, not day-to-day sequences; ERA5-Land is too smooth in valleys, so
   false-spring counts are probably biased low. This matters most for the refutations by equivalence (H-A3 Primorsky).
 - H-A1 depends on the station correction (see above).
@@ -210,4 +262,11 @@ first results had been reported and fixed before any rerun, using published defa
 by at most 3.2 days; Minusinsk net change +0.8 → +0.3); S2 changed throughout; no H-B1 verdict changed. The superseded
 numbers are kept in RESEARCH_LOG.md only. Project A (temperatures, additive adjustment) was unaffected.
 
-Figures: `scripts/make_figures.py` (no new analysis).
+## AI use
+
+Claude Code (Anthropic) wrote analysis code, processed data, screened literature and drafted text. Claude
+(Anthropic), via the Claude app, advised on study design and reviewed documents. The author reviewed all decisions
+and takes full responsibility for the work. Claude is not an author.
+
+Figures: `scripts/make_figures.py` (no new analysis); post hoc diagnostics: `scripts/posthoc_fig_d_by_region.py`,
+`scripts/posthoc_fl_midwinter_kill.py`.
