@@ -1,0 +1,22 @@
+level,name,formula,n,events,converged_at_5000,diverging_terms,max_abs_change_other_coefs,max_abs_change_other_se
+site,primary,y ~ zw + zm + C(region),1050,238,False,C(region)[T.primorsky] (-21.5 -> -27.5),1.44e-09,4.86e-11
+site,frost threshold LT90,y ~ zw + zm + C(region),1050,136,False,C(region)[T.primorsky] (-20.5 -> -26.4),2.1e-09,1.08e-10
+site,WVI window 1 Nov-30 Apr,y ~ zw + zm + C(region),1050,238,False,C(region)[T.primorsky] (-21.0 -> -27.0),1.51e-09,5.76e-11
+site,UTC days,y ~ zw + zm + C(region),1050,250,False,C(region)[T.primorsky] (-21.5 -> -27.4),2.19e-09,5.77e-11
+site,model: WAUS.2 Concord,y ~ zw + zm + C(region),1050,25,False,C(region)[T.primorsky] (-18.7 -> -24.6),9.18e-09,8.01e-10
+site,cultivar: Sunbelt (WAUS.2),y ~ zw + zm + C(region),1050,23,False,C(region)[T.primorsky] (-17.7 -> -23.7),1.02e-08,1.3e-09
+site,station correction: raw ERA5-Land at anchor cells,y ~ zw + zm + C(region),1050,66,False,C(region)[T.primorsky] (-18.7 -> -24.6),6.38e-09,3.3e-10
+site,primary,"y ~ C(cultivar, Treatment('Concord')) * zw + zm + C(region)",3150,714,False,C(region)[T.primorsky] (-24.1 -> -27.4),1.04e-10,3.09e-12
+site,frost threshold LT90,"y ~ C(cultivar, Treatment('Concord')) * zw + zm + C(region)",3150,458,False,C(region)[T.primorsky] (-23.2 -> -26.5),1.41e-10,5.59e-12
+site,WVI window 1 Nov-30 Apr,"y ~ C(cultivar, Treatment('Concord')) * zw + zm + C(region)",3150,714,False,C(region)[T.primorsky] (-23.6 -> -26.9),1.1e-10,3.83e-12
+site,UTC days,"y ~ C(cultivar, Treatment('Concord')) * zw + zm + C(region)",3150,777,False,C(region)[T.primorsky] (-23.8 -> -27.2),1.53e-10,4.71e-12
+site,station correction: raw ERA5-Land at anchor cells,"y ~ C(cultivar, Treatment('Concord')) * zw + zm + C(region)",3150,214,False,C(region)[T.primorsky] (-22.0 -> -25.3),4.12e-10,3.58e-11
+area,primary,y ~ zw + zm + C(region),64725,2973,False,C(region)[T.primorsky] (-19.1 -> -25.0),7.64e-09,5.1e-10
+area,frost threshold LT90,y ~ zw + zm + C(region),64725,1117,False,C(region)[T.primorsky] (-19.2 -> -25.2),2.3e-08,2.11e-09
+area,WVI window 1 Nov-30 Apr,y ~ zw + zm + C(region),64725,2973,False,C(region)[T.primorsky] (-18.7 -> -24.7),8.11e-09,3.4e-10
+area,UTC days,y ~ zw + zm + C(region),64725,3467,False,C(region)[T.primorsky] (-19.2 -> -25.2),1.01e-08,4.05e-10
+area,model: WAUS.2 Concord,y ~ zw + zm + C(region),64725,288,False,C(region)[T.primorsky] (-16.5 -> -22.5),7.95e-08,1.51e-08
+area,Minusinsk mask off,y ~ zw + zm + C(region),69075,3037,False,C(region)[T.primorsky] (-19.0 -> -24.9),7.79e-09,5.32e-10
+area,Minusinsk mask 400 m,y ~ zw + zm + C(region),55800,2865,False,C(region)[T.primorsky] (-19.3 -> -25.3),7.17e-09,3.32e-10
+area,Minusinsk mask 600 m,y ~ zw + zm + C(region),66300,3000,False,C(region)[T.primorsky] (-19.0 -> -25.0),7.68e-09,5.13e-10
+area,frost threshold LT90,"y ~ C(cultivar, Treatment('Concord')) * zw + zm + C(region)",194175,4453,False,C(region)[T.primorsky] (-22.2 -> -25.5),1.08e-09,6.91e-11

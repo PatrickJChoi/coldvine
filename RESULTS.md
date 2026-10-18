@@ -46,9 +46,13 @@ Limitations).
 
 ### H-A1 – supported, at site level only (confirmatory)
 
-At the 14 station-corrected sites, one standard deviation more winter variability raises the chance of a Concord
-false spring by **6.8 percentage points (95% CI 2.8–10.8)**, above the pre-set smallest effect of interest (5 points).
-The registration makes the site-level result decisive, so H-A1 is **supported**. It must always be read with:
+**In plain words: the link between variable winters and false springs is seen in the Finger Lakes; without the Finger
+Lakes the estimate is about zero** (post hoc check, below).
+
+The registered effect: at the 14 station-corrected sites, one standard deviation more winter variability raises the
+chance of a Concord false spring by **6.8 percentage points (95% CI 2.8–10.8)**, above the pre-set smallest effect of
+interest (5 points). For context, the same fit averaged over the regions other than Primorsky (which has no false
+springs) gives +9.6 points. The registration makes the site-level result decisive, so H-A1 is **supported**. It must always be read with:
 
 - **area level (ERA5-Land grid) not supported:** −0.5 points (CI −2.3 to +1.2);
 - supported with the LT10 damage threshold, the Nov–Apr variability window and UTC days;
@@ -254,7 +258,11 @@ baseline 0.3); snow effect Primorsky +27.5 [+7.6, +42.6], Minusinsk +7.5 [+0.7, 
   established.
 - Station correction fixes temperature distributions, not day-to-day sequences; ERA5-Land is too smooth in valleys, so
   false-spring counts are probably biased low. This matters most for the refutations by equivalence (H-A3 Primorsky).
-- H-A1 depends on the station correction (see above).
+- H-A1 depends on the station correction and on the Finger Lakes (see above).
+- The registered H-A1 script suppressed a non-convergence warning (Primorsky's region term cannot be estimated
+  because Primorsky has no false springs); the estimate and its SE are unaffected. A post hoc audit reran every
+  script that suppressed warnings, with warnings on (`docs/audit/`, RESEARCH_LOG.md 2026-10-17); no warning
+  affects a reported number.
 - The direct-route sensitivity is flagged in the Santa Cruz Mountains and Mountain Grove (the hourly rebuild failed its
   check there) and for NEX in Minusinsk (shared cold bias).
 - The day definition did not fully cancel in two checks (Primorsky mean Tmin, Minusinsk winter variability).

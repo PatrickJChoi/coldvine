@@ -1223,3 +1223,26 @@ docs/phase6b/projB_effects.csv at commit dc0f025.
   over the non-Primorsky observations, the same fit gives 0.0955. Registered result and verdict unchanged.
 - RESULTS.md: grower bullet in the PI's numeric wording; Geneva explanation labelled "one possible explanation
   (untested)"; midwinter-kill definition; docs/RESULTS.pdf rendered (pandoc to HTML, Edge headless print).
+
+### 2026-10-17/18: post hoc warning audit (no result changed)
+
+Every analysis script with a global warnings filter (historical_analyses, make_figures, future_decisions,
+amurensis_inventory, screening_rule_a, screening_rule_b, fit_amurensis, future_wvi, future_amurensis, future_projectA,
+future_projectB) was rerun with the filter disabled (`scripts/posthoc_run_with_warnings.py`; counts per warning and
+project call site in docs/audit/warnings_<script>.csv). Total rerun time about 40 h.
+- historical_analyses: 21 ConvergenceWarnings (15 H-A1 ame_logit, 6 H-A4a ame_by_cultivar; site and area; primary and
+  sensitivities); make_figures: the same H-A1 fit once. `scripts/posthoc_convergence_check.py`
+  (docs/audit/convergence_historical_analyses.csv): in all 21 only C(region)[T.primorsky] diverges (Primorsky has no
+  false spring); refitted to maxiter 5000, every other coefficient changes by <= 8e-8 and every SE by <= 2e-8.
+- "Mean of empty slice": future_decisions (S2 medians where S2 cannot run, Tampa and Santa Cruz; written as NaN);
+  screening_rule_b:48 and future_projectB:80 (daily mean of 6-hourly ERA5-Land SWE in cells with no data at any
+  time, 11,323 per box in Tampa, Santa Cruz, Primorsky); future_projectB:135 (Nov-Apr winter-mean SWE: non-winter days
+  set to NaN by design). None reaches a reported number.
+- Other: xarray/pandas FutureWarnings (use_cftime, data_vars, concat sort), openpyxl extension notice, one numpy
+  binary-size import notice. fit_amurensis: none.
+- Outputs: every rerun reproduced the committed outputs byte for byte, except docs/phase6b/projB_effects.csv,
+  projB_ddf.csv and projB_b3_validation.csv (same values; row order and number formatting differ; max numeric
+  difference 0) and docs/phase6/interpretations.csv (the PI's hand-added H-A1 verdict line is not written by the
+  script). Committed versions restored.
+- Local np.errstate blocks in src/coldvine (chill, hardiness, hourly, meta, nyus1fit) reviewed: each handles a
+  documented edge case (log of zero chill, exp overflow, masked divisions); none hides a failure.

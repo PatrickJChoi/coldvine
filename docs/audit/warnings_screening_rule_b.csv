@@ -1,0 +1,17 @@
+category,message,source,project_caller,count
+RuntimeWarning,Mean of empty slice,nputils.py:242,screening_rule_b.py:48 {'region': 'tampa'},11323
+RuntimeWarning,Mean of empty slice,nputils.py:242,screening_rule_b.py:48 {'region': 'santa_cruz_mtns'},11323
+RuntimeWarning,Mean of empty slice,nputils.py:242,screening_rule_b.py:48 {'region': 'primorsky'},11323
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'tampa'},239
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'finger_lakes'},239
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'santa_cruz_mtns'},239
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'primorsky'},239
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'minusinsk'},239
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'mountain_grove'},239
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'tampa'},4
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'finger_lakes'},4
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'santa_cruz_mtns'},4
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'primorsky'},4
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'minusinsk'},4
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,screening_rule_b.py:80,screening_rule_b.py:80 {'region': 'mountain_grove'},4
+RuntimeWarning,"numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject",<frozen importlib._bootstrap>:488,screening_rule_b.py:46 {'region': 'tampa'},1

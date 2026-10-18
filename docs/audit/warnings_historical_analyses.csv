@@ -1,0 +1,4 @@
+category,message,source,project_caller,count
+ConvergenceWarning,Maximum Likelihood optimization failed to converge. Check mle_retvals,discrete_model.py:268,historical_analyses.py:62,15
+ConvergenceWarning,Maximum Likelihood optimization failed to converge. Check mle_retvals,discrete_model.py:268,historical_analyses.py:78,6
+RuntimeWarning,"numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject",<frozen importlib._bootstrap>:488,era5land.py:37,1

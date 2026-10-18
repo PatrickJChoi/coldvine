@@ -1,0 +1,25 @@
+category,message,source,project_caller,count
+RuntimeWarning,Mean of empty slice,nputils.py:242,future_projectB.py:80 {'region': 'primorsky'},11323
+RuntimeWarning,Mean of empty slice,nputils.py:242,future_projectB.py:80 {'region': 'tampa'},11323
+RuntimeWarning,Mean of empty slice,nputils.py:242,future_projectB.py:80 {'region': 'santa_cruz_mtns'},11323
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:97,future_projectB.py:97 {'region': 'finger_lakes'},7248
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:97,future_projectB.py:97 {'region': 'mountain_grove'},7248
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:97,future_projectB.py:97 {'region': 'minusinsk'},7248
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:97,future_projectB.py:97 {'region': 'primorsky'},7248
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:97,future_projectB.py:97 {'region': 'tampa'},7248
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:97,future_projectB.py:97 {'region': 'santa_cruz_mtns'},7248
+FutureWarning,Usage of 'use_cftime' as a kwarg is deprecated. Please pass a 'CFDatetimeCoder' instance initialized with 'use_cftime' to the 'decode_times' kwarg instead. Exam,future_projectB.py:89,future_projectB.py:89,2952
+FutureWarning,In a future version of xarray the default value for data_vars will change from data_vars='all' to data_vars=None. This is likely to lead to different results wh,future_projectB.py:89,future_projectB.py:89,114
+RuntimeWarning,"numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject",<frozen importlib._bootstrap>:488,era5land.py:37,1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,future_projectB.py:135 {'region': 'finger_lakes'},1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,"future_projectB.py:135 {'name': 'test: low-snow winters', 'region': 'finger_lakes'}",1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,future_projectB.py:135 {'region': 'mountain_grove'},1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,"future_projectB.py:135 {'name': 'test: low-snow winters', 'region': 'mountain_grove'}",1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,future_projectB.py:135 {'region': 'minusinsk'},1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,"future_projectB.py:135 {'name': 'test: low-snow winters', 'region': 'minusinsk'}",1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,future_projectB.py:135 {'region': 'primorsky'},1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,"future_projectB.py:135 {'name': 'test: low-snow winters', 'region': 'primorsky'}",1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,future_projectB.py:135 {'region': 'tampa'},1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,"future_projectB.py:135 {'name': 'test: low-snow winters', 'region': 'tampa'}",1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,future_projectB.py:135 {'region': 'santa_cruz_mtns'},1
+RuntimeWarning,Mean of empty slice,future_projectB.py:135,"future_projectB.py:135 {'name': 'test: low-snow winters', 'region': 'santa_cruz_mtns'}",1

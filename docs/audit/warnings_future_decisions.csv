@@ -1,0 +1,5 @@
+category,message,source,project_caller,count
+RuntimeWarning,Mean of empty slice,_nanfunctions_impl.py:1213,future_decisions.py:256 {'region': 'santa_cruz_mtns'},28
+RuntimeWarning,Mean of empty slice,_nanfunctions_impl.py:1213,future_decisions.py:257 {'region': 'santa_cruz_mtns'},28
+RuntimeWarning,Mean of empty slice,_nanfunctions_impl.py:1213,future_decisions.py:256 {'region': 'tampa'},28
+RuntimeWarning,Mean of empty slice,_nanfunctions_impl.py:1213,future_decisions.py:257 {'region': 'tampa'},28

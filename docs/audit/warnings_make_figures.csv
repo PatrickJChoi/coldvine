@@ -1,0 +1,2 @@
+category,message,source,project_caller,count
+ConvergenceWarning,Maximum Likelihood optimization failed to converge. Check mle_retvals,discrete_model.py:268,make_figures.py:156,1
