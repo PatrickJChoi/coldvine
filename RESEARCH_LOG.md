@@ -1246,3 +1246,17 @@ project call site in docs/audit/warnings_<script>.csv). Total rerun time about 4
   script). Committed versions restored.
 - Local np.errstate blocks in src/coldvine (chill, hardiness, hourly, meta, nyus1fit) reviewed: each handles a
   documented edge case (log of zero chill, exp overflow, masked divisions); none hides a failure.
+
+### 2026-10-20: RESULTS.md final edits (PI)
+
+Verdicts-table H-A1 cell; station-correction paragraph moved under the raw-ERA5-Land caveat; Bottom line added. The
+PI's draft Bottom line was checked against docs/phase6b/decisions.csv, decisions_wvi.csv, decisions_hb1.csv and the
+site outcomes; reworded where it overstated: (1) "only in the Finger Lakes" rests on post hoc checks, registered
+H-A1 is supported; (2) primary analysis, SSP2-4.5 2071-2100: Primorsky Riesling NEX "robust increase" (+0.017;
+ISIMIP conflicting), so "not projected to increase in any cold region" holds only relative to the SESOI (0.10);
+(3) DJF WVI medians fall in all four cold regions but robustly only in Finger Lakes and Minusinsk (Primorsky ISIMIP
+only; Mountain Grove conflicting); (4) "Concord not more exposed": the registered tests (H-A4a, H-A4b) concern
+sensitivity to WVI and future change; historical false-spring frequency of Concord is above Cabernet Sauvignon's in
+Finger Lakes (0.41 vs 0.39) and Mountain Grove (0.48 vs 0.42), below Riesling's; (5) H-B1: snow outweighs air in
+Minusinsk (net +0.3 on 0.9, +35%, sign varies), near-cancellation only in Primorsky, zero baseline in Finger Lakes and
+Mountain Grove; (6) Project B does not use the hardiness models, so the Russian-validity sentence is limited to buds.

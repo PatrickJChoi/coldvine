@@ -4,6 +4,19 @@ Plain-language summary of the preregistered study (base registration doi:10.1760
 doi:10.17605/OSF.IO/AUWF7; Amendment 2 doi:10.17605/OSF.IO/CWUZH). Every number comes from the committed outputs in
 `docs/phase5`, `docs/phase6` and `docs/phase6b`; the full record of decisions is in RESEARCH_LOG.md.
 
+**Bottom line.** Historically, more variable winters went with more false springs at the station-corrected sites
+(H-A1 supported as registered), but post hoc checks show this link only in the Finger Lakes. By 2071–2100 (SSP2-4.5),
+false springs for Concord, Cabernet Sauvignon and Riesling are not projected to increase by as much as the pre-set
+smallest effect of interest (10 percentage points) in any of the four cold regions; the only robust increase is about
+2 points, from a near-zero baseline, for Riesling in Primorsky (one of the two ensembles). Winter variability is
+projected to fall in all four cold regions (robustly in the Finger Lakes and Minusinsk), and Concord's false-spring
+risk does not rise more with variability, or with warming, than that of Cabernet Sauvignon or Riesling. For buried
+vines, the change in days per winter with root-zone frost is: Primorsky +0.4 on a baseline of 25.7 (milder air and
+thinner snow nearly cancel); Minusinsk +0.3 on a baseline of 0.9 (thinner snow outweighs milder air, but the sign
+differs between models); Finger Lakes and Mountain Grove 0 (the soil essentially never reaches the threshold, now or in
+future).
+Results for buds in the Russian regions rely on hardiness models never tested there.
+
 **Confirmatory** results test a hypothesis registered before the data were seen, with a pre-set decision rule.
 **Descriptive** and **exploratory** results are reported for context and decide nothing.
 
@@ -29,7 +42,7 @@ Cruz Mountains (descriptive only). Futures: SSP2-4.5 in 2071–2100 is the prima
 
 | Hypothesis | Type | Registered verdict |
 |---|---|---|
-| H-A1: more variable winters, more false springs (historical) | confirmatory | **Supported** (site level decides) – with caveats below |
+| H-A1: more variable winters, more false springs (historical) | confirmatory | **Supported** (site level decides); rests on the Finger Lakes alone – see caveats |
 | H-A2a: winter variability has increased in Mountain Grove (historical) | confirmatory | **Refuted** |
 | H-A4a: Concord's false-spring risk rises more with variability than vinifera's (historical) | confirmatory | **Refuted** |
 | H-A2b: winter variability will increase (Finger Lakes, Mountain Grove) | confirmatory | Finger Lakes **refuted**; Mountain Grove **no robust change** |
@@ -58,6 +71,11 @@ springs) gives +9.6 points. The registration makes the site-level result decisiv
 - supported with the LT10 damage threshold, the Nov–Apr variability window and UTC days;
 - **inconclusive with LT90**;
 - **CI below the effect of interest with raw ERA5-Land** at the same sites (no station correction);
+
+  The result therefore depends on the station correction, which makes nights at the stations 1–2.5 °C colder than
+  ERA5-Land (a known ERA5-Land warm bias in basins and valleys). Figure (d) shows the fitted relationship and the
+  binned shares.
+
 - in figure (d), the raw binned false-spring shares rise at low and middle variability but not at the highest values,
   which the fitted curve (averaged over sites and seasons) smooths over. A **post hoc** diagnostic (not registered;
   `scripts/posthoc_fig_d_by_region.py`, figure below) shows that this flattening mainly reflects region composition:
@@ -89,9 +107,6 @@ springs) gives +9.6 points. The registration makes the site-level result decisiv
   over the other regions only, the same fit gives +9.6 points per SD.
 
 ![post hoc diagnostic for figure d](docs/figures/posthoc_fig_d_by_region.png)
-
-So the result depends on the station correction, which makes nights at the stations 1–2.5 °C colder than ERA5-Land
-(a known ERA5-Land warm bias in basins and valleys). Figure (d) shows the fitted relationship and the binned shares.
 
 ![H-A1](docs/figures/fig_d_ha1_historical.png)
 
