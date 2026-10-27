@@ -37,3 +37,9 @@ Notes
   ERA5-Land in the requested time zone (GMT here). For the Phase 3 analyses, the choice of local vs UTC
   days, and whether to use the Copernicus CDS directly, is still open.
 - Regenerate with `.venv\Scripts\python scripts\check_indices_real_cell.py` after deleting the `.nc` file.
+- 2026-10-27: to free local disk space, every folder in `data/raw/` was moved to the PI's OneDrive
+  (`OneDrive\coldvine_raw\`, set to online-only) and replaced by a Windows directory junction of the same name, so all
+  paths in the scripts are unchanged; files download on demand when read. SHA-256 of all 65,059 files, taken before the
+  move and re-verified through the junctions after it: `data/RAW_MOVED_2026-10-27.sha256` (paths relative to
+  `data/raw/`). The extracted `_nc/` caches under `data/raw/era5land_ts/` (17.7 GB, exact extractions of the tile
+  zips) were deleted beforehand; `coldvine.era5land` re-extracts them on first use.

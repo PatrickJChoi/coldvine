@@ -1260,3 +1260,11 @@ sensitivity to WVI and future change; historical false-spring frequency of Conco
 Finger Lakes (0.41 vs 0.39) and Mountain Grove (0.48 vs 0.42), below Riesling's; (5) H-B1: snow outweighs air in
 Minusinsk (net +0.3 on 0.9, +35%, sign varies), near-cancellation only in Primorsky, zero baseline in Finger Lakes and
 Mountain Grove; (6) Project B does not use the hardiness models, so the Russian-validity sentence is limited to buds.
+
+### 2026-10-27: raw data moved off the local disk (no analysis change)
+
+PI request. Deleted the ERA5-Land `_nc` extraction caches (17.7 GB; every cached item checked to have its source
+zip). Moved all `data/raw/` folders (about 60 GB, 65,059 files) to the PI's personal OneDrive (`coldvine_raw`,
+online-only; 1.1 TB free per the PI) with directory junctions left at the original paths. Checksums recorded before
+the move and all re-verified through the junctions (data/RAW_MOVED_2026-10-27.sha256). Details in
+data/DATA_SOURCES.md.
